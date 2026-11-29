@@ -102,7 +102,7 @@ const MEDIA = {
   person2_05: { u: "person2_05.jpg", r: 0.6665 },
   IMG_1069: { u: "IMG_1069.jpg", r: 1.3333 },
   IMG_1073: { u: "IMG_1073.jpg", r: 0.75 },
-  bb_01: { u: "bb_01.jpg", r: 1.5003 },
+  bb_trio: { u: "bb-plakate-trio.jpg", r: 2.1871 },
   bb_02: { u: "bb_02.jpg", r: 1.5631 },
   ph_01: { u: "ph_01.jpg", r: 0.6665 },
   ph_02: { u: "ph_02.jpg?v=2", r: 0.6665 },
@@ -140,7 +140,7 @@ const PROJECTS = [
     ],
     sw: "Illustrator, InDesign, Photoshop",
     im: "bb_02",
-    st: ["bb_01"],
+    st: ["bb_trio"],
     bg: "#efe3c8",
     fg: "#000",
     d: [
@@ -580,11 +580,10 @@ function project(k) {
 }
 /* Fallstudie (Trenn dich): Text im linken Drittel, Medien rechtsbündig, gleiche Abstände */
 const CS_TD = {
-  intro: "Für die BSR, die Berliner Stadtreinigung, haben wir eine fiktive Kampagne entwickelt, die vor allem junge Menschen für Mülltrennung begeistern soll. Herzstück ist ein generatives Tool, das Wörter in Plakate und Social Media Posts verwandelt.",
   ctx: "Kurzzeitprojektwoche im fünften Semester, zusammen mit Philine Krüger",
   sw: "Visual Studio Code, Claude\u00a0Code",
-  hero: ["bsr-unsorted", 0.7492],
-  pitch: [null, 16 / 9, "", "", "Pitch Video"],
+  hero: ["bsr-unsorted", 0.7492, "", "eager"],
+  pitch: ["film:bsr-aufruf", 16 / 9, "", "film", "Pitch Video"],
   s: [
     { h: "Aufgabe", p: ["In der Kurzzeitprojektwoche hatten wir fünf Tage Zeit, um ein typografisches, generatives Tool zu programmieren. Bei uns lief es andersherum als üblich. Erst haben wir das Tool gebaut, danach haben wir einen Anwendungsfall und eine Marketingstrategie entwickelt."],
       days: ["Codes ausprobieren", "Erster Prototyp", "Code ausarbeiten", "Kampagne entwickeln", "Präsentation"],
@@ -593,7 +592,7 @@ const CS_TD = {
     { h: "Neuer Look", p: ["Statt gehäkelt haben wir uns dann für Linolschnitt entschieden. Er wirkt grob und kräftig, und seine Farben mischen sich, wenn man sie übereinander druckt. Genau das passiert auch im Tool. Jeder Buchstabe legt sich über den vorherigen, bis aus Rot, Grün und Gelb Braun wird. Die Grafiken haben wir mit Claude entwickelt. Sie landen jedes Mal an einer anderen Stelle."],
       m: "pair", items: [["bsr-abc", 4 / 3], ["bsr-obst-abc.jpg", 990 / 1400]] },
     { h: "Wofür?", p: ["Danach haben wir überlegt, wo das Tool hinpasst, zum Beispiel zu Supermärkten oder zu Nahrungsergänzungsmitteln. Am Ende kamen wir auf die BSR, weil ihre Kampagnen in ganz Berlin für ihren Wortwitz bekannt sind."],
-      m: "why", items: [["bsr-eimer.jpg", 1], ["bsr-notizen.jpg", 1400 / 1204], ["bsr-storyboard.jpg", 1400 / 965]] },
+      m: "why", items: [["bsr-eimer.jpg", 416 / 554], ["bsr-notizen.jpg", 1400 / 1204], ["bsr-storyboard.jpg", 1400 / 965]] },
     { h: "5 Kategorien", p: ["Aus dem Obst wurden fünf Kategorien, eine für jede Tonne. Das sind Glas, Papier, Bio, Wertstoffe und Restmüll. Je mehr man tippt, desto mehr wird alles zu einer braunen Masse, die man nicht mehr trennen kann. Genau so ist es mit Müll in der falschen Tonne."],
       m: "posters", items: [["bsr-p-trashout", 0.75], ["bsr-p-glassskin", 0.75], ["bsr-p-muellmaxing", 0.75], ["bsr-p-muellabfuck", 0.75]] },
     { h: "Das Plakat", p: ["Das Tool ist vor allem für junge Leute gedacht. Sie sollen Jugendsprache mit Müllbegriffen verbinden und so ihre eigenen Sprüche für den Berliner Stadtraum schreiben. Deshalb ist das Plakat so simpel wie möglich. Es hat nur eine Überschrift und nur Großbuchstaben, damit man es im Vorbeigehen lesen kann."],
@@ -601,7 +600,7 @@ const CS_TD = {
     { h: "Konfigurator", p: ["Am Anfang konnte man viel zu viel einstellen, sogar eine zweite Textur aus Häkelgrafiken. Also haben wir aussortiert, passend zum Thema. Jetzt wählt man nur noch Wort, Tonne und Format. Das Ergebnis speichert man als Foto oder als Video für Social Media. Gedruckt werden die Plakate am Ende auf Recyclingpapier, daher kommt auch der beige Hintergrund."],
       m: "ba", items: [["bsr-konf-vorher.jpg", 718 / 1200, "Vorher"], ["bsr-konf-nachher.jpg", 622 / 1200, "Nachher"]] },
     { h: "Pitch", p: ["Das Tool läuft auf der Website der BSR, und eine Kampagne ruft ganz Berlin zum Mitmachen auf. Die besten Plakate hängen danach in der Stadt oder laufen auf Social Media."],
-      m: "lr", items: [["bsr-website.jpg", 1519 / 1800], [null, 0.7, "", "", "Social Media"], [null, 0.8, "", "", "Wir am Pitchen"]] },
+      m: "lr", items: [["bsr-website.jpg", 1519 / 1800], ["bsr-feed", 0.5625, "", "", "Social Media"], ["bsr-praesentation.jpg", 1.5, "", "", "Wir am Pitchen"]] },
     { h: "Probier’s aus!", m: "tool" },
     { h: "Ausblick", p: ["Für uns ist das Projekt noch lange nicht zu Ende. Wir glauben daran, dass Mülltrennen mehr Spaß macht, wenn die Stadt selbst mitredet. Deshalb wollen wir den Konfigurator noch einfacher machen und das Projekt der BSR vorstellen."],
       m: "one", items: [["bsr-wand", 16 / 9]] },
@@ -610,33 +609,32 @@ const CS_TD = {
 const CS_BB = {
   ctx: "<span class='cs-mw'>Semesterprojekt im 4.\u00a0Semester,</span> zusammen mit Josefin\u00a0Steiner und Schein\u00a0Kollektiv",
   sw: "Illustrator, InDesign, Photoshop",
-  hero: [null, 0.75, "", "", "KPD Plakat"],
+  hero: ["bb-kpd-plakat.jpg", 852 / 1200, "", "", "KPD Plakat"],
   s: [
     { h: "Schein Kollektiv", p: ["Schein Kollektiv ist ein Berliner Designstudio, das grafische Requisiten für Filme und Serien gestaltet, zum Beispiel für Die Tribute von Panem und Babylon Berlin. Bei Babylon Berlin sind sie seit der ersten Staffel dabei, und für die fünfte Staffel durften wir mit ihnen zusammenarbeiten."],
       m: "lr", items: [["yt:ZrMnQizCoOY", 16 / 9, "", "", "Trailer"], ["bb-schein-logo.jpg", 1, "", "logo", "Logo Schein Kollektiv"]] },
     { h: "Persona", p: ["Jede Gruppe hat eine Szene aus der Serie bekommen, unsere war die Bezirkszentrale der KPD. Nach langer Recherche sind wir auf Liselotte Herrmann gestoßen. Sie studierte in Berlin, trat 1931 der KPD bei und protestierte offen gegen Hitlers Machtübernahme. Später ging sie in den Widerstand und wurde 1938 als erste Frau im NS\u2011Staat aus politischen Gründen hingerichtet. Ihr Leben ist die Vorlage für unsere Persona Lilo Storch, die in der Bezirkszentrale arbeitet. Den Namen und ein paar Daten haben wir verändert, um freier gestalten zu können. Alle Props spielen am selben Tag, dem 10.\u00a0Januar 1933."],
-      m: "pair", items: [["bb-steckbrief.jpg", 521 / 900, "", "", "Steckbrief"], ["bb-ausweis.webp", 1.45, "", "", "Ausweis Lilo Storch"]] },
+      m: "pair", items: [["bb-steckbrief.jpg", 521 / 900, "", "", "Steckbrief"], ["bb-ausweis.webp", 1.45, "", "id", "Ausweis Lilo Storch"]] },
     { h: "Recherche", p: ["Der 10.\u00a0Januar 1933 liegt nur drei Wochen vor der Machtübernahme. Die Stimmung ist angespannt, und niemand weiß, was als Nächstes kommt. Wir haben zur Geschichte, zu Lilo und zu echten Dokumenten dieser Zeit recherchiert. Für die KPD haben wir uns das Karl\u2011Liebknecht\u2011Haus angeschaut und überlegt, was in Lilos Szene wirklich auf dem Tisch liegen würde."],
-      m: "lr", items: [["bb-recherche.jpg", 1869 / 2812, "", "", "Rechercheboard"], ["bb-board.jpg", 2400 / 903, "", "", "Board"]] },
+      m: "lr", vl: 1, items: [["bb-recherche.jpg", 1869 / 2812, "", "", "Rechercheboard"], ["bb-board.jpg", 2400 / 903, "", "", "Board"]] },
     { h: "Set Design", p: ["Um unsere Props zeigen zu können, mussten wir uns zuerst überlegen, wo sie liegen. Nach dem Vorbild des Karl\u2011Liebknecht\u2011Hauses haben wir Lilos Schreibtisch in der Bezirkszentrale entworfen, mit allem, was dort hingehört. Meine Partnerin Josefin hat ihn dann gezeichnet."],
-      m: "lr", items: [[null, 1.15, "", "", "Set groß"], [null, 1.45, "", "", "Set klein"]] },
+      m: "lr", items: [["bb-set-hall.jpg", 1.4087, "", "", "Set"], ["bb-set-desk.jpg", 1, "", "", "Set"]] },
     { h: "Prozess", p: ["In InDesign und Illustrator haben wir jedes Dokument nachgebaut, vom Brief bis zum Ausweis. Auch Stempel und Beitragsmarken mussten wir selbst gestalten. Die Schrift stammt von der Schreibmaschine, aber da muss man aufpassen. Die meisten Schreibmaschinenschriften am Computer kommen von viel jüngeren Maschinen. Uns ist das einmal passiert, und die Profis haben es sofort gesehen."],
       m: "one", items: [["bb-schriftproben.jpg", 2000 / 1186, "", "", "Schriftproben"]],
-      rows: [{ full: 1, items: [["bb-layouts.jpg", 2400 / 1227, "", "", "Layouts aus InDesign und Illustrator"]] }, { full: 1, items: [["bb-marken.webp", 1.508, "", "", "Mitgliedsmarken"], ["bb-stempel-berlin.webp", 1, "", "", "Stempel"], ["bb-stempel-workshop.jpg", 1, "", "", "Stempelentwürfe"]] }] },
-    { h: "Digital Aging", stamp: "bb-stempel-stuttgart.png", p: ["Am Computer sieht ein frischer Stempel viel zu perfekt aus. Deshalb haben wir gelernt, Dokumente schon digital altern zu lassen. Mal fehlt beim Stempel etwas Tinte, mal läuft die Schrift leicht aus, als hätte das Farbband geschmiert. Auch die Texte haben wir oft ein bisschen schief gesetzt, und manchmal sogar einzelne Buchstaben, weil die Schreibmaschinen damals nicht so präzise waren."],
-      m: "pair", items: [["bb-plakat-vorher.jpg", 827 / 1170, "", "", "Plakat vorher"], ["bb-plakat-nachher.jpg", 839 / 1182, "", "", "Plakat nachher"]] },
+      rows: [{ full: 1, wide: 1, items: [["bb-layouts.jpg", 2400 / 1227, "", "", "Layouts aus InDesign und Illustrator"]] }, { full: 1, items: [["bb-marken.webp", 1.508, "", "", "Mitgliedsmarken"], ["bb-stempel-berlin.webp", 1, "", "", "Stempel"], ["bb-stempel-workshop.jpg", 1, "", "", "Stempelentwürfe"]] }] },
+    { h: "Digital Aging", p: ["Am Computer sieht ein frischer Stempel viel zu perfekt aus. Deshalb haben wir gelernt, Dokumente schon digital altern zu lassen. Mal fehlt beim Stempel etwas Tinte, mal läuft die Schrift leicht aus, als hätte das Farbband geschmiert. Auch die Texte haben wir oft ein bisschen schief gesetzt, und manchmal sogar einzelne Buchstaben, weil die Schreibmaschinen damals nicht so präzise waren."],
+      m: "pair", stamp: "bb-stempel-stuttgart.png", items: [["bb-plakat-vorher.jpg", 827 / 1170, "", "", "Plakat vorher"], ["bb-plakat-nachher.jpg", 839 / 1182, "", "", "Plakat nachher"]] },
     { h: "Analoges Aging", p: ["Danach ging es von Hand weiter. Wir haben die Ränder mit Wachs eingerieben, damit sie benutzt aussehen, Ecken abgerundet, Blätter geknickt, zerknüllt und an den Kanten leicht eingerissen. Dazu kam viel Stempeln und Nachstempeln, und manches haben wir mit Buntstift nachgeschrieben."],
       more: [{ h: "Papierauswahl", p: ["Weißes Papier war tabu, weil es vor der Kamera viel zu hell leuchtet, und so helles Papier gab es damals auch kaum. Trotzdem durfte nichts aussehen, als wäre es fast hundert Jahre alt. In der Szene ist es ja 1933, also müssen die Props wirken wie frisch gedruckt. Für die Zeitung haben wir lange nach Papier gesucht, das dünn genug ist, für die Ausweise brauchten wir dickes Papier mit Struktur. Dabei haben wir uns immer an Originalen orientiert."] }],
-      m: "one", items: [[null, 1.6, "", "", "Bild mit Hammer"]] },
+      m: "one", items: [["bb-making-of.jpg", 1.3333, "", "", "Analoges Aging"]] },
     { h: "Handschrift", p: ["Ich habe stundenlang geübt, wie Menschen damals geschrieben haben, und unzählige Schriften ausprobiert, bis ich sie mit Tinte nachschreiben konnte. Inzwischen hat das sogar ein bisschen auf meine eigene Handschrift abgefärbt. Damit habe ich Briefe, Umschläge und die Mappen für die Unterschriftenlisten beschriftet. Weil nicht jedes Dokument von derselben Person stammt, brauchte ich dafür verschiedene Handschriften."],
-      m: "pair", items: [["bb-handschrift-vorlage.jpg", 1052 / 962, "", "", "Handschrift Vorlage"], ["bb-brief.jpg", 1095 / 1400, "", "", "Brief"]],
-      rows: [{ items: [[null, 1.6, "", "", "Foto Brief"]] }] },
+      m: "pair", items: [["bb-handschrift-vorlage.jpg", 980 / 852, "", "", "Handschrift Vorlage"], ["bb-brief.jpg", 1095 / 1400, "", "", "Brief"]],
+      rows: [{ items: [["bb_01.jpg", 1.5003, "", "", "Brief"]] }] },
     { h: "Finale Props", tw: 1, p: ["Auf Lilos Schreibtisch liegt alles, was sie am 10.\u00a0Januar 1933 braucht. Ganz links liegt die Akte mit den Mitschriften aus der Bezirkszentrale, daneben der Reisepass ihres Freundes. Rechts liegt die Rote Fahne, die direkt im Karl\u2011Liebknecht\u2011Haus gedruckt wurde, dazu zwei farbige Flugblätter, eine weitere Zeitung, ein geöffneter Brief ihres Freundes, ein ausgefülltes Anmeldeformular und ein Wahlzettel für die Reichstagswahl.", "Ganz rechts liegt die zweite Akte, die der Roten Hilfe. Darunter folgen ein Antrag auf Mitgliedschaft in der KPD, ein ausgefüllter Funktionärsausweis, ein Brief ihres Vaters und ihre Mitgliedskarte. Weiter unten liegen die Unterschriftenliste der Studierenden ihrer Universität, eine Karte mit den geheimen Treffpunkten der Roten Hilfe, ein Flugblatt, eine Verbotsverfügung der Polizei und ein Brief von Lilo an ihren Vater.", "Ganz unten liegen die Rückseite des Reisepasses, eine Sammelliste und die Innenseite ihrer Mitgliedskarte mit den Beitragsmarken. Dazu kommt ihr Notizbuch mit allem, was wichtig ist, vom Einkaufen und Babysitten bis zu den geheimen Treffen mit ihrer Gruppe und den Terminen in der Zentrale der KPD."],
-      rows: [{ full: 1, wide: 1, items: [["bb_02.jpg", 1.5631, "", "", "Alle finalen Props"]] }, { full: 1, items: [["bb-wahlplakat-1.jpg", 0.707, "", "", "KPD Plakat"], ["bb-wahlplakat-2.jpg", 0.707, "", "", "KPD Plakat"], ["bb-wahlplakat-3.jpg", 0.707, "", "", "KPD Plakat"], ["bb-plakat-foto.jpg", 1082 / 1400, "", "", "Plakat Foto"]] }] },
+      rows: [{ full: 1, wide: 1, items: [["bb_02.jpg", 1.5631, "", "", "Finale Props"]] }, { full: 1, wide: 1, items: [["bb_03.jpg", 1.5631, "", "", "Finale Props"]] }, { full: 1, wide: 1, items: [["bb_04.jpg", 1.5631, "", "", "Finale Props"]] }, { full: 1, items: [["bb-wahlplakat-1.jpg", 0.707, "", "", "KPD Plakat"], ["bb-wahlplakat-2.jpg", 0.707, "", "", "KPD Plakat"], ["bb-wahlplakat-3.jpg", 0.707, "", "", "KPD Plakat"], ["bb-plakat-foto.jpg", 1082 / 1400, "", "", "Plakat Foto"]] }] },
     { p: ["Die drei Wahlplakate der KPD lagen nicht auf dem Tisch, sie hingen an der Wand und rufen zur Wahl auf. Dazu kommt Lilos persönlicher Kalender mit all ihren wichtigsten Terminen. Er ist nur bis Januar gefüllt, denn alles spielt am 10.\u00a0Januar 1933."], m: "one", items: [["bb-kalender.webp", 1.466, "", "", "Kalender"]] },
     { h: "Ausstellung", p: ["Ich war bei der Berliner Premiere der fünften Staffel von Babylon Berlin dabei. Im Sommer waren unsere Props außerdem Teil der Hauptausstellung an der HTW und haben dort viele Menschen begeistert."],
-      m: "pair", items: [[null, 0.75, "", "", "Ausstellung"], [null, 0.75, "", "", "Ausstellung"]],
-      rows: [{ items: [[null, 1.8, "", "", "Foto Premiere"]] }] },
+      m: "expo", items: [["bb-plakat.jpg", 0.7072, "", "", "Plakat Babylon Berlin"], ["bb-expo-1.jpg", 0.6665, "", "", "Ausstellung"], ["bb-premiere.jpg", 1.3333, "", "", "Premiere"]] },
   ],
 };
 /* [Datei, Seitenverhältnis, Bildunterschrift, Extra-Klasse, Platzhaltertext]: .jpg/.webp = Bild, yt:ID = YouTube mit Zwei-Klick, sonst Video im Loop */
@@ -647,7 +645,11 @@ const csPh = ([src, r, cap, cls, label]) => {
       ? `<div class="vid" id="vid" data-yt="${src.slice(3)}"><button class="vplay" type="button"><i></i><span>${T("play")}</span></button><p class="ytnote">${T("ytNote")}</p></div>`
       : /\.(jpg|webp|png)$/.test(src)
         ? `<img src="${src}" alt="${label || ""}" loading="lazy" draggable="false">`
-        : `<video src="${src}.mp4" poster="${src}.jpg" autoplay muted loop playsinline preload="metadata"></video>`;
+        : /^film:/.test(src)
+          ? `<video src="${src.slice(5)}.mp4" poster="${src.slice(5)}.jpg" controls playsinline preload="metadata"></video>`
+          : `<video src="${src}.mp4" poster="${src}.jpg" autoplay muted loop playsinline preload="${cls === "eager" ? "auto" : "metadata"}"></video>`;
+  if (cls === "id")
+    return `<figure class="cs-f cs-id" style="--r:${r}"><div class="idsw"><svg class="clip" viewBox="0 0 40 110" aria-hidden="true"><path d="M14 104V22a10 10 0 0 1 20 0v70a16 16 0 0 1-32 0V16" fill="none" stroke="url(#cg)" stroke-width="3.2" stroke-linecap="round"/><defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#8d939a"/><stop offset=".5" stop-color="#f2f3f4"/><stop offset="1" stop-color="#7d838a"/></linearGradient></defs></svg><img src="${src}" alt="${label}" loading="lazy" draggable="false"></div></figure>`;
   return `<figure class="cs-f${cls ? " cs-" + cls : ""}" style="--r:${r}"><div class="cs-box"${label ? ` data-l="${label}"` : ""}>${m}</div>${cap ? `<figcaption>${cap}</figcaption>` : ""}</figure>`;
 };
 /* Reihe gleich hoher Medien, rechtsbündig, nie höher als der Bildschirm */
@@ -661,10 +663,11 @@ function caseStudy(p, ix, l, pr, nx) {
     media = s => {
       const it = s.items || [];
       if (s.m === "big") return `<div class="cs-m cs-big" aria-label="${s.big.join(" ")}">${s.big.map(x => `<span>${x}</span>`).join("")}</div>`;
-      if (s.m === "lr") return `${csRow(it.slice(1), "cs-vids")}</div><div class="cs-web" style="--r:${it[0][1]}">${csPh(it[0])}</div>`;
+      if (s.m === "lr") return `${csRow(it.slice(1), "cs-vids" + (s.vl ? " cs-vl" : ""))}</div><div class="cs-web" style="--r:${it[0][1]}">${csPh(it[0])}</div>`;
+      if (s.m === "expo") return `<div class="cs-m cs-expo">${csRow(it.slice(0, 2), "cs-row")}${csPh(it[2])}</div>`;
       if (s.m === "why") return `<div class="cs-m cs-why">${csPh(it[0])}<div class="cs-stack" style="--r:${1 / (1 / it[1][1] + 1 / it[2][1])}">${csPh(it[1])}${csPh(it[2])}</div></div>`;
       if (!s.m) return "";
-      if (s.m === "pair" || s.m === "one") return csRow(it, "cs-m cs-row");
+      if (s.m === "pair" || s.m === "one") return csRow(it, "cs-m cs-row").replace(/<\/div>$/, s.stamp ? `<img class="cs-stov" src="${s.stamp}" alt="" loading="lazy"></div>` : "</div>");
       return `<div class="cs-m cs-${s.m}">${it.map(csPh).join("")}</div>`;
     },
     sec = s =>
@@ -673,7 +676,7 @@ function caseStudy(p, ix, l, pr, nx) {
         : s.m === "lr"
           ? `<section class="cs-s cs-pitch"><div class="cs-pl">${text(s)}${media(s)}${rows(s)}</section>`
           : `<section class="cs-s">${text(s)}${media(s)}${rows(s)}</section>`,
-    text = s => `<div class="cs-t${s.tw ? " cs-tw" : ""}${s.stamp ? " cs-hasst" : ""}">${s.h ? `<h2>${s.h}</h2>` : ""}${s.tw ? para(s.p.slice(0, 2)) + `<p class="bal">${s.p[2]}</p>` : para(s.p)}${s.stamp ? `<img class="cs-stamp" src="${s.stamp}" alt="" loading="lazy">` : ""}${s.days ? `<dl class="cs-days">${s.days.map((d, i) => `<dt>Tag ${i + 1}</dt><dd>${d}</dd>`).join("")}</dl>` : ""}${para(s.p2)}${(s.more || []).map(x => `<h2 class="cs-h2b">${x.h}</h2>${para(x.p)}`).join("")}</div>`,
+    text = s => `<div class="cs-t${s.tw ? " cs-tw" : ""}">${s.h ? `<h2>${s.h}</h2>` : ""}${s.tw ? para(s.p.slice(0, 2)) + `<p class="bal">${s.p[2]}</p>` : para(s.p)}${s.days ? `<dl class="cs-days">${s.days.map((d, i) => `<dt>Tag ${i + 1}</dt><dd>${d}</dd>`).join("")}</dl>` : ""}${para(s.p2)}${(s.more || []).map(x => `<h2 class="cs-h2b">${x.h}</h2>${para(x.p)}`).join("")}</div>`,
     rows = s => (s.rows || []).map(r => csRow(r.items, "cs-row cs-rw" + (r.full ? " cs-full" : "") + (r.wide ? " cs-wide" : ""))).join("");
   return `<div class="proj full cs"><a class="cs-back" href="#work" aria-label="${T("back")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
 <section class="cs-s cs-head"><div class="cs-ti"><p class="pcnt">${pad2(ix + 1)} / ${pad2(l.length)}</p><h1>${p.n}</h1></div><div class="cs-t">${D.intro ? `<p class="bal">${D.intro}</p>` : [].concat(p.d[langIndex()]).map(t => `<p class="bal">${t}</p>`).join("")}</div>
@@ -728,50 +731,35 @@ function csBalance() {
       }
       return k;
     };
-    // DP mit fester Zeilenzahl: Summe der quadrierten Lücken minimal (letzte Zeile zählt mit)
-    const solve = (Wt, lines) => {
-      const INF = 1e18,
-        cost = Array.from({ length: lines + 1 }, () => new Array(n + 1).fill(INF)),
-        from = Array.from({ length: lines + 1 }, () => new Array(n + 1).fill(-1));
-      cost[0][0] = 0;
-      for (let k = 1; k <= lines; k++)
-        for (let j = 1; j <= n; j++)
-          for (let i = j - 1; i >= 0; i--) {
-            const L = lw(i, j);
-            if (L > Wt) break;
-            if (cost[k - 1][i] === INF) continue;
-            const c = cost[k - 1][i] + (Wt - L) ** 2 * (k === lines && j === n ? 0.6 : 1);
-            if (c < cost[k][j]) { cost[k][j] = c; from[k][j] = i; }
-          }
-      if (cost[lines][n] === INF) return null;
-      const out = [];
-      for (let k = lines, j = n; k > 0; k--) { const i = from[k][j]; out.unshift([i, j]); j = i; }
-      return out;
-    };
-    // so wenige Zeilen wie möglich, dann die Breite suchen, bei der alle Zeilen am gleichmäßigsten sind
-    const lines = greedy(W);
-    let br = null, best = Infinity;
-    for (let Wt = W; Wt > W * 0.82; Wt -= 2) {
-      if (greedy(Wt) > lines) break;
-      const r = solve(Wt, lines);
-      if (!r) continue;
-      const ls = r.map(([i, j]) => lw(i, j)),
-        spread = Math.max(...ls) - Math.min(...ls.slice(0, -1).concat(ls[ls.length - 1] + 0.25 * (Math.max(...ls) - ls[ls.length - 1])));
-      if (spread < best - 1) { best = spread; br = r; }
-    }
-    if (!br) { el.textContent = src; continue; }
-    const max = Math.max(...br.map(([i, j]) => lw(i, j))),
-      fs = parseFloat(cs.fontSize);
-    el.innerHTML = br
-      .map(([i, j]) => {
-        const gap = max - lw(i, j),
-          t = words.slice(i, j).join(" "),
-          g = j - i - 1,
-          ls = Math.min(gap * 0.35 / Math.max(1, t.length - 1), fs * 0.015),
-          ws = g ? Math.min((gap - ls * (t.length - 1)) / g, fs * 0.16) : 0;
-        return `<span style="letter-spacing:${ls.toFixed(3)}px;word-spacing:${ws.toFixed(3)}px">${t}</span>`;
-      })
-      .join("");
+    // Linksbündiger Flattersatz mit logischen Umbrüchen: so wenige Zeilen wie möglich, keine Trennungen,
+    // keine Zeile endet auf einem kleinen Wort (der, und, mit …), dazu ein ruhiger, aber natürlicher Rand
+    const weak = /^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|und|oder|mit|für|zu|zum|zur|in|im|an|am|auf|aus|von|vom|bei|bis|als|wie|so|ob|dass|the|a|an|and|or|of|to|in|on|at|for|with|by|from|as|that|is|my|our|I)$/i;
+    const INF = 1e18,
+      run = lines => {
+        const cost = Array.from({ length: lines + 1 }, () => new Array(n + 1).fill(INF)),
+          from = Array.from({ length: lines + 1 }, () => new Array(n + 1).fill(-1));
+        cost[0][0] = 0;
+        for (let k = 1; k <= lines; k++)
+          for (let j = 1; j <= n; j++)
+            for (let i = j - 1; i >= 0; i--) {
+              const L = lw(i, j);
+              if (L > W) break;
+              if (cost[k - 1][i] === INF) continue;
+              const last = k === lines && j === n,
+                c = cost[k - 1][i] + (last ? (j - i < 2 || L < W * 0.3 ? 200 : 0) : ((W - L) / W) ** 2 * 100 + (weak.test(words[j - 1]) ? 80 : 0));
+              if (c < cost[k][j]) { cost[k][j] = c; from[k][j] = i; }
+            }
+        const br = [];
+        if (cost[lines][n] < INF) for (let k = lines, j = n; k > 0; k--) { const i = from[k][j]; br.unshift([i, j]); j = i; }
+        return [cost[lines][n] + lines * 70, br];
+      };
+    // eine Zeile mehr ist nur erlaubt, wenn die Umbrüche dadurch deutlich logischer werden
+    const g = greedy(W),
+      [c1, b1] = run(g),
+      [c2, b2] = run(g + 1),
+      br = c2 < c1 ? b2 : b1;
+    if (!br.length) { el.textContent = src; continue; }
+    el.innerHTML = br.map(([i, j]) => `<span>${words.slice(i, j).join(" ")}</span>`).join("");
   }
 }
 addEventListener("resize", () => (csBalance(), csBig()));
@@ -1362,8 +1350,8 @@ const HomePhotos = (() => {
 const Intro = (() => {
   const v = document.querySelector(".intro"),
     desktop = matchMedia("(min-width:901px)"),
-    DARK = 5.2, // bis hier ist der Hintergrund schwarz
-    GOLD = 27.8; // ab hier gold
+    DARK = 5.05, // bis hier ist der Hintergrund schwarz
+    GOLD = 26.4; // ab hier gold
   let raf = 0;
   const skin = () => {
     if (v.closest(".slide-out")) return; // beim Folienwechsel nimmt die Startseite die Farben selbst mit
