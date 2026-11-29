@@ -2683,3 +2683,10 @@ body.cx-gold,body.cx-gold header{background:#c9a76a}
 @media(hover:none){.fe-i::after,.mc .mm::after{transition:opacity .3s ease}}
 @media(max-width:900px){.cs-stov{left:-8%;width:40%}}
 .cs{overflow-x:clip}
+/* Infektionskrankheiten: Cover bei Work mit zartem Rand wegen des weißen Rands */
+.fe-i img[src$="mag-cover.jpg"],.mc img[src$="mag-cover.jpg"]{outline:1px solid rgba(0,0,0,.2);outline-offset:-1px}
+/* mehr Luft zwischen Text und folgender Bildreihe */
+.cs-s>.cs-t+.cs-rw.cs-full:not(.cs-ng){margin-top:56px}
+/* Dasein: Text zwischen Übersicht und Karussell */
+.ds-txt{margin:clamp(80px,10vw,140px) 0!important;padding:0!important}
+.ds-txt .cs-s{margin:0}

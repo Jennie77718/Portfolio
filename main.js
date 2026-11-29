@@ -577,7 +577,7 @@ function project(k) {
             : p.ph
                 ? photo(p, back, ix, l, pr, nx)
                 : `<div class="proj full"><div class="bar">${back}</div>${head(p, ix, l, placeholderTile(p.n))}</div>`;
-  if (p.cs) document.fonts.ready.then(() => (csBalance(), csBig()));
+  document.fonts.ready.then(() => (csBalance(), csBig()));
   document.querySelectorAll("#project .cs-ds img").forEach(im => (im.parentNode.onclick = () => lightbox(im)));
 }
 /* Fallstudie (Trenn dich): Text im linken Drittel, Medien rechtsbündig, gleiche Abstände */
@@ -616,10 +616,10 @@ const CS_MG = {
   s: [
     { h: "Herangehensweise", p: ["Unser Text stammt vom Robert Koch Institut und erklärt Infektionskrankheiten von A bis Z. Am Inhalt durften wir nichts ändern, also lag alles in der Gestaltung. Mit Bildern, Farben und Schrift haben wir die Seiten so aufgebaut, dass man gern weiterliest."],
       m: "one", items: [["magazin", 16 / 9]] },
-    { h: "Warum das Thema", p: ["Das Projekt ist fiktiv. Wir haben es für Wartezimmer entwickelt, einen ausgedachten Verband, der Magazine für Arztpraxen herausgibt. Man kann sie dort lesen und auch mitnehmen.", "Denn wo liest man heute noch gedruckte Magazine? Im Wartezimmer. Medizinische Broschüren und Informationsmaterialien sind aber oft kompliziert oder langweilig geschrieben. Deshalb erklärt jeder Band eine Krankheit so einfach und lebendig, dass man gern weiterblättert, gerade auch als Kind oder Jugendliche*r."],
+    { h: "Thema", p: ["Das Projekt ist fiktiv. Wir haben es für Wartezimmer entwickelt, einen ausgedachten Verband, der Magazine für Arztpraxen herausgibt. Man kann sie dort lesen und auch mitnehmen.", "Denn wo liest man heute noch gedruckte Magazine? Im Wartezimmer. Medizinische Broschüren und Informationsmaterialien sind aber oft kompliziert oder langweilig geschrieben. Deshalb erklärt jeder Band eine Krankheit so einfach und lebendig, dass man gern weiterblättert, gerade auch als Kind oder Jugendliche*r."],
       m: "one", items: [["mag-cover-bund.jpg", 2576 / 1778, "", "ln", "Rückseite und Vorderseite"]] },
-    { h: "Warum diese Stilmittel", p: ["Pink und Schwarz sind ein starkes Paar. Pink wirkt freundlich und ein bisschen frech. Es nimmt einem ernsten Thema die Schwere und fällt zwischen grauen Broschüren sofort auf. Schwarz gibt Halt und sorgt für den stärksten Kontrast.", "Genau davon lebt die Typografie. Die schmale, fette Korolev Compressed steht schwarz auf Pink oder pink auf Schwarz und springt sofort ins Auge. Der Fließtext in Source Sans bleibt dagegen ruhig und klar, damit man auch längere Abschnitte mühelos liest."],
-      rows: [{ full: 1, wide: 1, items: [["mag-schrift.jpg", 1.4, "", "", "Headline"], [null, 1.4, "", "dk", "Source Sans Variable folgt"], ["mag-farbe.jpg", 1, "", "", "Farbe"]] }] },
+    { h: "Stilmittel", p: ["Pink und Schwarz sind ein starkes Paar. Pink wirkt freundlich und ein bisschen frech. Es nimmt einem ernsten Thema die Schwere und fällt zwischen grauen Broschüren sofort auf. Schwarz gibt Halt und sorgt für den stärksten Kontrast.", "Genau davon lebt die Typografie. Die schmale, fette Korolev Compressed steht schwarz auf Pink oder pink auf Schwarz und springt sofort ins Auge. Der Fließtext in Source Sans bleibt dagegen ruhig und klar, damit man auch längere Abschnitte mühelos liest."],
+      rows: [{ full: 1, wide: 1, items: [["mag-schrift.jpg", 1.4, "", "", "Headline"], ["mag-text.jpg", 2059 / 1540, "", "", "Text Source Sans Variable"], ["mag-farbe.jpg", 1, "", "", "Farbe"]] }] },
     { m: "ov",
       items: [1, 2, 14, 10, 13, 4, 12, 16, 19, 6, 20, 7].map(n => `mag-ds-${String(n).padStart(2, "0")}.jpg`) },
     { rows: [{ full: 1, wide: 1, items: [["mag-mockup-2.jpg", 1125 / 1398, "", "", "Magazinstapel"], ["mag-mockup-1.jpg", 2576 / 1852, "", "", "Doppelseite Frühere Infektionskrankheiten"]] }] },
@@ -807,6 +807,12 @@ function head(p, ix, l, right) {
  <div class="pcols"><div class="ptxt">${txt}</div><dl class="pdl">${rows.map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join("")}</dl></div></div>
  <div class="pinr">${right}</div></div>`;
 }
+const DASEIN_TEXT = [
+  ["Wie es dazu kam", ["Dasein ist eine freie Serie. Ich habe mehrere Hospize angeschrieben und über die Pflegekräfte einen Brief an die Bewohner*innen weitergeben lassen. Darin stand, dass ich gern fotografieren und Gespräche führen möchte, weil ich verstehen will, wie es sich anfühlt, am Ende des Lebens zu stehen. Wer sich darauf einlassen wollte, konnte sich über die Pflegekräfte bei mir melden. Es kamen viele Absagen und zwei Zusagen."]],
+  ["Die Begegnungen", ["Mit diesen beiden Menschen habe ich viel Zeit verbracht. Wir haben darüber gesprochen, wie es ihnen geht, was ihnen Angst macht und was ihnen trotz allem noch Freude bereitet. Wir haben zusammen geweint und mindestens genauso viel gelacht. Sie haben mir ihre Zimmer gezeigt, die Dinge, die sie mitgebracht haben, und erzählt, was ihnen daran wichtig ist.", "Eine der beiden habe ich zwei Wochen lang begleitet. Der andere starb vier Tage nach unserem ersten Treffen. An seinem letzten Tag war ich noch bei ihm und habe ihm die Fotos gebracht."]],
+  ["Die Bilder", ["Die Fotos sind bewusst dokumentarisch und zurückhaltend. Ich wollte nichts inszenieren und nichts beschönigen, sondern leise zeigen, was da ist. Die Menschen, ihre Räume und die kleinen Dinge, die ihnen etwas bedeuten."]],
+  ["Warum", ["Mit Dasein möchte ich diesen beiden Menschen einen Ort geben, an dem sie gesehen werden. Eine schwere Krankheit kann jeden treffen, oft schneller als gedacht. Das Thema ist traurig, aber es gehört zum Leben dazu. Und es hat mir gezeigt, wie viel es bedeutet, einfach da zu sein. Menschen am Lebensende freuen sich, wenn man ganz normal mit ihnen redet, sie neu kennenlernt und in ihnen mehr sieht als ihre Krankheit."]],
+];
 const DASEIN_SERIES = [
   "person1_01",
   "person1_02",
@@ -1104,6 +1110,7 @@ function photo(p, back, ix, l, pr, nx) {
   return `<div class="proj full"><div class="bar">${back}</div>
  ${head(p, ix, l, `<div class="hbox" id="hbox"><img class="phero" src="${MEDIA[p.hero || p.im].u}" alt="${p.n}"><img class="hpop" src="${MEDIA.IMG_1073.u}" alt="${T("expo")}"></div>`)}
  <div class="expo"><div class="ex2"><div class="ov" id="ov">${DASEIN_SERIES.map((k, i) => `<div class="rv ${i < 5 ? "r1" : "r2"}" style="--d:${(i % 5) * 0.07 + Math.floor(i / 5) * 0.12}s;--i:${i % 5}">${img(k, i)}</div>`).join("")}</div></div></div>
+ <div class="cs ds-txt"><section class="cs-s"><div class="cs-t">${DASEIN_TEXT.map(([h, ps], i) => `<h2${i ? ' class="cs-h2b"' : ""}>${h}</h2>${ps.map(t => `<p class="bal">${t}</p>`).join("")}`).join("")}</div></section></div>
  <div class="car"><div class="track" id="track">${DASEIN_SERIES.map((k, i) => `<div class="ti">${img(k, i)}</div>`).join("")}</div><button class="swipe" id="swipe">${T("swipeClick")}</button></div>
  ${l.length > 1 ? `<div class="pn"><a href="#work/${pr}">${T("prev")}</a><a href="#work/${nx}">${T("next")}</a></div>` : ""}</div>`;
 }
