@@ -244,6 +244,7 @@ const PROJECTS = [
   },
   {
     n: "Trenn dich",
+    nm: ["Trash ABC", "Müll ABC"],
     cs: "td",
     t: [3, 4, 0],
     o: 1,
@@ -276,6 +277,7 @@ const PROJECTS = [
   },
   {
     n: "Infektionskrankheiten",
+    nm: ["Infectious Diseases", "Infektionskrankheiten"],
     cs: "mg",
     t: [1, 9],
     o: 4,
@@ -361,14 +363,14 @@ function workCard(p, n, i) {
     ar = m ? m.r : [3 / 4, 1, 4 / 3, 4 / 5][i % 4];
   const media = m
     ? m.ph
-      ? placeholderTile(p.n)
+      ? placeholderTile(pn(p))
       : m.v
         ? `<video src="${m.u}" poster="${m.p || ""}" autoplay muted loop playsinline preload="auto"></video>`
-        : `<img src="${m.u}" alt="${p.n}" loading="lazy" draggable="false">`
-    : `<div class="mph" style="background:${p.bg};color:${p.fg}"><span>${p.n}</span></div>`;
+        : `<img src="${m.u}" alt="${pn(p)}" loading="lazy" draggable="false">`
+    : `<div class="mph" style="background:${p.bg};color:${p.fg}"><span>${pn(p)}</span></div>`;
   return {
     ar,
-    html: `<a class="mc" href="#work/${n}"><div class="mm" style="aspect-ratio:${ar}">${media}</div><div class="mt"><b>${p.n}</b><span>${meta(p)}</span></div></a>`,
+    html: `<a class="mc" href="#work/${n}"><div class="mm" style="aspect-ratio:${ar}">${media}</div><div class="mt"><b>${pn(p)}</b><span>${meta(p)}</span></div></a>`,
   };
 }
 function work() {
@@ -424,14 +426,14 @@ function fisheye() {
   const media = ([p]) => {
     const m = MEDIA[p.st[0]];
     return m.ph
-      ? placeholderTile(p.n)
+      ? placeholderTile(pn(p))
       : m.v
         ? `<video src="${m.u}" poster="${m.p || ""}" autoplay muted loop playsinline preload="auto"></video>`
-        : `<img src="${m.u}" alt="${p.n}" draggable="false">`;
+        : `<img src="${m.u}" alt="${pn(p)}" draggable="false">`;
   };
   $("#stream").innerHTML =
     `<div class="fe" id="fe"><div class="fe-st" id="fest">${items.map((x, k) => `<a class="fe-i" href="#work/${x[1]}" data-r="${MEDIA[x[0].st[0]].r || 1.5}">${media(x)}</a>`).join("")}
- <p class="fe-cap" id="fecap"></p><ol class="fe-n">${items.map((x, k) => `<li><a href="#work/${x[1]}">${x[0].n}</a></li>`).join("")}</ol></div></div>`;
+ <p class="fe-cap" id="fecap"></p><ol class="fe-n">${items.map((x, k) => `<li><a href="#work/${x[1]}">${pn(x[0])}</a></li>`).join("")}</ol></div></div>`;
   const fe = $("#fe"),
     st = $("#fest"),
     els = [...st.querySelectorAll(".fe-i")],
@@ -515,7 +517,7 @@ function fisheye() {
         it = items[best];
       if (cp && it && cp.dataset.i != best) {
         cp.dataset.i = best;
-        cp.innerHTML = `<b>${it[0].n}</b><span>${meta(it[0])}</span>`;
+        cp.innerHTML = `<b>${pn(it[0])}</b><span>${meta(it[0])}</span>`;
       }
     }
   }
@@ -571,12 +573,12 @@ function project(k) {
     : p.fs
       ? fashion(p, back, ix, l, pr, nx)
       : p.vs
-        ? `<div class="proj full"><div class="bar">${back}</div>${head(p, ix, l, `<video src="${MEDIA[p.vs].u}" poster="${MEDIA[p.vs].p}" autoplay muted loop playsinline></video>`)}${p.after ? `<div class="aftw"><img class="zoom" src="${p.after}" alt="${p.n}" loading="lazy"></div>` : ""}${l.length > 1 ? `<div class="pn"><a href="#work/${pr}">${T("prev")}</a><a href="#work/${nx}">${T("next")}</a></div>` : ""}</div>`
+        ? `<div class="proj full"><div class="bar">${back}</div>${head(p, ix, l, `<video src="${MEDIA[p.vs].u}" poster="${MEDIA[p.vs].p}" autoplay muted loop playsinline></video>`)}${p.after ? `<div class="aftw"><img class="zoom" src="${p.after}" alt="${pn(p)}" loading="lazy"></div>` : ""}${l.length > 1 ? `<div class="pn"><a href="#work/${pr}">${T("prev")}</a><a href="#work/${nx}">${T("next")}</a></div>` : ""}</div>`
         : p.hd
-            ? `<div class="proj full"><div class="bar">${back}</div>${head(p, ix, l, MEDIA[p.hd].ph ? placeholderTile(p.n) : `<img class="zoom" src="${MEDIA[p.hd].u}" alt="${p.n}">`)}${l.length > 1 ? `<div class="pn"><a href="#work/${pr}">${T("prev")}</a><a href="#work/${nx}">${T("next")}</a></div>` : ""}</div>`
+            ? `<div class="proj full"><div class="bar">${back}</div>${head(p, ix, l, MEDIA[p.hd].ph ? placeholderTile(pn(p)) : `<img class="zoom" src="${MEDIA[p.hd].u}" alt="${pn(p)}">`)}${l.length > 1 ? `<div class="pn"><a href="#work/${pr}">${T("prev")}</a><a href="#work/${nx}">${T("next")}</a></div>` : ""}</div>`
             : p.ph
                 ? photo(p, back, ix, l, pr, nx)
-                : `<div class="proj full"><div class="bar">${back}</div>${head(p, ix, l, placeholderTile(p.n))}</div>`;
+                : `<div class="proj full"><div class="bar">${back}</div>${head(p, ix, l, placeholderTile(pn(p)))}</div>`;
   document.fonts.ready.then(() => (csBalance(), csBig()));
   document.querySelectorAll("#project .cs-ds img").forEach(im => (im.parentNode.onclick = () => lightbox(im)));
 }
@@ -655,6 +657,54 @@ const CS_BB = {
       m: "expo", items: [["bb-expo-2.jpg", 0.6665, "", "", "Ausstellung"], ["bb-expo-1.jpg", 0.6665, "", "", "Ausstellung"], ["bb-premiere.jpg", 1.3333, "", "", "Premiere"]] },
   ],
 };
+/* Englische Fassung der Fallstudien, Schlüssel ist die deutsche Überschrift (oder der Anfang des ersten Absatzes) */
+const CS_EN = {
+  // Müll ABC
+  Aufgabe: { h: "The brief", p: ["During a short project week, we had five days to programme a generative typographic tool. We approached it the other way round. First we built the tool, and only then did we develop a use case and a marketing strategy for it."],
+    days: ["Exploring code", "First prototype", "Refining the code", "Building the campaign", "Presentation"],
+    p2: ["It all began with a crocheted apple that I rebuilt in code. From there grew an alphabet of fruit, A for apple, B for banana."] },
+  "Neuer Look": { h: "A new look", p: ["We then traded the crochet look for linocut. It feels bold and raw, and its colours blend when printed on top of one another. The tool does exactly that. Each new letter is layered over the last until red, green and yellow slowly turn brown. We developed the graphics together with Claude, and every one of them lands somewhere new each time."] },
+  "Wofür?": { h: "What for?", p: ["Next, we asked ourselves where the tool might belong, from supermarkets to dietary supplements. In the end we arrived at the BSR, Berlin’s waste management company, whose campaigns are known across the city for their wit."] },
+  "5 Kategorien": { h: "Five categories", p: ["The fruit became five categories, one for each bin. Glass, paper, organic waste, recyclables and residual waste. The more you type, the more everything merges into a brown mass that can no longer be separated, just like waste thrown into the wrong bin."] },
+  "Das Plakat": { h: "The poster", p: ["The tool is aimed above all at young people. They are invited to combine youth slang with waste vocabulary and write their own slogans for the streets of Berlin. That is why the poster is kept as simple as possible, a single headline set entirely in capitals, legible at a passing glance."] },
+  Konfigurator: { h: "Configurator", p: ["At first there were far too many settings, even a second texture made of crochet graphics. So we decluttered, fittingly for the subject. Now you simply choose a word, a bin and a format. The result can be saved as an image or as a video for social media. The posters themselves are printed on recycled paper, which is where the beige background comes from."] },
+  Pitch: { h: "Pitch", p: ["The tool lives on the BSR website, and a campaign invites all of Berlin to take part. The best posters then appear across the city or run on social media."] },
+  "Probier’s aus!": { h: "Try it yourself!" },
+  Ausblick: { h: "Outlook", p: ["For us, the project is far from finished. We believe that separating waste becomes more engaging when the city itself has a voice. That is why we want to simplify the configurator even further and present the project to the BSR."] },
+  // Infektionskrankheiten
+  Herangehensweise: { h: "Approach", p: ["Our source text comes from the Robert Koch Institute and covers infectious diseases from A to Z. We were not allowed to change a single word, so everything depended on the design. Through images, colour and typography, we shaped the pages so that readers want to keep going."] },
+  Thema: { h: "Concept", p: ["The project is fictional. We developed it for Wartezimmer, an imaginary association that publishes magazines for doctors’ surgeries, to be read in the waiting room and taken home.", "After all, where do people still read printed magazines? In the waiting room. Yet medical brochures and information leaflets are often complicated or simply dull. Each issue therefore explains one illness so clearly and vividly that you want to keep turning the pages, children and teenagers included."] },
+  Stilmittel: { h: "Visual language", p: ["Pink and black make a strong pair. Pink feels friendly and a little cheeky. It lightens a serious subject and stands out instantly among grey brochures. Black provides structure and the strongest possible contrast.", "The typography thrives on exactly that. The narrow, heavy Korolev Compressed appears black on pink or pink on black and catches the eye at once. The body text in Source Sans, by contrast, stays calm and clear, so that even longer passages read effortlessly."] },
+  // Props Babylon Berlin
+  "Schein Kollektiv": { h: "Schein Kollektiv", p: ["Schein Kollektiv is a Berlin design studio that creates graphic props for film and television, including The Hunger Games and Babylon Berlin. They have been part of Babylon Berlin since its first season, and for the fifth season we had the opportunity to work with them."] },
+  Persona: { h: "Persona", p: ["Each group was assigned a scene from the series, and ours was the KPD district headquarters. After extensive research, we came across Liselotte Herrmann. She studied in Berlin, joined the KPD in 1931 and openly protested against Hitler’s rise to power. She later joined the resistance and, in 1938, became the first woman in Nazi Germany to be executed for political reasons. Her life became the basis for our persona, Lilo Storch, who works at the district headquarters. We changed her name and a few dates to give ourselves more creative freedom. All props are set on the same day, 10 January 1933."] },
+  Recherche: { h: "Research", p: ["10 January 1933 lies just three weeks before the Nazi seizure of power. The mood is tense, and no one knows what will come next. We researched the history, Lilo herself and authentic documents from the period. For the KPD, we studied the Karl Liebknecht House and considered what would really have been lying on Lilo’s desk."] },
+  "Set Design": { h: "Set design", p: ["Before we could present our props, we had to decide where they would be. Modelled on the Karl Liebknecht House, we designed Lilo’s desk at the district headquarters with everything that belongs there. My partner Josefin then drew it."] },
+  Prozess: { h: "Process", p: ["We recreated every document in InDesign and Illustrator, from letters to identity cards. We also had to design our own stamps and membership stamps. The type comes from the typewriter, but this requires real care. Most typewriter fonts on the computer are based on much later machines. It happened to us once, and the professionals spotted it immediately."] },
+  "Digital Aging": { h: "Digital ageing", p: ["On screen, a fresh stamp looks far too perfect. So we learned to age documents digitally. Sometimes a stamp is missing a little ink, sometimes the type bleeds slightly, as if the ribbon had smudged. We also often set the text slightly askew, and occasionally even individual letters, because typewriters of the time were not that precise."] },
+  "Analoges Aging": { h: "Analogue ageing", p: ["Then the work continued by hand. We rubbed the edges with wax so they would look handled, rounded corners, folded and crumpled sheets and tore the edges slightly. There was a great deal of stamping and restamping, and some details were traced over with coloured pencil."],
+    more: [{ h: "Paper selection", p: ["White paper was off limits, as it glows far too brightly on camera, and paper that bright hardly existed at the time anyway. Nothing could look almost a hundred years old either. The scene takes place in 1933, so the props had to look freshly printed. For the newspaper, we searched a long time for paper thin enough, while the identity cards needed thick, textured stock. Throughout, we worked closely from originals."] }] },
+  Handschrift: { h: "Handwriting", p: ["I spent hours practising how people wrote at the time and tried countless scripts until I could reproduce them in ink. By now it has even rubbed off on my own handwriting a little. I used it to write letters, envelopes and the folders for the signature lists. Since not every document comes from the same person, I needed several different hands."] },
+  "Finale Props": { h: "Final props", p: ["Lilo’s desk holds everything she needs on 10 January 1933. On the far left lies the file with minutes from the district headquarters, next to it her boyfriend’s passport. To the right is the Rote Fahne, printed directly at the Karl Liebknecht House, along with two coloured leaflets, another newspaper, an opened letter from her boyfriend, a completed registration form and a ballot paper for the Reichstag election.", "On the far right lies the second file, belonging to the Rote Hilfe. Below it are an application for KPD membership, a completed functionary’s card, a letter from her father and her membership card. Further down are the signature list of students from her university, a map of the Rote Hilfe’s secret meeting points, a leaflet, a police prohibition order and a letter from Lilo to her father.", "At the very bottom are the back of the passport, a collection list and the inside of her membership card with its dues stamps. Then there is her notebook, holding everything that matters, from shopping and babysitting to secret meetings with her group and appointments at KPD headquarters."] },
+  "Die drei Wahlplakate": { p: ["The three KPD election posters were not on the desk but hung on the wall, calling on people to vote. They are joined by Lilo’s personal calendar with all her most important appointments. It is only filled in up to January, as everything takes place on 10 January 1933."] },
+  Ausstellung: { h: "Exhibition", p: ["I attended the Berlin premiere of the fifth season of Babylon Berlin. In the summer, our props were also part of the main exhibition at HTW Berlin, where they captivated many visitors."] },
+};
+const csEn = s => (lang === "en" && (CS_EN[s.h] || CS_EN[(s.p || [""])[0].slice(0, 20)])) || {};
+Object.assign(CS_TD, { en: { ctx: "<span class='cs-mw'>Short project week, 5th semester,</span> with Philine Krüger" } });
+Object.assign(CS_BB, { en: { ctx: "<span class='cs-mw'>Semester project, 4th semester,</span> with Josefin Steiner and Schein Kollektiv" } });
+Object.assign(CS_MG, {
+  en: {
+    ctx: "<span class='cs-mw'>End-of-semester project, with</span> Marlene Müller, supervised by Prof. Jürgen Huber",
+    intro: ["In our first semester, we were asked to choose a text and, without altering it, turn it into a magazine or book. We found a text on the subject of illness.", "It became one issue of a magazine series designed specifically for doctors’ waiting rooms. The series aims to inform people in plain language and with strong visual appeal. Each issue has its own colour, but always the same yellow headline. For this issue, we chose infectious diseases."],
+  },
+});
+const DASEIN_TEXT_EN = [
+  ["How it came about", ["Dasein is a self-initiated series. I contacted several hospices and asked the nursing staff to pass on a letter to the residents. In it, I explained that I would like to take photographs and have conversations, because I wanted to understand what it feels like to stand at the end of one’s life. Anyone willing to take part could reach me through the staff. There were many refusals and two acceptances."]],
+  ["The encounters", ["I spent a great deal of time with these two people. We talked about how they were feeling, what frightened them and what still brought them joy despite everything. We cried together and laughed at least as much. They showed me their rooms and the things they had brought with them, and told me what those things meant to them.", "I accompanied one of them for two weeks. The other passed away four days after our first meeting. I was with him on his last day and brought him the photographs."]],
+  ["The images", ["The photographs are deliberately documentary and restrained. I wanted to stage nothing and embellish nothing, but quietly show what was there. The people, their rooms and the small things that meant something to them."]],
+  ["Why", ["With Dasein, I want to give these two people a place where they are seen. A serious illness can strike anyone, often sooner than expected. The subject is sad, but it is part of life. And it showed me how much it means simply to be there. People at the end of their lives are glad when you talk to them as you would to anyone, get to know them anew and see more in them than their illness."]],
+];
+const pn = p => (p.nm ? p.nm[langIndex()] : p.n);
 /* [Datei, Seitenverhältnis, Bildunterschrift, Extra-Klasse, Platzhaltertext]: .jpg/.webp = Bild, yt:ID = YouTube mit Zwei-Klick, sonst Video im Loop */
 const csPh = ([src, r, cap, cls, label]) => {
   const m = !src
@@ -673,7 +723,8 @@ const csPh = ([src, r, cap, cls, label]) => {
 /* Reihe gleich hoher Medien, rechtsbündig, nie höher als der Bildschirm */
 const csRow = (it, cls) => `<div class="${cls}" style="--rs:${it.reduce((a, x) => a + x[1], 0)};--n:${it.length}">${it.map(csPh).join("")}</div>`;
 function caseStudy(p, ix, l, pr, nx) {
-  const D = { td: CS_TD, bb: CS_BB, mg: CS_MG }[p.cs],
+  const D0 = { td: CS_TD, bb: CS_BB, mg: CS_MG }[p.cs],
+    D = lang === "en" && D0.en ? { ...D0, ...D0.en } : D0,
     v = x => (Array.isArray(x) ? x[langIndex()] : x),
     cats = p.t.filter(i => !CATEGORIES[i].hide).map(i => `<a href="#work/cat/${i + 1}">${categoryName(i).toUpperCase()}</a>`).join(" / "),
     meta = [[T("mYear"), p.y], [T("mCat"), cats], [T("mCtx"), D.ctx], [T("mRole"), v(p.ro)], [T("mSw"), D.sw]],
@@ -689,16 +740,20 @@ function caseStudy(p, ix, l, pr, nx) {
       if (s.m === "pair" || s.m === "one") return csRow(it, "cs-m cs-row").replace("</div></figure>", s.stamp ? `</div><img class="cs-stov" src="${s.stamp}" alt="" loading="lazy"></figure>` : "</div></figure>");
       return `<div class="cs-m cs-${s.m}">${it.map(csPh).join("")}</div>`;
     },
-    sec = s =>
+    sec = s0 => {
+      const s = { ...s0, ...csEn(s0) };
+      return secH(s);
+    },
+    secH = s =>
       s.m === "tool"
-        ? `<section class="cs-s cs-try"><div class="cs-t"><h2>${s.h}</h2></div><div class="cs-tool"><iframe class="toolf" src="${p.tool}#${lang}" title="${p.n} Tool" loading="lazy"></iframe><button type="button" class="toolopen" data-tool="${p.tool}">${T("openTool")}</button></div></section>`
+        ? `<section class="cs-s cs-try"><div class="cs-t"><h2>${s.h}</h2></div><div class="cs-tool"><iframe class="toolf" src="${p.tool}#${lang}" title="${pn(p)} Tool" loading="lazy"></iframe><button type="button" class="toolopen" data-tool="${p.tool}">${T("openTool")}</button></div></section>`
         : s.m === "lr"
           ? `<section class="cs-s cs-pitch"><div class="cs-pl">${text(s)}${media(s)}${rows(s)}</section>`
           : `<section class="cs-s">${text(s)}${media(s)}${rows(s)}</section>`,
-    text = s => `<div class="cs-t${s.tw ? " cs-tw" : ""}">${s.h ? `<h2>${s.h}</h2>` : ""}${s.tw ? para(s.p.slice(0, 2)) + `<p class="bal">${s.p[2]}</p>` : para(s.p)}${s.days ? `<dl class="cs-days">${s.days.map((d, i) => `<dt>Tag ${i + 1}</dt><dd>${d}</dd>`).join("")}</dl>` : ""}${para(s.p2)}${(s.more || []).map(x => `<h2 class="cs-h2b">${x.h}</h2>${para(x.p)}`).join("")}</div>`,
+    text = s => `<div class="cs-t${s.tw ? " cs-tw" : ""}">${s.h ? `<h2>${s.h}</h2>` : ""}${s.tw ? para(s.p.slice(0, 2)) + `<p class="bal">${s.p[2]}</p>` : para(s.p)}${s.days ? `<dl class="cs-days">${s.days.map((d, i) => `<dt>${lang === "en" ? "Day" : "Tag"} ${i + 1}</dt><dd>${d}</dd>`).join("")}</dl>` : ""}${para(s.p2)}${(s.more || []).map(x => `<h2 class="cs-h2b">${x.h}</h2>${para(x.p)}`).join("")}</div>`,
     rows = s => (s.rows || []).map(r => csRow(r.items, "cs-row cs-rw" + (r.full ? " cs-full" : "") + (r.wide ? " cs-wide" : "") + (r.ng ? " cs-ng" : ""))).join("");
   return `<div class="proj full cs"><a class="cs-back" href="#work" aria-label="${T("back")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
-<section class="cs-s cs-head"><div class="cs-ti"><p class="pcnt">${pad2(ix + 1)} / ${pad2(l.length)}</p><h1>${p.n}</h1></div><div class="cs-t">${D.intro ? [].concat(D.intro).map(t => `<p class="bal">${t}</p>`).join("") : [].concat(p.d[langIndex()]).map(t => `<p class="bal">${t}</p>`).join("")}</div>
+<section class="cs-s cs-head"><div class="cs-ti"><p class="pcnt">${pad2(ix + 1)} / ${pad2(l.length)}</p><h1>${pn(p)}</h1></div><div class="cs-t">${D.intro ? [].concat(D.intro).map(t => `<p class="bal">${t}</p>`).join("") : [].concat(p.d[langIndex()]).map(t => `<p class="bal">${t}</p>`).join("")}</div>
 <dl class="pdl cs-meta">${meta.map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join("")}</dl>
 <div class="cs-hero">${csPh(D.hero)}</div></section>
 ${D.pitch ? `<section class="cs-s"><div class="cs-pitchv">${csPh(D.pitch)}</div></section>` : ""}
@@ -803,7 +858,7 @@ function head(p, ix, l, right) {
     [T("mRole"), v(p.ro)],
     [T("mSw"), v(p.sw)],
   ];
-  return `<div class="pin${p.vs ? " pinc" : ""}"><div class="pinl"><p class="pcnt">${pad2(ix + 1)} / ${pad2(l.length)}</p><h1>${p.n}</h1>
+  return `<div class="pin${p.vs ? " pinc" : ""}"><div class="pinl"><p class="pcnt">${pad2(ix + 1)} / ${pad2(l.length)}</p><h1>${pn(p)}</h1>
  <div class="pcols"><div class="ptxt">${txt}</div><dl class="pdl">${rows.map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join("")}</dl></div></div>
  <div class="pinr">${right}</div></div>`;
 }
@@ -828,12 +883,12 @@ const DASEIN_SERIES = [
 const meta = p => tags(p) + (p.y ? ", " + p.y : "");
 function fashion(p, back, ix, l, pr, nx) {
   const f = (src, c, cls = "") =>
-      `<figure class="fsf ${cls}" style="${c}"><div class="cur"><img class="zoom" src="${src}" alt="${p.n}" loading="lazy" decoding="async" draggable="false"></div></figure>`,
+      `<figure class="fsf ${cls}" style="${c}"><div class="cur"><img class="zoom" src="${src}" alt="${pn(p)}" loading="lazy" decoding="async" draggable="false"></div></figure>`,
     u = n => `fs${String(n).padStart(2, "0")}.jpg?v=2`;
   const look = (no, label, body) =>
     `<section class="look"><div class="lookh"><span class="lookn">${no}</span><span class="lookl">${label}</span></div><div class="fsg">${body}</div></section>`;
   return `<div class="proj full fsp"><div class="bar">${back}</div>
- ${head(p, ix, l, `<img class="zoom" src="${MEDIA.ph_02.u}" alt="${p.n}">`)}
+ ${head(p, ix, l, `<img class="zoom" src="${MEDIA.ph_02.u}" alt="${pn(p)}">`)}
  ${look(
    "01",
    "Look",
@@ -908,9 +963,9 @@ function inyeon(p, back, ix, l, pr, nx) {
       `<div class="iyb-leaf" data-k="${k}"><div class="iyb-f fr"><img src="${inyeonPage(f)}" alt="${f === 1 ? t.cover : f}" loading="lazy" draggable="false"><i class="sh"></i></div>${b ? `<div class="iyb-f bk"><img src="${inyeonPage(b)}" alt="${b}" loading="lazy" draggable="false"><i class="sh"></i></div>` : ""}</div>`,
     );
   }
-  return `<div class="proj full iy"><div class="bar">${back}</div>${head(p, ix, l, `<img class="iy-cov" src="inyeon-mockup.jpg" alt="${p.n}">`)}
- <section class="iy-sec"><p class="iy-lbl">${t.ov}</p><img class="iy-ov" src="inyeon-uebersicht.jpg" alt="${p.n} – ${t.ov}" loading="lazy"></section>
- <section class="iy-sec iy-flip"><div class="iyb" id="iyb" tabindex="0" role="group" aria-label="${p.n} – ${t.flip}">
+  return `<div class="proj full iy"><div class="bar">${back}</div>${head(p, ix, l, `<img class="iy-cov" src="inyeon-mockup.jpg" alt="${pn(p)}">`)}
+ <section class="iy-sec"><p class="iy-lbl">${t.ov}</p><img class="iy-ov" src="inyeon-uebersicht.jpg" alt="${pn(p)} – ${t.ov}" loading="lazy"></section>
+ <section class="iy-sec iy-flip"><div class="iyb" id="iyb" tabindex="0" role="group" aria-label="${pn(p)} – ${t.flip}">
   <div class="iyb-stage"><div class="iyb-book" id="iybk"><div class="iyb-base"><i class="bl"></i><i class="br"></i></div>${leaves.join("")}</div></div>
   <div class="iyb-ctl"><button type="button" class="iyb-btn" data-d="-1" aria-label="${t.prev}">←</button><span class="iyb-n" id="iybn"></span><button type="button" class="iyb-btn" data-d="1" aria-label="${t.next}">→</button></div>
   <p class="iyb-hint">${t.hint}</p></div></section>
@@ -1106,11 +1161,11 @@ function propsInit() {
 }
 function photo(p, back, ix, l, pr, nx) {
   const paras = p.d[langIndex()].map(t => `<p>${t.replace(/\\n|\n/g, " ")}</p>`).join(""),
-    img = (k, i) => `<img src="${MEDIA[k].u}" alt="${p.n} ${i + 1}" draggable="false">`;
+    img = (k, i) => `<img src="${MEDIA[k].u}" alt="${pn(p)} ${i + 1}" draggable="false">`;
   return `<div class="proj full"><div class="bar">${back}</div>
- ${head(p, ix, l, `<div class="hbox" id="hbox"><img class="phero" src="${MEDIA[p.hero || p.im].u}" alt="${p.n}"><img class="hpop" src="${MEDIA.IMG_1073.u}" alt="${T("expo")}"></div>`)}
+ ${head(p, ix, l, `<div class="hbox" id="hbox"><img class="phero" src="${MEDIA[p.hero || p.im].u}" alt="${pn(p)}"><img class="hpop" src="${MEDIA.IMG_1073.u}" alt="${T("expo")}"></div>`)}
  <div class="expo"><div class="ex2"><div class="ov" id="ov">${DASEIN_SERIES.map((k, i) => `<div class="rv ${i < 5 ? "r1" : "r2"}" style="--d:${(i % 5) * 0.07 + Math.floor(i / 5) * 0.12}s;--i:${i % 5}">${img(k, i)}</div>`).join("")}</div></div></div>
- <div class="cs ds-txt"><section class="cs-s"><div class="cs-t">${DASEIN_TEXT.map(([h, ps], i) => `<h2${i ? ' class="cs-h2b"' : ""}>${h}</h2>${ps.map(t => `<p class="bal">${t}</p>`).join("")}`).join("")}</div></section></div>
+ <div class="cs ds-txt"><section class="cs-s"><div class="cs-t">${(lang === "en" ? DASEIN_TEXT_EN : DASEIN_TEXT).map(([h, ps], i) => `<h2${i ? ' class="cs-h2b"' : ""}>${h}</h2>${ps.map(t => `<p class="bal">${t}</p>`).join("")}`).join("")}</div></section></div>
  <div class="car"><div class="track" id="track">${DASEIN_SERIES.map((k, i) => `<div class="ti">${img(k, i)}</div>`).join("")}</div><button class="swipe" id="swipe">${T("swipeClick")}</button></div>
  ${l.length > 1 ? `<div class="pn"><a href="#work/${pr}">${T("prev")}</a><a href="#work/${nx}">${T("next")}</a></div>` : ""}</div>`;
 }
