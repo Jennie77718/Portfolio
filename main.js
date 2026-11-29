@@ -14,18 +14,7 @@ const TEXTS = {
     s2: "<h3>Content Creation</h3><ul><li>Content Strategy</li><li>Social Media &amp; Campaigns</li><li>Art Direction</li><li>Photography</li></ul>",
     s3: "<h3>Film &amp; Motion</h3><ul><li>Commercials &amp; Music Videos</li><li>Concept &amp; Storyboard</li><li>Editing</li><li>Motion Design</li></ul>",
     s4: "<h3>Visual Creation</h3><ul><li>Album Artwork</li><li>Editorial Design</li><li>Typography &amp; Illustration</li><li>Poster, Print &amp; Merch</li></ul>",
-    ai: "<h3>I’m Jennie</h3><p><span class='ab-w'>I study communication design at HTW Berlin. When I start a project,</span> I want to fully understand who it’s for, what they need and what will stay with them.</p>",
-    aw: "<h3>How I work</h3><p>I love planning a brand from the first idea to the last detail, trying out different directions and keeping the one that really works. I check my ideas against how people my age actually talk, share and scroll, and I’m honest with myself when something only looks good on paper.</p>",
-    ab: "<h3>What I bring</h3><p>Many of my projects deal with serious topics like loss, memory and history. They taught me to listen carefully and to find the right tone, even when the subject is difficult. That also helps me with lighter projects. I enjoy working on a calm, considered identity just as much as on a playful social media campaign. And when deadlines get close, I stay organised.</p>",
-    bbId: "ID card",
-    bbProps: "A selection of props we designed",
-    bbExPr: "Exhibition and premiere",
-    bbSet: "Set · KPD District Office",
-    bbSetBy: "Drawn by Josefin Steiner",
-    bbPost: "Election posters",
-    bbStamp: "Examples of stamps and postmarks we produced",
-    bbMake: "Making of",
-    bbPrem: "Premiere",
+    ai: "<h3>I’m Jennie</h3><p class='bal'>I study communication design in my fifth semester at HTW Berlin. Why did my parents always spend so much money when they took me shopping? Because even as a kid I always reached for the prettier packaging. I was drawn to the whole world of a brand, the colours, the ads, the shop and even the bag you walk out with. Back then I was the perfect victim of good branding. Today I want to create that feeling myself.</p>",
     mYear: "Year",
     mCat: "Category",
     mCtx: "Context",
@@ -47,19 +36,12 @@ const TEXTS = {
     all: "All",
     soon: "Projects in this category are coming soon.",
     backTo: c => "Back to " + c,
-    prev: "Previous",
-    next: "Next",
+    prev: "Previous project",
+    next: "Next project",
     expo: "Exhibition view",
-    swipe: "Swipe →",
     swipeClick: "Swipe or click →",
-    ytl: "Watch on YouTube ↗",
-    film: "Teaser",
-    tryH: "Try it yourself!",
     openTool: "Open tool",
-    tryTool: "Type a word, pick a waste category and watch your own poster build itself.",
-    exhib: "Exhibition",
     play: "Load YouTube video",
-    vnote: "Babylon Berlin, season 5 – official trailer (ARD).",
   },
   de: {
     rights:
@@ -75,18 +57,7 @@ const TEXTS = {
     s2: "<h3>Content Creation</h3><ul><li>Content-Strategie</li><li>Social Media &amp; Kampagnen</li><li>Art Direction</li><li>Fotografie</li></ul>",
     s3: "<h3>Film &amp; Motion</h3><ul><li>Werbefilm &amp; Musikvideos</li><li>Konzept &amp; Storyboard</li><li>Schnitt</li><li>Motion Design</li></ul>",
     s4: "<h3>Visual Creation</h3><ul><li>Albumcover</li><li>Editorial Design</li><li>Typografie &amp; Illustration</li><li>Plakat, Print &amp; Merch</li></ul>",
-    ai: "<h3>Ich bin Jennie</h3><p><span class='ab-w'>Ich studiere Kommunikationsdesign an der HTW Berlin. Wenn ich ein Projekt beginne,</span> will ich genau verstehen, für wen es ist, was diese Menschen brauchen und was ihnen in Erinnerung bleibt.</p>",
-    aw: "<h3>Wie ich arbeite</h3><p>Ich liebe es, eine Marke von der ersten Idee bis zum letzten Detail zu planen, verschiedene Richtungen auszuprobieren und die zu behalten, die wirklich funktioniert. Meine Ideen prüfe ich daran, wie Menschen in meinem Alter tatsächlich sprechen, teilen und scrollen, und ich bin ehrlich zu mir, wenn etwas nur auf dem Papier gut aussieht.</p>",
-    ab: "<h3>Was ich mitbringe</h3><p>Viele meiner Projekte drehen sich um ernste Themen wie Verlust, Erinnerung und Geschichte. Dabei habe ich gelernt, genau zuzuhören und den richtigen Ton zu treffen, auch wenn das Thema schwer ist. Das hilft mir auch bei leichteren Projekten. Eine ruhige, durchdachte Identity macht mir genauso viel Spaß wie eine verspielte Social-Media-Kampagne. Und wenn Deadlines näher rücken, bleibe ich organisiert.</p>",
-    bbId: "Ausweis",
-    bbProps: "Eine Auswahl der Requisiten, die wir gestaltet haben",
-    bbExPr: "Ausstellung und Premiere",
-    bbSet: "Set · KPD-Bezirksbüro",
-    bbSetBy: "Gezeichnet von Josefin Steiner",
-    bbPost: "Wahlplakate",
-    bbStamp: "Beispiele für Briefmarken und Poststempel, die wir hergestellt haben",
-    bbMake: "Making-of",
-    bbPrem: "Premiere",
+    ai: "<h3>Ich bin Jennie</h3><p class='bal'>Ich studiere Kommunikationsdesign im 5. Semester an der HTW Berlin. Warum meine Eltern früher beim Einkaufen mit mir so viel Geld ausgeben mussten? Weil ich schon als Kind immer zur schöneren Verpackung gegriffen habe. Mich hat die ganze Welt einer Marke angezogen, die Farben, die Werbung, der Laden und sogar die Tüte, mit der man danach rausgeht. Damals war ich das perfekte Opfer von gutem Branding. Heute will ich dieses Gefühl selbst gestalten.</p>",
     mYear: "Jahr",
     mCat: "Kategorie",
     mCtx: "Kontext",
@@ -108,19 +79,12 @@ const TEXTS = {
     all: "Alle",
     soon: "Projekte in dieser Kategorie folgen bald.",
     backTo: c => "Zurück zu " + c,
-    prev: "Zurück",
-    next: "Weiter",
+    prev: "Letztes Projekt",
+    next: "Nächstes Projekt",
     expo: "Ausstellungsansicht",
-    swipe: "Swipe →",
     swipeClick: "Swipe oder klicken →",
-    ytl: "Auf YouTube ansehen ↗",
-    film: "Teaser",
-    tryH: "Probier es selbst aus!",
     openTool: "Tool öffnen",
-    tryTool: "Gib ein Wort ein, wähle eine Abfallkategorie und sieh zu, wie dein eigenes Plakat entsteht.",
-    exhib: "Ausstellung",
     play: "YouTube-Video laden",
-    vnote: "Babylon Berlin, Staffel 5 – offizieller Trailer (ARD).",
   },
 };
 
@@ -140,8 +104,6 @@ const MEDIA = {
   IMG_1073: { u: "IMG_1073.jpg", r: 0.75 },
   bb_01: { u: "bb_01.jpg", r: 1.5003 },
   bb_02: { u: "bb_02.jpg", r: 1.5631 },
-  bb_03: { u: "bb_03.jpg", r: 1.5631 },
-  bb_04: { u: "bb_04.jpg", r: 1.5631 },
   ph_01: { u: "ph_01.jpg", r: 0.6665 },
   ph_02: { u: "ph_02.jpg?v=2", r: 0.6665 },
   ph_03: { u: "ph_03.jpg", r: 0.6665 },
@@ -167,14 +129,11 @@ const CATEGORIES = [
 const PROJECTS = [
   {
     n: "Props Babylon Berlin",
+    cs: "bb",
     t: [6, 9],
     pr: 1,
-    o: 2,
+    o: 3,
     y: 2026,
-    fr: [
-      "Semester project, in partnership with Josefin Steiner and in collaboration with Schein Kollektiv",
-      "Semesterprojekt, in Partnerschaft mit Josefin Steiner und in Kollaboration mit Schein Kollektiv",
-    ],
     ro: [
       "Type design, concept, layout, print, photography",
       "Schriftentwicklung, Konzept, Layout, Print, Fotografie",
@@ -194,19 +153,12 @@ const PROJECTS = [
         "Unsere Aufgabe war es, verschiedene Dokumente und Drucksachen zu gestalten, die sich überzeugend in das historische Setting kurz vor der Machtergreifung 1933 einfügen. Die größte Herausforderung bestand darin, die Requisiten neu und gut erhalten wirken zu lassen und trotzdem die typische historische, altmodische Ästhetik der Zeit zu vermitteln.",
       ],
     ],
-    nt: [
-      "Fourth-semester project, in collaboration with Josefin Steiner.",
-      "Projekt im vierten Semester, in Zusammenarbeit mit Josefin Steiner.",
-    ],
-    hero: "bb_01",
-    big: ["bb_02", "bb_03", "bb_04"],
-    yt: "ZrMnQizCoOY",
   },
   {
     n: "Inyeon",
     t: [1, 9],
     iy: 1,
-    o: 3,
+    o: 6,
     y: 2026,
     fr: [
       "Three-hour exercise to develop a handful of layouts",
@@ -233,7 +185,7 @@ const PROJECTS = [
     n: "Dasein",
     t: [2],
     ph: 1,
-    o: 4,
+    o: 5,
     y: 2025,
     fr: [
       "End-of-semester submission, photography course, 2 weeks",
@@ -283,7 +235,7 @@ const PROJECTS = [
   {
     n: "Heim",
     t: [2],
-    o: 1,
+    o: 8,
     hd: "ph_03",
     bg: "#ddd",
     fg: "#000",
@@ -291,6 +243,7 @@ const PROJECTS = [
   },
   {
     n: "Trenn dich",
+    cs: "td",
     t: [3, 4, 0],
     o: 1,
     y: 2026,
@@ -300,13 +253,6 @@ const PROJECTS = [
     ],
     sw: "Visual Studio Code",
     tool: "bsr-tool.html",
-    film: "bsr-aufruf",
-    loops: [
-      ["bsr-feed", 0.5625],
-      ["bsr-praesentation.jpg", 1.5],
-      ["bsr-unsorted", 0.7492],
-    ],
-    hv: "mm_v",
     st: ["mm_v"],
     bg: "#efe9dc",
     fg: "#000",
@@ -330,7 +276,7 @@ const PROJECTS = [
   {
     n: "Infektionskrankheiten",
     t: [1, 9],
-    o: 8,
+    o: 4,
     y: 2025,
     fm: ["Magazine", "Magazin"],
     ro: ["Layout, print, concept", "Layout, Print, Konzept"],
@@ -358,7 +304,7 @@ const PROJECTS = [
   {
     n: "NO.72",
     t: [0],
-    o: 5,
+    o: 2,
     hd: "ph_m72",
     st: ["ph_m72"],
     bg: "#ececec",
@@ -467,15 +413,7 @@ function work() {
 }
 
 /* Work · All: eine Spalte, Fisheye-Scroll – Bilder ploppen in der Mitte stark auf und schrumpfen beim Wegscrollen */
-const ORDER = [
-  "Trenn dich",
-  "Props Babylon Berlin",
-  "NO.72",
-  "Inyeon",
-  "Dasein",
-  "Editorial Shoot",
-  "Infektionskrankheiten",
-];
+const ORDER = ["Trenn dich", "NO.72", "Props Babylon Berlin", "Infektionskrankheiten", "Dasein", "Inyeon", "Editorial Shoot"];
 let feRaf = 0;
 function fisheye() {
   const items = ORDER.map(n => {
@@ -561,6 +499,7 @@ function fisheye() {
       e.style.width = v.w + "px";
       e.style.height = v.h + "px";
       e.style.zIndex = Math.round(k * 100);
+      e.style.setProperty("--k", (1 / k).toFixed(3));
       e.style.opacity = b < -20 || t > H + 20 ? 0 : 1;
       const d = Math.abs(v.top + v.h / 2 - focus);
       if (d < bd) {
@@ -569,6 +508,7 @@ function fisheye() {
       }
     });
     names.forEach((n, i) => n.classList.toggle("on", i === best));
+    els.forEach((e, i) => e.classList.toggle("on", i === best));
     {
       const cp = document.getElementById("fecap"),
         it = items[best];
@@ -623,22 +563,219 @@ function project(k) {
     back = inC
       ? `<a href="#work/cat/${lastCat + 1}">${T("backTo")(categoryName(lastCat))}</a>`
       : `<a href="#work">${T("back")}</a>`;
-  $("#project").innerHTML = p.iy
+  $("#project").innerHTML = p.cs
+    ? caseStudy(p, ix, l, pr, nx)
+    : p.iy
     ? inyeon(p, back, ix, l, pr, nx)
     : p.fs
       ? fashion(p, back, ix, l, pr, nx)
       : p.vs
         ? `<div class="proj full"><div class="bar">${back}</div>${head(p, ix, l, `<video src="${MEDIA[p.vs].u}" poster="${MEDIA[p.vs].p}" autoplay muted loop playsinline></video>`)}${p.after ? `<div class="aftw"><img class="zoom" src="${p.after}" alt="${p.n}" loading="lazy"></div>` : ""}${l.length > 1 ? `<div class="pn"><a href="#work/${pr}">${T("prev")}</a><a href="#work/${nx}">${T("next")}</a></div>` : ""}</div>`
-        : p.hv
-          ? `<div class="proj full bb gt"><div class="bar">${back}</div>${head(p, ix, l, `<video src="${MEDIA[p.hv].u}" poster="${MEDIA[p.hv].p}" autoplay muted loop playsinline></video>`)}${p.after ? `<div class="aftw"><img class="zoom" src="${p.after}" alt="${p.n}" loading="lazy"></div>` : ""}${p.tool ? `<div class="toolw"><div class="tcta"><h2>${T("tryH")}</h2><p>${T("tryTool")}</p></div><iframe class="toolf" src="${p.tool}#en" title="${p.n} – Tool" loading="lazy"></iframe><button type="button" class="toolopen" data-tool="${p.tool}">${T("openTool")}</button></div>` : ""}${p.film ? `<div class="filmw"><p class="lbl2">${T("film")}</p><video class="film" src="${p.film}.mp4" poster="${p.film}.jpg" controls playsinline preload="metadata"></video></div>` : ""}${p.loops ? `<div class="loops">${p.loops.map(([f, r]) => (!/\.jpg$/.test(f) ? `<div style="flex:${r}"><video src="${f}.mp4" poster="${f}.jpg" autoplay muted loop playsinline preload="auto" style="aspect-ratio:${r}"></video></div>` : `<div style="flex:${r}"><img class="zoom" src="${f}" alt="${p.n}" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:${r};cursor:zoom-in"></div>`)).join("")}</div>` : ""}${l.length > 1 ? `<div class="pn"><a href="#work/${pr}">${T("prev")}</a><a href="#work/${nx}">${T("next")}</a></div>` : ""}</div>`
-          : p.hd
+        : p.hd
             ? `<div class="proj full"><div class="bar">${back}</div>${head(p, ix, l, MEDIA[p.hd].ph ? placeholderTile(p.n) : `<img class="zoom" src="${MEDIA[p.hd].u}" alt="${p.n}">`)}${l.length > 1 ? `<div class="pn"><a href="#work/${pr}">${T("prev")}</a><a href="#work/${nx}">${T("next")}</a></div>` : ""}</div>`
-            : p.pr
-              ? props(p, back, ix, l, pr, nx)
-              : p.ph
+            : p.ph
                 ? photo(p, back, ix, l, pr, nx)
                 : `<div class="proj full"><div class="bar">${back}</div>${head(p, ix, l, placeholderTile(p.n))}</div>`;
+  if (p.cs) document.fonts.ready.then(() => (csBalance(), csBig()));
 }
+/* Fallstudie (Trenn dich): Text im linken Drittel, Medien rechtsbündig, gleiche Abstände */
+const CS_TD = {
+  intro: "Für die BSR, die Berliner Stadtreinigung, haben wir eine fiktive Kampagne entwickelt, die vor allem junge Menschen für Mülltrennung begeistern soll. Herzstück ist ein generatives Tool, das Wörter in Plakate und Social Media Posts verwandelt.",
+  ctx: "Kurzzeitprojektwoche im fünften Semester, zusammen mit Philine Krüger",
+  sw: "Visual Studio Code, Claude\u00a0Code",
+  hero: ["bsr-unsorted", 0.7492],
+  pitch: [null, 16 / 9, "", "", "Pitch Video"],
+  s: [
+    { h: "Aufgabe", p: ["In der Kurzzeitprojektwoche hatten wir fünf Tage Zeit, um ein typografisches, generatives Tool zu programmieren. Bei uns lief es andersherum als üblich. Erst haben wir das Tool gebaut, danach haben wir einen Anwendungsfall und eine Marketingstrategie entwickelt."],
+      days: ["Codes ausprobieren", "Erster Prototyp", "Code ausarbeiten", "Kampagne entwickeln", "Präsentation"],
+      p2: ["Am Anfang habe ich einen gehäkelten Apfel nachgebaut. Daraus ist ein ABC aus Obst entstanden, A wie Apfel, B wie Birne."],
+      m: "quad", items: [["bsr-strick.jpg", 4 / 3], ["bsr-typo.jpg", 4 / 3, "", "dark"], ["bsr-apfel.jpg", 4 / 3], ["bsr-hello", 4 / 3]] },
+    { h: "Neuer Look", p: ["Statt gehäkelt haben wir uns dann für Linolschnitt entschieden. Er wirkt grob und kräftig, und seine Farben mischen sich, wenn man sie übereinander druckt. Genau das passiert auch im Tool. Jeder Buchstabe legt sich über den vorherigen, bis aus Rot, Grün und Gelb Braun wird. Die Grafiken haben wir mit Claude entwickelt. Sie landen jedes Mal an einer anderen Stelle."],
+      m: "pair", items: [["bsr-abc", 4 / 3], ["bsr-obst-abc.jpg", 990 / 1400]] },
+    { h: "Wofür?", p: ["Danach haben wir überlegt, wo das Tool hinpasst, zum Beispiel zu Supermärkten oder zu Nahrungsergänzungsmitteln. Am Ende kamen wir auf die BSR, weil ihre Kampagnen in ganz Berlin für ihren Wortwitz bekannt sind."],
+      m: "why", items: [["bsr-eimer.jpg", 1], ["bsr-notizen.jpg", 1400 / 1204], ["bsr-storyboard.jpg", 1400 / 965]] },
+    { h: "5 Kategorien", p: ["Aus dem Obst wurden fünf Kategorien, eine für jede Tonne. Das sind Glas, Papier, Bio, Wertstoffe und Restmüll. Je mehr man tippt, desto mehr wird alles zu einer braunen Masse, die man nicht mehr trennen kann. Genau so ist es mit Müll in der falschen Tonne."],
+      m: "posters", items: [["bsr-p-trashout", 0.75], ["bsr-p-glassskin", 0.75], ["bsr-p-muellmaxing", 0.75], ["bsr-p-muellabfuck", 0.75]] },
+    { h: "Das Plakat", p: ["Das Tool ist vor allem für junge Leute gedacht. Sie sollen Jugendsprache mit Müllbegriffen verbinden und so ihre eigenen Sprüche für den Berliner Stadtraum schreiben. Deshalb ist das Plakat so simpel wie möglich. Es hat nur eine Überschrift und nur Großbuchstaben, damit man es im Vorbeigehen lesen kann."],
+      m: "big", big: ["TRASH OUT", "INSTEAD OF", "CRASH OUT"] },
+    { h: "Konfigurator", p: ["Am Anfang konnte man viel zu viel einstellen, sogar eine zweite Textur aus Häkelgrafiken. Also haben wir aussortiert, passend zum Thema. Jetzt wählt man nur noch Wort, Tonne und Format. Das Ergebnis speichert man als Foto oder als Video für Social Media. Gedruckt werden die Plakate am Ende auf Recyclingpapier, daher kommt auch der beige Hintergrund."],
+      m: "ba", items: [["bsr-konf-vorher.jpg", 718 / 1200, "Vorher"], ["bsr-konf-nachher.jpg", 622 / 1200, "Nachher"]] },
+    { h: "Pitch", p: ["Das Tool läuft auf der Website der BSR, und eine Kampagne ruft ganz Berlin zum Mitmachen auf. Die besten Plakate hängen danach in der Stadt oder laufen auf Social Media."],
+      m: "lr", items: [["bsr-website.jpg", 1519 / 1800], [null, 0.7, "", "", "Social Media"], [null, 0.8, "", "", "Wir am Pitchen"]] },
+    { h: "Probier’s aus!", m: "tool" },
+    { h: "Ausblick", p: ["Für uns ist das Projekt noch lange nicht zu Ende. Wir glauben daran, dass Mülltrennen mehr Spaß macht, wenn die Stadt selbst mitredet. Deshalb wollen wir den Konfigurator noch einfacher machen und das Projekt der BSR vorstellen."],
+      m: "one", items: [["bsr-wand", 16 / 9]] },
+  ],
+};
+const CS_BB = {
+  ctx: "<span class='cs-mw'>Semesterprojekt im 4.\u00a0Semester,</span> zusammen mit Josefin\u00a0Steiner und Schein\u00a0Kollektiv",
+  sw: "Illustrator, InDesign, Photoshop",
+  hero: [null, 0.75, "", "", "KPD Plakat"],
+  s: [
+    { h: "Schein Kollektiv", p: ["Schein Kollektiv ist ein Berliner Designstudio, das grafische Requisiten für Filme und Serien gestaltet, zum Beispiel für Die Tribute von Panem und Babylon Berlin. Bei Babylon Berlin sind sie seit der ersten Staffel dabei, und für die fünfte Staffel durften wir mit ihnen zusammenarbeiten."],
+      m: "lr", items: [["yt:ZrMnQizCoOY", 16 / 9, "", "", "Trailer"], ["bb-schein-logo.jpg", 1, "", "logo", "Logo Schein Kollektiv"]] },
+    { h: "Persona", p: ["Jede Gruppe hat eine Szene aus der Serie bekommen, unsere war die Bezirkszentrale der KPD. Nach langer Recherche sind wir auf Liselotte Herrmann gestoßen. Sie studierte in Berlin, trat 1931 der KPD bei und protestierte offen gegen Hitlers Machtübernahme. Später ging sie in den Widerstand und wurde 1938 als erste Frau im NS\u2011Staat aus politischen Gründen hingerichtet. Ihr Leben ist die Vorlage für unsere Persona Lilo Storch, die in der Bezirkszentrale arbeitet. Den Namen und ein paar Daten haben wir verändert, um freier gestalten zu können. Alle Props spielen am selben Tag, dem 10.\u00a0Januar 1933."],
+      m: "pair", items: [["bb-steckbrief.jpg", 521 / 900, "", "", "Steckbrief"], ["bb-ausweis.webp", 1.45, "", "", "Ausweis Lilo Storch"]] },
+    { h: "Recherche", p: ["Der 10.\u00a0Januar 1933 liegt nur drei Wochen vor der Machtübernahme. Die Stimmung ist angespannt, und niemand weiß, was als Nächstes kommt. Wir haben zur Geschichte, zu Lilo und zu echten Dokumenten dieser Zeit recherchiert. Für die KPD haben wir uns das Karl\u2011Liebknecht\u2011Haus angeschaut und überlegt, was in Lilos Szene wirklich auf dem Tisch liegen würde."],
+      m: "lr", items: [["bb-recherche.jpg", 1869 / 2812, "", "", "Rechercheboard"], ["bb-board.jpg", 2400 / 903, "", "", "Board"]] },
+    { h: "Set Design", p: ["Um unsere Props zeigen zu können, mussten wir uns zuerst überlegen, wo sie liegen. Nach dem Vorbild des Karl\u2011Liebknecht\u2011Hauses haben wir Lilos Schreibtisch in der Bezirkszentrale entworfen, mit allem, was dort hingehört. Meine Partnerin Josefin hat ihn dann gezeichnet."],
+      m: "lr", items: [[null, 1.15, "", "", "Set groß"], [null, 1.45, "", "", "Set klein"]] },
+    { h: "Prozess", p: ["In InDesign und Illustrator haben wir jedes Dokument nachgebaut, vom Brief bis zum Ausweis. Auch Stempel und Beitragsmarken mussten wir selbst gestalten. Die Schrift stammt von der Schreibmaschine, aber da muss man aufpassen. Die meisten Schreibmaschinenschriften am Computer kommen von viel jüngeren Maschinen. Uns ist das einmal passiert, und die Profis haben es sofort gesehen."],
+      m: "one", items: [["bb-schriftproben.jpg", 2000 / 1186, "", "", "Schriftproben"]],
+      rows: [{ full: 1, items: [["bb-layouts.jpg", 2400 / 1227, "", "", "Layouts aus InDesign und Illustrator"]] }, { full: 1, items: [["bb-marken.webp", 1.508, "", "", "Mitgliedsmarken"], ["bb-stempel-berlin.webp", 1, "", "", "Stempel"], ["bb-stempel-workshop.jpg", 1, "", "", "Stempelentwürfe"]] }] },
+    { h: "Digital Aging", stamp: "bb-stempel-stuttgart.png", p: ["Am Computer sieht ein frischer Stempel viel zu perfekt aus. Deshalb haben wir gelernt, Dokumente schon digital altern zu lassen. Mal fehlt beim Stempel etwas Tinte, mal läuft die Schrift leicht aus, als hätte das Farbband geschmiert. Auch die Texte haben wir oft ein bisschen schief gesetzt, und manchmal sogar einzelne Buchstaben, weil die Schreibmaschinen damals nicht so präzise waren."],
+      m: "pair", items: [["bb-plakat-vorher.jpg", 827 / 1170, "", "", "Plakat vorher"], ["bb-plakat-nachher.jpg", 839 / 1182, "", "", "Plakat nachher"]] },
+    { h: "Analoges Aging", p: ["Danach ging es von Hand weiter. Wir haben die Ränder mit Wachs eingerieben, damit sie benutzt aussehen, Ecken abgerundet, Blätter geknickt, zerknüllt und an den Kanten leicht eingerissen. Dazu kam viel Stempeln und Nachstempeln, und manches haben wir mit Buntstift nachgeschrieben."],
+      more: [{ h: "Papierauswahl", p: ["Weißes Papier war tabu, weil es vor der Kamera viel zu hell leuchtet, und so helles Papier gab es damals auch kaum. Trotzdem durfte nichts aussehen, als wäre es fast hundert Jahre alt. In der Szene ist es ja 1933, also müssen die Props wirken wie frisch gedruckt. Für die Zeitung haben wir lange nach Papier gesucht, das dünn genug ist, für die Ausweise brauchten wir dickes Papier mit Struktur. Dabei haben wir uns immer an Originalen orientiert."] }],
+      m: "one", items: [[null, 1.6, "", "", "Bild mit Hammer"]] },
+    { h: "Handschrift", p: ["Ich habe stundenlang geübt, wie Menschen damals geschrieben haben, und unzählige Schriften ausprobiert, bis ich sie mit Tinte nachschreiben konnte. Inzwischen hat das sogar ein bisschen auf meine eigene Handschrift abgefärbt. Damit habe ich Briefe, Umschläge und die Mappen für die Unterschriftenlisten beschriftet. Weil nicht jedes Dokument von derselben Person stammt, brauchte ich dafür verschiedene Handschriften."],
+      m: "pair", items: [["bb-handschrift-vorlage.jpg", 1052 / 962, "", "", "Handschrift Vorlage"], ["bb-brief.jpg", 1095 / 1400, "", "", "Brief"]],
+      rows: [{ items: [[null, 1.6, "", "", "Foto Brief"]] }] },
+    { h: "Finale Props", tw: 1, p: ["Auf Lilos Schreibtisch liegt alles, was sie am 10.\u00a0Januar 1933 braucht. Ganz links liegt die Akte mit den Mitschriften aus der Bezirkszentrale, daneben der Reisepass ihres Freundes. Rechts liegt die Rote Fahne, die direkt im Karl\u2011Liebknecht\u2011Haus gedruckt wurde, dazu zwei farbige Flugblätter, eine weitere Zeitung, ein geöffneter Brief ihres Freundes, ein ausgefülltes Anmeldeformular und ein Wahlzettel für die Reichstagswahl.", "Ganz rechts liegt die zweite Akte, die der Roten Hilfe. Darunter folgen ein Antrag auf Mitgliedschaft in der KPD, ein ausgefüllter Funktionärsausweis, ein Brief ihres Vaters und ihre Mitgliedskarte. Weiter unten liegen die Unterschriftenliste der Studierenden ihrer Universität, eine Karte mit den geheimen Treffpunkten der Roten Hilfe, ein Flugblatt, eine Verbotsverfügung der Polizei und ein Brief von Lilo an ihren Vater.", "Ganz unten liegen die Rückseite des Reisepasses, eine Sammelliste und die Innenseite ihrer Mitgliedskarte mit den Beitragsmarken. Dazu kommt ihr Notizbuch mit allem, was wichtig ist, vom Einkaufen und Babysitten bis zu den geheimen Treffen mit ihrer Gruppe und den Terminen in der Zentrale der KPD."],
+      rows: [{ full: 1, wide: 1, items: [["bb_02.jpg", 1.5631, "", "", "Alle finalen Props"]] }, { full: 1, items: [["bb-wahlplakat-1.jpg", 0.707, "", "", "KPD Plakat"], ["bb-wahlplakat-2.jpg", 0.707, "", "", "KPD Plakat"], ["bb-wahlplakat-3.jpg", 0.707, "", "", "KPD Plakat"], ["bb-plakat-foto.jpg", 1082 / 1400, "", "", "Plakat Foto"]] }] },
+    { p: ["Die drei Wahlplakate der KPD lagen nicht auf dem Tisch, sie hingen an der Wand und rufen zur Wahl auf. Dazu kommt Lilos persönlicher Kalender mit all ihren wichtigsten Terminen. Er ist nur bis Januar gefüllt, denn alles spielt am 10.\u00a0Januar 1933."], m: "one", items: [["bb-kalender.webp", 1.466, "", "", "Kalender"]] },
+    { h: "Ausstellung", p: ["Ich war bei der Berliner Premiere der fünften Staffel von Babylon Berlin dabei. Im Sommer waren unsere Props außerdem Teil der Hauptausstellung an der HTW und haben dort viele Menschen begeistert."],
+      m: "pair", items: [[null, 0.75, "", "", "Ausstellung"], [null, 0.75, "", "", "Ausstellung"]],
+      rows: [{ items: [[null, 1.8, "", "", "Foto Premiere"]] }] },
+  ],
+};
+/* [Datei, Seitenverhältnis, Bildunterschrift, Extra-Klasse, Platzhaltertext]: .jpg/.webp = Bild, yt:ID = YouTube mit Zwei-Klick, sonst Video im Loop */
+const csPh = ([src, r, cap, cls, label]) => {
+  const m = !src
+    ? ""
+    : /^yt:/.test(src)
+      ? `<div class="vid" id="vid" data-yt="${src.slice(3)}"><button class="vplay" type="button"><i></i><span>${T("play")}</span></button><p class="ytnote">${T("ytNote")}</p></div>`
+      : /\.(jpg|webp|png)$/.test(src)
+        ? `<img src="${src}" alt="${label || ""}" loading="lazy" draggable="false">`
+        : `<video src="${src}.mp4" poster="${src}.jpg" autoplay muted loop playsinline preload="metadata"></video>`;
+  return `<figure class="cs-f${cls ? " cs-" + cls : ""}" style="--r:${r}"><div class="cs-box"${label ? ` data-l="${label}"` : ""}>${m}</div>${cap ? `<figcaption>${cap}</figcaption>` : ""}</figure>`;
+};
+/* Reihe gleich hoher Medien, rechtsbündig, nie höher als der Bildschirm */
+const csRow = (it, cls) => `<div class="${cls}" style="--rs:${it.reduce((a, x) => a + x[1], 0)};--n:${it.length}">${it.map(csPh).join("")}</div>`;
+function caseStudy(p, ix, l, pr, nx) {
+  const D = { td: CS_TD, bb: CS_BB }[p.cs],
+    v = x => (Array.isArray(x) ? x[langIndex()] : x),
+    cats = p.t.filter(i => !CATEGORIES[i].hide).map(i => `<a href="#work/cat/${i + 1}">${categoryName(i).toUpperCase()}</a>`).join(" / "),
+    meta = [[T("mYear"), p.y], [T("mCat"), cats], [T("mCtx"), D.ctx], [T("mRole"), v(p.ro)], [T("mSw"), D.sw]],
+    para = a => (a || []).map(t => `<p class="bal">${t}</p>`).join(""),
+    media = s => {
+      const it = s.items || [];
+      if (s.m === "big") return `<div class="cs-m cs-big" aria-label="${s.big.join(" ")}">${s.big.map(x => `<span>${x}</span>`).join("")}</div>`;
+      if (s.m === "lr") return `${csRow(it.slice(1), "cs-vids")}</div><div class="cs-web" style="--r:${it[0][1]}">${csPh(it[0])}</div>`;
+      if (s.m === "why") return `<div class="cs-m cs-why">${csPh(it[0])}<div class="cs-stack" style="--r:${1 / (1 / it[1][1] + 1 / it[2][1])}">${csPh(it[1])}${csPh(it[2])}</div></div>`;
+      if (!s.m) return "";
+      if (s.m === "pair" || s.m === "one") return csRow(it, "cs-m cs-row");
+      return `<div class="cs-m cs-${s.m}">${it.map(csPh).join("")}</div>`;
+    },
+    sec = s =>
+      s.m === "tool"
+        ? `<section class="cs-s cs-try"><div class="cs-t"><h2>${s.h}</h2></div><div class="cs-tool"><iframe class="toolf" src="${p.tool}#${lang}" title="${p.n} Tool" loading="lazy"></iframe><button type="button" class="toolopen" data-tool="${p.tool}">${T("openTool")}</button></div></section>`
+        : s.m === "lr"
+          ? `<section class="cs-s cs-pitch"><div class="cs-pl">${text(s)}${media(s)}${rows(s)}</section>`
+          : `<section class="cs-s">${text(s)}${media(s)}${rows(s)}</section>`,
+    text = s => `<div class="cs-t${s.tw ? " cs-tw" : ""}${s.stamp ? " cs-hasst" : ""}">${s.h ? `<h2>${s.h}</h2>` : ""}${s.tw ? para(s.p.slice(0, 2)) + `<p class="bal">${s.p[2]}</p>` : para(s.p)}${s.stamp ? `<img class="cs-stamp" src="${s.stamp}" alt="" loading="lazy">` : ""}${s.days ? `<dl class="cs-days">${s.days.map((d, i) => `<dt>Tag ${i + 1}</dt><dd>${d}</dd>`).join("")}</dl>` : ""}${para(s.p2)}${(s.more || []).map(x => `<h2 class="cs-h2b">${x.h}</h2>${para(x.p)}`).join("")}</div>`,
+    rows = s => (s.rows || []).map(r => csRow(r.items, "cs-row cs-rw" + (r.full ? " cs-full" : "") + (r.wide ? " cs-wide" : ""))).join("");
+  return `<div class="proj full cs"><a class="cs-back" href="#work" aria-label="${T("back")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+<section class="cs-s cs-head"><div class="cs-ti"><p class="pcnt">${pad2(ix + 1)} / ${pad2(l.length)}</p><h1>${p.n}</h1></div><div class="cs-t">${D.intro ? `<p class="bal">${D.intro}</p>` : [].concat(p.d[langIndex()]).map(t => `<p class="bal">${t}</p>`).join("")}</div>
+<dl class="pdl cs-meta">${meta.map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join("")}</dl>
+<div class="cs-hero">${csPh(D.hero)}</div></section>
+${D.pitch ? `<section class="cs-s"><div class="cs-pitchv">${csPh(D.pitch)}</div></section>` : ""}
+${D.s.map(sec).join("")}
+${l.length > 1 ? `<div class="pn"><a href="#work/${pr}">${T("prev")}</a><a href="#work/${nx}">${T("next")}</a></div>` : ""}</div>`;
+}
+/* Große Zeile: Schriftgröße so, dass die längste Zeile genau die Breite füllt, die anderen per Laufweite angeglichen */
+function csBig() {
+  for (const el of document.querySelectorAll(".cs-big")) {
+    const sp = [...el.children],
+      W = el.clientWidth;
+    if (!W) continue;
+    el.style.fontSize = "100px";
+    sp.forEach(s => (s.style.letterSpacing = "0px"));
+    const ws = sp.map(s => s.getBoundingClientRect().width),
+      f = (100 * W) / Math.max(...ws);
+    el.style.fontSize = f + "px";
+    sp.forEach((s, i) => {
+      const n = s.textContent.length;
+      const ls = (W - (ws[i] * f) / 100) / Math.max(1, n - 1);
+      s.style.letterSpacing = ls.toFixed(2) + "px";
+      s.style.marginRight = -ls.toFixed(2) + "px";
+    });
+  }
+}
+/* Ausgeglichener Flattersatz: so wenige Zeilen wie nötig, alle Zeilen fast gleich lang */
+const csCtx = document.createElement("canvas").getContext("2d");
+function csBalance() {
+  for (const m of document.querySelectorAll(".cs-mw")) m.closest("dl").style.maxWidth = m.offsetWidth + 1 + "px";
+  for (const el of document.querySelectorAll(".bal")) {
+    const src = el.dataset.src || (el.dataset.src = el.textContent);
+    const cs = getComputedStyle(el),
+      W = el.clientWidth;
+    if (!W) continue;
+    csCtx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const words = src.split(" "),
+      w = words.map(x => csCtx.measureText(x).width),
+      sp = csCtx.measureText(" ").width,
+      n = words.length,
+      pre = [0];
+    for (const x of w) pre.push(pre[pre.length - 1] + x);
+    const lw = (i, j) => pre[j] - pre[i] + sp * (j - i - 1);
+    const greedy = Wt => {
+      let k = 0;
+      for (let i = 0; i < n; k++) {
+        let j = i + 1;
+        while (j < n && lw(i, j + 1) <= Wt) j++;
+        i = j;
+      }
+      return k;
+    };
+    // DP mit fester Zeilenzahl: Summe der quadrierten Lücken minimal (letzte Zeile zählt mit)
+    const solve = (Wt, lines) => {
+      const INF = 1e18,
+        cost = Array.from({ length: lines + 1 }, () => new Array(n + 1).fill(INF)),
+        from = Array.from({ length: lines + 1 }, () => new Array(n + 1).fill(-1));
+      cost[0][0] = 0;
+      for (let k = 1; k <= lines; k++)
+        for (let j = 1; j <= n; j++)
+          for (let i = j - 1; i >= 0; i--) {
+            const L = lw(i, j);
+            if (L > Wt) break;
+            if (cost[k - 1][i] === INF) continue;
+            const c = cost[k - 1][i] + (Wt - L) ** 2 * (k === lines && j === n ? 0.6 : 1);
+            if (c < cost[k][j]) { cost[k][j] = c; from[k][j] = i; }
+          }
+      if (cost[lines][n] === INF) return null;
+      const out = [];
+      for (let k = lines, j = n; k > 0; k--) { const i = from[k][j]; out.unshift([i, j]); j = i; }
+      return out;
+    };
+    // so wenige Zeilen wie möglich, dann die Breite suchen, bei der alle Zeilen am gleichmäßigsten sind
+    const lines = greedy(W);
+    let br = null, best = Infinity;
+    for (let Wt = W; Wt > W * 0.82; Wt -= 2) {
+      if (greedy(Wt) > lines) break;
+      const r = solve(Wt, lines);
+      if (!r) continue;
+      const ls = r.map(([i, j]) => lw(i, j)),
+        spread = Math.max(...ls) - Math.min(...ls.slice(0, -1).concat(ls[ls.length - 1] + 0.25 * (Math.max(...ls) - ls[ls.length - 1])));
+      if (spread < best - 1) { best = spread; br = r; }
+    }
+    if (!br) { el.textContent = src; continue; }
+    const max = Math.max(...br.map(([i, j]) => lw(i, j))),
+      fs = parseFloat(cs.fontSize);
+    el.innerHTML = br
+      .map(([i, j]) => {
+        const gap = max - lw(i, j),
+          t = words.slice(i, j).join(" "),
+          g = j - i - 1,
+          ls = Math.min(gap * 0.35 / Math.max(1, t.length - 1), fs * 0.015),
+          ws = g ? Math.min((gap - ls * (t.length - 1)) / g, fs * 0.16) : 0;
+        return `<span style="letter-spacing:${ls.toFixed(3)}px;word-spacing:${ws.toFixed(3)}px">${t}</span>`;
+      })
+      .join("");
+  }
+}
+addEventListener("resize", () => (csBalance(), csBig()));
+
 /* Einheitliche Projekt-Gliederung: links Zähler, Titel, Text, Steckbrief – rechts Foto/Video */
 const pad2 = n => String(n).padStart(2, "0");
 function head(p, ix, l, right) {
@@ -706,35 +843,6 @@ function fashion(p, back, ix, l, pr, nx) {
  )}
  ${l.length > 1 ? `<div class="pn"><a href="#work/${pr}">${T("prev")}</a><a href="#work/${nx}">${T("next")}</a></div>` : ""}</div>`;
 }
-function props(p, back, ix, l, pr, nx) {
-  const z = (k, i) => `<img class="zoom" src="${MEDIA[k].u}" alt="${p.n} ${i + 1}" draggable="false">`,
-    im = (u, r, alt, c = "") =>
-      `<div class="${c}" style="flex:${r} 1 0"><img class="zoom" src="${u}" alt="${alt}" loading="lazy" style="aspect-ratio:${r}"></div>`;
-  return `<div class="proj full bb"><div class="bar">${back}</div>
- ${head(
-   p,
-   ix,
-   l,
-   `<div class="idw"><div class="idsw"><svg class="clip" viewBox="0 0 40 110" aria-hidden="true"><path d="M14 104V22a10 10 0 0 1 20 0v70a16 16 0 0 1-32 0V16" fill="none" stroke="url(#cg)" stroke-width="3.2" stroke-linecap="round"/><defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#8d939a"/><stop offset=".5" stop-color="#f2f3f4"/><stop offset="1" stop-color="#7d838a"/></linearGradient></defs></svg><img class="zoom" src="bb-ausweis.webp" alt="${T("bbId")}" draggable="false"></div></div>
- `,
- )}
- <div class="bb2 bbtr"><div>${z(p.hero, 0)}</div>
- <div><div class="vid" id="vid" data-yt="${p.yt}"><button class="vplay" type="button"><i></i><span>${T("play")}</span></button><p class="ytnote">${T("ytNote")}</p></div>
-  <p class="vnote">${T("vnote")} <a href="https://www.youtube.com/watch?v=${p.yt}" target="_blank" rel="noopener noreferrer">${T("ytl")}</a></p></div></div>
- <p class="lbl2 bbl2">${T("bbProps")}</p>
- <div class="bigs">${p.big.map((k, i) => `<div class="rv">${z(k, i + 1)}</div>`).join("")}</div>
- <p class="lbl2 bbl2">${T("bbPost")}</p>
- <div class="bbsl"><div class="bbslt">${[1, 2, 3].map(n => `<img class="zoom" src="bb-wahlplakat-${n}.jpg" alt="${T("bbPost")}" loading="lazy" style="aspect-ratio:.707">`).join("")}<img class="zoom" src="bb-kalender.webp" alt="${T("bbPost")}" loading="lazy" style="aspect-ratio:1.466"></div><p class="bbslh">${T("swipe")}</p></div>
- <p class="lbl2 bbl2">${T("bbStamp")}</p>
- <div class="jr bbst">${im("bb-marken.webp", 1.508, T("bbStamp"), "pap")}${im("bb-stempel-berlin.webp", 1, T("bbStamp"), "pap")}${im("bb-stempel-stuttgart.webp", 1.032, T("bbStamp"), "pap")}</div>
- <div class="jr">${im("bb-making-of.jpg", 1.3333, T("bbMake"))}<div style="flex:1.7778 1 0"><video src="bb-props-loop.mp4" poster="bb-props-loop.jpg" autoplay muted loop playsinline preload="auto" style="display:block;width:100%;height:auto;aspect-ratio:1.7778"></video></div></div>
- <p class="lbl2 bbl2">${T("bbSet")}<span class="bbby">${T("bbSetBy")}</span></p>
- <div class="jr">${im("bb-set-hall.jpg", 1.4087, "Set")}${im("bb-set-desk.jpg", 1, "Set")}</div>
- <p class="lbl2 bbl2">${T("bbExPr")}</p>
- <div class="jr">${im("bb-expo-1.jpg", 0.6665, T("exhib"))}${im("bb-plakat.jpg", 0.7072, T("exhib"))}${im("bb-expo-2.jpg", 0.6665, T("exhib"))}${im("bb-premiere.jpg", 1.3333, T("bbPrem"))}</div>
- ${l.length > 1 ? `<div class="pn"><a href="#work/${pr}">${T("prev")}</a><a href="#work/${nx}">${T("next")}</a></div>` : ""}</div>`;
-}
-/* Großansicht eines Bildes; schließt per Klick oder Escape */
 function lightbox(im, after) {
   const box = $("#lb"),
     big = box.querySelector("img");
@@ -1248,537 +1356,37 @@ const HomePhotos = (() => {
   };
 })();
 
-/* Startseite (Desktop): Intro wie eine Arbeitsfläche in InDesign.
-   1  Schwarz, nur weiße Buchstaben
-   2  Maus zieht leere Kästchen für Video und Foto
-   3  Klick → weiß, hellgraue Buchstaben, Video + Fotos (wechseln alle 2 s), Text tippt sich
-   4  Video wird auf 560 px gezogen (bis dahin bleibt es scharf)
-   5  Pipette: Goldgelb aus dem Video für die Buchstaben
-   6  Textrahmen schmaler bis an die Hilfslinie
-   7  Klick aufs Foto → Raster; Querformat-Fotos bis zur nächsten Spaltenlinie
-   8  Text in die rechte Spalte über das Video
-   9  Farbeimer: Hintergrund wird Gold, Buchstaben weiß
-   10 Taxi-Foto groß ziehen → danach geht es automatisch zu Work (erstes Projekt)
-   Scrollen führt mit einem weichen Folienwechsel zu Work; das Intro spielt dabei weiter, bis es aus dem Bild ist.
+/* Startseite (Desktop): das Intro ist ein fertig gerendertes Video (home-intro.mp4).
+   Die Kopfzeile färbt sich passend mit (schwarz am Anfang, gold am Ende), danach geht es automatisch zu Work.
    Auf dem Handy gibt es kein Intro. */
 const Intro = (() => {
-  const homeEl = document.getElementById("home"),
-    // solange die Startseite wegrutscht, gehören die Intro-Farben zur Startseite statt zum ganzen body
-    skin = () => (homeEl.classList.contains("slide-out") ? homeEl : document.body),
-    vid = document.querySelector(".me"),
-    photo = document.querySelector(".home-photo"),
-    txt = document.querySelector(".hello"),
-    span = txt.querySelector("span"),
-    tilesEl = document.querySelector(".tiles"),
-    ORIGINAL = span.innerHTML,
-    GOLD = "#c9a96a",
-    LIGHT = "#d9dbd7",
-    BLUE = "#1e7bff",
-    PINK = "#e2337d",
-    desktop = matchMedia("(min-width:901px)");
-  // Text für das Tippen (Umbruch nach „Brunner,“)
-  const parts = [...span.childNodes]
-    .map(n => (n.nodeName === "BR" ? "\n" : n.textContent))
-    .join("")
-    .replace("Brunner, ", "Brunner,\n");
-
-  const css = document.createElement("style");
-  css.textContent = `
-    body, header { transition: background-color .35s, color .35s; }
-    body.cx-dark, body.cx-dark header { background: #000 !important; color: #fff; }
-    body.cx-dark main { background: #000; }
-    .tile text { transition: fill .6s ease; }
-    body.cx-dark .tile text { fill: #fff !important; }
-    .home-photo, .me { transition: opacity .3s; }
-    .cx-hide { opacity: 0 !important; }
-    .cx-cur { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; will-change: transform; }
-    .cx-box { position: fixed; z-index: 9985; pointer-events: none; border: 1.5px solid #fff; opacity: 0; }
-    .cx-box.on { opacity: 1; }
-    .cx-box::after { content: ""; position: absolute; inset: 0; background:
-      linear-gradient(to top right, transparent calc(50% - .75px), rgba(255,255,255,.5) 50%, transparent calc(50% + .75px)),
-      linear-gradient(to top left, transparent calc(50% - .75px), rgba(255,255,255,.5) 50%, transparent calc(50% + .75px)); }
-    .cx-sel { position: fixed; z-index: 9990; pointer-events: none; outline: 1.5px solid var(--c); opacity: 0; transition: opacity .2s; }
-    .cx-sel.on { opacity: 1; }
-    .cx-sel i { position: absolute; width: 9px; height: 9px; background: #fff; border: 1.5px solid var(--c); }
-    .cx-tip { position: fixed; z-index: 9995; pointer-events: none; background: ${BLUE}; color: #fff; font: 12px/1 "Instrument Sans", sans-serif; padding: 6px 8px; border-radius: 3px; white-space: pre; opacity: 0; transition: opacity .2s; }
-    .cx-tip.on { opacity: 1; }
-    .cx-guide { position: fixed; top: var(--hh, 90px); bottom: 0; width: 1px; z-index: 9980; background: ${PINK}; opacity: 0; transition: opacity .3s; }
-    .cx-guide.on { opacity: .6; }
-    .cx-panel { position: fixed; top: calc(var(--hh, 90px) + 20px); right: 40px; width: 220px; z-index: 9990; background: #f4f4f4; border: 1px solid #ddd; box-shadow: 0 8px 24px rgba(0,0,0,.1); padding: 12px 14px; font: 12px/1.3 "Instrument Sans", sans-serif; color: #000; opacity: 0; transform: translateY(-6px); transition: opacity .25s, transform .25s; }
-    .cx-panel.on { opacity: 1; transform: none; }
-    .cx-panel b { display: block; font-weight: 500; letter-spacing: .06em; margin-bottom: 8px; }
-    .cx-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
-    .cx-sw { width: 30px; height: 30px; border: 1px solid #ccc; transition: background .3s; }
-    .cx-drop { width: 30px; height: 30px; border: 1px solid #ccc; display: grid; place-items: center; background: #fff; }
-    .cx-drop.on { outline: 2px solid ${BLUE}; }
-    .cx-loupe { position: fixed; z-index: 9998; width: 54px; height: 54px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 4px 14px rgba(0,0,0,.35); opacity: 0; transition: opacity .2s; pointer-events: none; }
-    .cx-loupe.on { opacity: 1; }
-    .cx-grid { position: fixed; top: var(--hh, 90px); bottom: 0; left: 0; right: 0; z-index: 9970; pointer-events: none; opacity: 0; transition: opacity .35s; }
-    .cx-grid.on { opacity: 1; }
-    .cx-grid .v { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(226, 51, 125, .55); }
-    .cx-grid .h { position: absolute; left: 0; right: 0; height: 1px; background: rgba(226, 51, 125, .55); }
-    body.cx-gold, body.cx-gold header { background: ${GOLD} !important; transition: background-color .6s ease; }
-    #home.cx-dark { background: #000 !important; color: #fff; }
-    #home.cx-dark .tile text { fill: #fff !important; }
-    #home.cx-gold { background: ${GOLD} !important; transition: background-color .6s ease; }
-    .cx-caret { display: inline-block; width: 2px; height: .95em; margin-left: 2px; vertical-align: -.1em; background: currentColor; animation: cxb .8s steps(1) infinite; }
-    @keyframes cxb { 50% { opacity: 0; } }
-  `;
-  document.head.appendChild(css);
-
-  const el = (cls, html = "") => {
-    const d = document.createElement("div");
-    d.className = cls;
-    d.innerHTML = html;
-    homeEl.appendChild(d);
-    return d;
+  const v = document.querySelector(".intro"),
+    desktop = matchMedia("(min-width:901px)"),
+    DARK = 5.2, // bis hier ist der Hintergrund schwarz
+    GOLD = 27.8; // ab hier gold
+  let raf = 0;
+  const skin = () => {
+    if (v.closest(".slide-out")) return; // beim Folienwechsel nimmt die Startseite die Farben selbst mit
+    const t = v.currentTime;
+    document.body.classList.toggle("cx-dark", t < DARK);
+    document.body.classList.toggle("cx-gold", t >= GOLD);
+    raf = requestAnimationFrame(skin);
   };
-  const ARROW_W = `<svg width="24" height="32" viewBox="0 0 26 34"><path d="M2 2 L2 27 L8.5 21 L13 31.5 L17.5 29.5 L13 19.5 L22 19.5 Z" fill="#fff" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
-  const ARROW = ARROW_W.replace('fill="#fff" stroke="#000"', 'fill="#000" stroke="#fff"');
-  const CROSS = `<svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 1v20M1 11h20" stroke="#fff" stroke-width="1.6"/></svg>`;
-  const BUCKET = `<svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 11.5 11.5 5l7 7-6.5 6.5a1.5 1.5 0 0 1-2.1 0L5 13.6a1.5 1.5 0 0 1 0-2.1z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.2 2.5 12 6.3" stroke="#000" stroke-width="1.4" stroke-linecap="round"/><path d="M5.3 12h12.9" stroke="#000" stroke-width="1.2"/><path d="M20.5 14.5c0 0 1.8 2.3 1.8 3.4a1.8 1.8 0 0 1-3.6 0c0-1.1 1.8-3.4 1.8-3.4z" fill="#c9a96a" stroke="#000" stroke-width="1.2"/></svg>`;
-  const DROPPER = `<svg width="26" height="26" viewBox="0 0 24 24"><path d="M19.5 4.5a2.4 2.4 0 0 0-3.4 0l-2.3 2.3-1-1-1.4 1.4 1 1-7.1 7.1-.8 3.6 3.6-.8 7.1-7.1 1 1 1.4-1.4-1-1 2.3-2.3a2.4 2.4 0 0 0 0-3.4z" fill="#000" stroke="#fff" stroke-width="1.2"/></svg>`;
-  let cur, tip, loupe, boxV, boxP, selV, selT, selP, gL, panel, grid = null;
-  function build() {
-    cur = el("cx-cur", ARROW_W),
-      tip = el("cx-tip"),
-      loupe = el("cx-loupe"),
-      boxV = el("cx-box"),
-      boxP = el("cx-box"),
-      selV = el("cx-sel", "<i></i>".repeat(8)),
-      selT = el("cx-sel", "<i></i>".repeat(8)),
-      selP = el("cx-sel", "<i></i>".repeat(8)),
-      gL = el("cx-guide"),
-      panel = el(
-        "cx-panel",
-        `<b>FARBE · BUCHSTABEN</b>Pipette aus dem Video<div class="cx-row"><span class="cx-sw" id="cxsw" style="background:#d9dbd7"></span><span class="cx-drop" id="cxdrop">${DROPPER.replace('width="26" height="26"', 'width="18" height="18"')}</span><span id="cxhex">#D9DBD7</span></div>`,
-      );
-    selV.style.setProperty("--c", BLUE);
-    selT.style.setProperty("--c", PINK);
-    selP.style.setProperty("--c", BLUE);
-  }
-
-  const SPEED = 0.55; // < 1 = schneller
-  const ABORT = new Error("intro-abort");
-  let token = 0;
-  const sleep = ms => {
-    const my = token;
-    return new Promise((res, rej) => setTimeout(() => (my === token ? res() : rej(ABORT)), ms * SPEED));
+  v.addEventListener("ended", () => Slide.go());
+  return {
+    start() {
+      if (!desktop.matches) return;
+      v.currentTime = 0;
+      v.play().catch(() => {});
+      cancelAnimationFrame(raf);
+      skin();
+    },
+    stop() {
+      cancelAnimationFrame(raf);
+      v.pause();
+      document.body.classList.remove("cx-dark", "cx-gold");
+    },
   };
-  const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-  let cx = 0,
-    cy = 0;
-  const put = (x, y) => {
-    cx = x;
-    cy = y;
-    cur.style.transform = `translate(${x - 2}px, ${y - 2}px)`;
-  };
-  const tween = (ms, fn) =>
-    new Promise((res, rej) => {
-      ms *= SPEED;
-      const my = token,
-        s = performance.now();
-      const step = now => {
-        if (my !== token) return rej(ABORT);
-        const t = Math.min(1, (now - s) / ms);
-        fn(ease(t));
-        t < 1 ? requestAnimationFrame(step) : res();
-      };
-      requestAnimationFrame(step);
-    });
-  const move = (x, y, ms = 700) => {
-    const x0 = cx,
-      y0 = cy;
-    return tween(ms, t => put(x0 + (x - x0) * t, y0 + (y - y0) * t));
-  };
-  const click = async () => {
-    cur.style.transition = "transform .08s";
-    cur.style.transform += " scale(.85)";
-    await sleep(110);
-    cur.style.transition = "";
-    };
-  const place = (node, r) => Object.assign(node.style, { left: r.L + "px", top: r.T + "px", width: r.W + "px", height: r.H + "px" });
-  function frame(sel, r) {
-    place(sel, r);
-    const pts = [[0, 0], [0.5, 0], [1, 0], [0, 0.5], [1, 0.5], [0, 1], [0.5, 1], [1, 1]];
-    [...sel.children].forEach((h, i) => {
-      h.style.left = pts[i][0] * r.W - 5 + "px";
-      h.style.top = pts[i][1] * r.H - 5 + "px";
-    });
-    return r;
-  }
-  const rect = n => {
-    const b = n.getBoundingClientRect();
-    return { L: b.left, T: b.top, W: b.width, H: b.height };
-  };
-  const textRect = () => {
-    const rg = document.createRange();
-    rg.selectNodeContents(txt);
-    const r = rg.getBoundingClientRect(),
-      b = txt.getBoundingClientRect();
-    return { L: b.left, T: r.top - 6, W: b.width, H: Math.max(r.height, 30) + 12 };
-  };
-
-  // Flattersatz, der wie Blocksatz wirkt: Schriftgröße, Zeilenzahl und Umbrüche werden gemeinsam so gewählt,
-  // dass die größte Lücke am rechten Rand so klein wie möglich ist – auch die letzte Zeile läuft fast voll.
-  // Regeln: kein „A“, „I“, „In“, „The“, „I’m“ am Zeilenende; Wortpaare mit festem Leerzeichen
-  // (Jennifer Brunner, a young, in Berlin, I love, I’m just, a little) bleiben zusammen.
-  // Danach bekommt jede Zeile eine winzige Laufweite (höchstens 0,04 em), die den Rest der Lücke schließt.
-  function balance(text, W, maxH) {
-    const words = text.replace(/\n/g, " ").replace(/and\u00a0/g, "and ").trim().split(/ +/),
-      fam = getComputedStyle(txt).fontFamily,
-      ctx = document.createElement("canvas").getContext("2d"),
-      WEAK = new Set(["A", "I", "IN", "THE", "I’M", "I'M"]),
-      n = words.length;
-    let best = null;
-    for (let f = 46; f >= 24; f -= 0.25) {
-      ctx.font = `400 ${f}px ${fam}`;
-      const sp = ctx.measureText(" ").width,
-        pre = [0];
-      words.forEach(w => pre.push(pre[pre.length - 1] + ctx.measureText(w.toUpperCase()).width));
-      const lw = (i, j) => pre[j] - pre[i] + sp * (j - i - 1);
-      for (let K = 6; K <= 15; K++) {
-        const lh = maxH / (K * f);
-        if (lh < 1.05 || lh > 1.45) continue;
-        const C = Array.from({ length: K + 1 }, () => Array(n + 1).fill(null)),
-          P = Array.from({ length: K + 1 }, () => Array(n + 1).fill(-1));
-        C[0][0] = [0, 0];
-        for (let k = 1; k <= K; k++)
-          for (let j = 1; j <= n; j++)
-            for (let i = j - 1; i >= 0; i--) {
-              const w = lw(i, j);
-              if (w > W) break;
-              if (!C[k - 1][i] || (j < n && WEAK.has(words[j - 1].toUpperCase()))) continue;
-              const sl = W - w,
-                v = [Math.max(C[k - 1][i][0], sl), C[k - 1][i][1] + sl * sl],
-                o = C[k][j];
-              if (!o || v[0] < o[0] - 0.5 || (Math.abs(v[0] - o[0]) <= 0.5 && v[1] < o[1])) {
-                C[k][j] = v;
-                P[k][j] = i;
-              }
-            }
-        if (!C[K][n]) continue;
-        const worst = C[K][n][0] / W;
-        if (best && !(worst < best.worst - 0.005 || (Math.abs(worst - best.worst) <= 0.005 && f > best.f))) continue;
-        const lines = [];
-        for (let k = K, j = n; k > 0; j = P[k][j], k--) lines.unshift(words.slice(P[k][j], j).join(" "));
-        best = { f, lh, lines, worst };
-      }
-    }
-    // feine Laufweite pro Zeile
-    ctx.font = `400 ${best.f}px ${fam}`;
-    best.html = best.lines
-      .map(l => {
-        const t = l.toUpperCase(),
-          ls = Math.min(best.f * 0.04, Math.max(0, (W - ctx.measureText(t).width - 1) / t.length));
-        return `<span style="letter-spacing:${ls.toFixed(2)}px">${l}</span>`;
-      })
-      .join("<br>");
-    return best;
-  }
-
-  // leeres Kästchen aufziehen: von oben links nach unten rechts
-  async function drawBox(box, r) {
-    cur.innerHTML = CROSS;
-    await move(r.L, r.T, 800);
-    box.classList.add("on");
-    await tween(900, t => {
-      place(box, { L: r.L, T: r.T, W: r.W * t, H: r.H * t });
-      put(r.L + r.W * t, r.T + r.H * t);
-    });
-    await sleep(250);
-  }
-
-  // Text tippen (läuft parallel zu den anderen Schritten)
-  async function type() {
-    const caret = document.createElement("span");
-    caret.className = "cx-caret";
-    for (let i = 1; i <= parts.length; i++) {
-      const s = parts.slice(0, i);
-      span.innerHTML = s.replace(/\n/g, "<br>");
-      span.appendChild(caret);
-      await sleep(parts[i - 1] === " " ? 26 : 32);
-    }
-    await sleep(600);
-    caret.remove();
-  }
-
-  async function run() {
-    if (typeof HomePhotos !== "undefined") HomePhotos.stop(); // im schwarzen Intro sind die Fotos noch versteckt
-    // 1 · nur die Buchstaben auf Schwarz
-    await sleep(1700);
-
-    // 2 · leere Kästchen fürs Video und fürs erste Foto
-    await drawBox(boxV, rect(vid));
-    await drawBox(boxP, rect(photo));
-    cur.innerHTML = ARROW_W;
-    await move(cx + 60, cy + 40, 400);
-
-    // 3 · Klick → Invertieren zum jetzigen Stand
-    await click();
-    document.querySelectorAll(".tile text").forEach(t => (t.style.fill = LIGHT));
-    skin().classList.remove("cx-dark");
-    boxV.classList.remove("on");
-    boxP.classList.remove("on");
-    vid.classList.remove("cx-hide");
-    photo.classList.remove("cx-hide");
-    if (typeof HomePhotos !== "undefined") HomePhotos.start(); // ab jetzt wechseln die Fotos alle 2 Sekunden
-    cur.innerHTML = ARROW;
-    const typing = type().catch(() => {});
-    await sleep(500);
-
-    // 4 · Video größer ziehen
-    const v0 = vid.getBoundingClientRect(),
-      W0 = v0.width,
-      W1 = 560;
-    await move(v0.left, v0.top, 800);
-    await click();
-    frame(selV, rect(vid));
-    selV.classList.add("on");
-    tip.classList.add("on");
-    await tween(1300, t => {
-      const w = W0 + (W1 - W0) * t;
-      vid.style.width = w + "px";
-      const r = frame(selV, rect(vid));
-      put(r.L, r.T);
-      Object.assign(tip.style, { left: r.L + 14 + "px", top: r.T - 34 + "px" });
-      tip.textContent = `B ${Math.round(w)} px   H ${Math.round((w * 9) / 16)} px`;
-    });
-    tip.textContent = "B 560 px   H 315 px · 100 %";
-    await sleep(500);
-    tip.classList.remove("on");
-    selV.classList.remove("on");
-
-    // 5 · Pipette: Goldgelb der sonnenbeschienenen Wand rechts im Video
-    panel.classList.add("on");
-    await sleep(300);
-    const drop = document.getElementById("cxdrop").getBoundingClientRect();
-    await move(drop.left + 15, drop.top + 15, 800);
-    await click();
-    document.getElementById("cxdrop").classList.add("on");
-    cur.innerHTML = DROPPER;
-    const tv = vid.getBoundingClientRect(),
-      hx = tv.left + tv.width * 0.917,
-      hy = tv.top + tv.height * 0.46;
-    await move(hx, hy, 1000);
-    loupe.style.background = GOLD;
-    Object.assign(loupe.style, { left: hx - 70 + "px", top: hy + 14 + "px" });
-    loupe.classList.add("on");
-    await sleep(450);
-    await click();
-    document.getElementById("cxsw").style.background = GOLD;
-    document.getElementById("cxhex").textContent = GOLD.toUpperCase();
-    document.querySelectorAll(".tile text").forEach(t => (t.style.fill = GOLD));
-    await sleep(450);
-    loupe.classList.remove("on");
-    cur.innerHTML = ARROW;
-    document.getElementById("cxdrop").classList.remove("on");
-    await sleep(300);
-    panel.classList.remove("on");
-
-    // 6 · Textrahmen schmaler schieben, sobald fertig getippt
-    await typing;
-    const vr = vid.getBoundingClientRect();
-    let b = textRect();
-    await move(b.L + b.W, b.T + b.H / 2, 800);
-    await click();
-    frame(selT, b);
-    selT.classList.add("on");
-    gL.style.left = vr.left - 40 + "px";
-    gL.classList.add("on");
-    tip.style.background = PINK;
-    tip.classList.add("on");
-    const T0 = txt.getBoundingClientRect().width,
-      T1 = vr.left - 40 - txt.getBoundingClientRect().left;
-    await tween(1300, t => {
-      const w = T0 + (T1 - T0) * t;
-      txt.style.width = w + "px";
-      const r = frame(selT, textRect());
-      put(r.L + r.W, r.T + r.H / 2);
-      Object.assign(tip.style, { left: r.L + r.W + 14 + "px", top: r.T + r.H / 2 - 12 + "px" });
-      tip.textContent = `B ${Math.round(w)} px`;
-    });
-    await sleep(450);
-    tip.classList.remove("on");
-    tip.style.background = BLUE;
-    selT.classList.remove("on");
-    gL.classList.remove("on");
-
-    // 7 · Klick aufs Foto → Raster erscheint
-    // Rahmen folgt dem gerade sichtbaren Foto (hoch- oder querformatig)
-    let follow = true;
-    const myTok = token;
-    (function track() {
-      if (!follow || myTok !== token) return;
-      frame(selP, rect(photo));
-      requestAnimationFrame(track);
-    })();
-    const pr = rect(photo);
-    await move(pr.L + Math.min(pr.W, 140) * 0.6, pr.T + Math.min(pr.H, 140) * 0.55, 900);
-    await click();
-    selP.classList.add("on");
-    // 12 Spalten, Rand 40 px; Spaltenabstand so gewählt, dass das Video genau 5 Spalten breit ist
-    const M = 40,
-      VW = vid.getBoundingClientRect().width,
-      g = (12 * VW - 5 * (innerWidth - 2 * M)) / (12 * 4 - 5 * 11),
-      c = (VW - 4 * g) / 5;
-    const gridTop = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hh")) || 90,
-      rows = 8,
-      rowH = (innerHeight - gridTop) / rows,
-      vLines = Array.from({ length: 12 }, (_, k) => [M + k * (c + g), M + k * (c + g) + c]).flat(),
-      hLines = Array.from({ length: rows + 1 }, (_, k) => k * rowH);
-    grid = el(
-      "cx-grid",
-      vLines.map(x => `<i class="v" style="left:${x}px"></i>`).join("") + hLines.map(y => `<i class="h" style="top:${y}px"></i>`).join(""),
-    );
-    await sleep(60);
-    grid.classList.add("on");
-    // Querformat-Fotos nur ein kleines Stück größer ziehen, bis ihre rechte Kante auf der nächsten Spaltenlinie liegt
-    const pw0 = innerWidth / 3 - 40; // entspricht --pw aus style.css
-    let LW = pw0;
-    for (let n = 1; n <= 12; n++) {
-      const w = n * c + (n - 1) * g;
-      if (w >= pw0 - 0.5) { LW = w; break; }
-    }
-    tip.classList.add("on");
-    await tween(600, t => {
-      const w = pw0 + (LW - pw0) * t;
-      photo.style.setProperty("--lw", w + "px");
-      const r = rect(photo);
-      if (r.W >= r.H) put(r.L + r.W, r.T + r.H);
-      Object.assign(tip.style, { left: r.L + r.W + 12 + "px", top: r.T + r.H - 12 + "px" });
-      tip.textContent = `Querformat · B ${Math.round(w)} px`;
-    });
-    await sleep(400);
-    tip.classList.remove("on");
-    selP.classList.remove("on");
-    follow = false;
-
-    // 8 · Text in die rechte Spalte ziehen: gleiche Breite wie das Video, oben bündig mit dem Foto
-    const tb = textRect();
-    await move(tb.L + 30, tb.T + 20, 900);
-    await click();
-    frame(selT, textRect());
-    selT.classList.add("on");
-    tip.classList.add("on");
-    const t0 = txt.getBoundingClientRect(),
-      vr2 = vid.getBoundingClientRect(),
-      L0 = t0.left, Top0 = t0.top, W0t = t0.width,
-      L1 = vr2.left, Top1 = rect(photo).T, W1t = vr2.width; // genau so breit wie das Video
-    Object.assign(txt.style, { bottom: "auto", top: Top0 + "px" });
-    // Zielgröße: Text füllt die Spalte vom Foto-Oberrand bis kurz vor das Video
-    const GAP = 26,
-      fit = balance(parts, W1t, vr2.top - Top1 - GAP),
-      F0 = parseFloat(getComputedStyle(txt).fontSize),
-      LH0 = parseFloat(getComputedStyle(txt).lineHeight) / F0;
-    span.innerHTML = fit.html;
-    txt.style.whiteSpace = "nowrap";
-    await tween(1500, t => {
-      const l = L0 + (L1 - L0) * t,
-        tp = Top0 + (Top1 - Top0) * t,
-        w = W0t + (W1t - W0t) * t;
-      Object.assign(txt.style, { left: l + "px", top: tp + "px", width: w + "px", fontSize: F0 + (fit.f - F0) * t + "px", lineHeight: LH0 + (fit.lh - LH0) * t });
-      const r = frame(selT, textRect());
-      put(r.L + 30, r.T + 20);
-      Object.assign(tip.style, { left: r.L + 44 + "px", top: r.T - 30 + "px" });
-      tip.textContent = `X ${Math.round(l)}   Y ${Math.round(tp)}   B ${Math.round(w)} px`;
-    });
-    await sleep(700);
-    tip.classList.remove("on");
-    selT.classList.remove("on");
-    await sleep(300);
-    grid.classList.remove("on");
-
-    // 9 · Farbeimer: ganzer Hintergrund wird Gold, Buchstaben werden weiß
-    await sleep(400);
-    cur.innerHTML = BUCKET;
-    const ex = innerWidth * 0.47, ey = innerHeight * 0.3;
-    await move(ex, ey, 800);
-    await sleep(250);
-    await click();
-    document.querySelectorAll(".tile text").forEach(t => (t.style.fill = "#fff"));
-    skin().classList.add("cx-gold");
-    await sleep(700);
-    cur.innerHTML = ARROW;
-
-    // 10 · Taxi-Foto festhalten und groß ziehen: so hoch wie Text + Video zusammen
-    const p0 = rect(photo);
-    await move(p0.L + 60, p0.T + 60, 700);
-    await click();
-    if (typeof HomePhotos !== "undefined") HomePhotos.stop();
-    const imgs = [...photo.querySelectorAll("img")],
-      taxi = imgs.find(i => /istanbul/.test(i.src));
-    imgs.forEach(i => i.classList.toggle("on", i === taxi));
-    const r = taxi.naturalWidth / taxi.naturalHeight || 0.667;
-    let pb = rect(photo);
-    let h0 = pb.W / r > pb.H ? pb.H : pb.W / r;
-    h0 = (innerWidth / 3 - 40); // Hochformat-Höhe = --pw
-    Object.assign(photo.style, { width: h0 * r + "px", height: h0 + "px" });
-    frame(selP, rect(photo));
-    selP.classList.add("on");
-    await sleep(200);
-    pb = rect(photo);
-    await move(pb.L + pb.W, pb.T + pb.H, 500);
-    const vb = vid.getBoundingClientRect(),
-      H1 = vb.bottom - pb.T;
-    tip.classList.add("on");
-    await tween(1000, t => {
-      const h = h0 + (H1 - h0) * t;
-      Object.assign(photo.style, { width: h * r + "px", height: h + "px" });
-      const q = frame(selP, rect(photo));
-      put(q.L + q.W, q.T + q.H);
-      Object.assign(tip.style, { left: q.L + q.W + 12 + "px", top: q.T + q.H - 12 + "px" });
-      tip.textContent = `H ${Math.round(h)} px`;
-    });
-    await sleep(400);
-    tip.classList.remove("on");
-    selP.classList.remove("on");
-
-    // Schluss: kurz stehen lassen, dann automatisch zum ersten Projekt auf Work
-    await sleep(900);
-    cur.style.opacity = "0";
-    Slide.go();
-  }
-
-  let running = false;
-
-  function start() {
-    if (running || !desktop.matches) return; // läuft auch bei „Bewegung reduzieren“
-    running = true;
-    token++;
-    build();
-    cx = innerWidth * 0.55;
-    cy = innerHeight + 40;
-    put(cx, cy);
-    skin().classList.add("cx-dark");
-    photo.classList.add("cx-hide");
-    vid.classList.add("cx-hide");
-    span.textContent = "";
-    run().catch(e => {
-      if (e !== ABORT) throw e;
-    });
-  }
-
-  // alles zurück auf den normalen Zustand der Startseite
-  function stop() {
-    if (!running) return;
-    running = false;
-    token++;
-    [cur, tip, loupe, boxV, boxP, selV, selT, selP, gL, panel, grid].forEach(n => n && n.remove());
-    grid = null;
-    document.body.classList.remove("cx-dark", "cx-gold");
-    homeEl.classList.remove("cx-dark", "cx-gold");
-    photo.classList.remove("cx-hide");
-    vid.classList.remove("cx-hide");
-    vid.style.width = "";
-    ["width", "height", "--lw"].forEach(p => photo.style.removeProperty(p));
-    txt.removeAttribute("style");
-    span.innerHTML = ORIGINAL;
-    document.querySelectorAll(".tile text").forEach(t => (t.style.fill = ""));
-    tilesEl.style.opacity = "";
-  }
-
-  return { start, stop };
 })();
 
 /* Startseite → Work wie ein Folienwechsel in PowerPoint: Beim ersten Scrollen (Wischen, Pfeil nach unten)
@@ -1872,7 +1480,7 @@ function route() {
   if (m) {
     project(+m[1]);
     if (PROJECTS[m[1] - 1].iy) iyInit();
-    if (PROJECTS[m[1] - 1].hd || PROJECTS[m[1] - 1].after || PROJECTS[m[1] - 1].vs || PROJECTS[m[1] - 1].loops || PROJECTS[m[1] - 1].fs)
+    if (PROJECTS[m[1] - 1].hd || PROJECTS[m[1] - 1].after || PROJECTS[m[1] - 1].vs || PROJECTS[m[1] - 1].fs)
       propsInit();
     if (PROJECTS[m[1] - 1].fs) {
       const fl = document.querySelectorAll("#project .fsf");
@@ -1940,11 +1548,12 @@ function route() {
   document.body.classList.toggle("wk", id === "work");
   document.body.classList.toggle("wkall", id === "work" && !c);
   document.body.classList.toggle("home", id === "home");
-  for (const x of [Tiles, HomePhotos]) id === "home" ? x.start() : x.stop();
+  for (const x of [Tiles, HomePhotos]) id === "home" && !matchMedia("(min-width:901px)").matches ? x.start() : x.stop();
   // Intro nur beim Betreten der Startseite (nicht beim Sprachwechsel)
   if (id !== "home") Slide.busy || Intro.stop();
   else if (lastView !== "home") Intro.start();
   lastView = id;
+  if (id === "about") document.fonts.ready.then(csBalance);
   document.title =
     id === "home"
       ? "Jennifer Brunner"
