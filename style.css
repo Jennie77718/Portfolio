@@ -2576,7 +2576,7 @@ body.home {
 .cs-pitch{display:flex;gap:16px;align-items:stretch}
 .cs-pl{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
 .cs-pl .cs-t{width:calc((100vw - 80px + 16px) / 3 - 16px);max-width:100%}
-.cs-web{flex:0 0 auto;width:min(calc((100vw - 80px + 16px) * 7 / 12 - 16px),calc(var(--av) * var(--r)))}
+.cs-web{flex:0 0 auto;width:min(calc((100vw - 80px + 16px) * var(--wc,7) / 12 - 16px),calc(var(--av) * var(--r)))}
 .cs-vids{display:flex;gap:16px;align-items:flex-end;align-self:flex-end;width:100%;max-width:calc((var(--av) - 260px) * var(--rs) + (var(--n) - 1) * 16px)}
 .cs-vids .cs-f,.cs-row .cs-f{flex:var(--r) 1 0;min-width:0}
 .cs-vids .cs-logo{flex:none;width:min(100%,calc((100vw - 80px + 16px) / 4 - 16px));margin-right:auto}
@@ -2624,11 +2624,9 @@ body.home {
 }
 
 /* Startseite Desktop: Intro als Video unter der Kopfzeile, Kopfzeile färbt sich mit */
-.intro{display:none}
-@media(min-width:901px){
-  .intro{display:block;position:fixed;left:0;top:var(--hh,90px);width:100vw;height:calc(100svh - var(--hh,90px));object-fit:contain;background:transparent}
-  #home .tiles,#home .home-photo,#home .me,#home .hello{display:none}
-}
+/* Intro-Video auf allen Geräten, auf dem Handy auf Bildschirmbreite eingepasst */
+.intro{display:block;position:fixed;left:0;top:var(--hh,90px);width:100vw;height:calc(100svh - var(--hh,90px));object-fit:contain;background:transparent}
+#home .tiles,#home .home-photo,#home .me,#home .hello{display:none}
 body.cx-dark,body.cx-dark header{background:#000;color:#fff}
 body.cx-gold,body.cx-gold header{background:#c9a76a}
 #home.cx-dark{background:#000}
@@ -2661,8 +2659,27 @@ body.cx-gold,body.cx-gold header{background:#c9a76a}
 /* Recherche: queres Bild linksbündig unter dem Text */
 .cs-vids.cs-vl{align-self:flex-start;justify-content:flex-start}
 /* Stempel liegt schräg über dem ersten Plakat */
-.cs-row:has(.cs-stov){position:relative}
-.cs-stov{position:absolute;width:clamp(110px,13vw,210px);left:24%;bottom:8%;transform:rotate(-12deg);opacity:.88;pointer-events:none;z-index:2;mix-blend-mode:multiply}
+.cs-f:has(.cs-stov){position:relative}
+.cs-stov{position:absolute;width:44%;left:-22%;bottom:6%;transform:rotate(-12deg);filter:invert(.45);opacity:.9;pointer-events:none;z-index:2}
 /* Ausstellung: zwei Bilder nebeneinander, darunter die Premiere genauso breit */
-.cs-expo{display:flex;flex-direction:column;gap:16px;width:min(100%,calc(var(--av) * 1.3333))}
+.cs-expo{display:flex;flex-direction:column;gap:16px;width:min(100%,calc(var(--av) * var(--rs) + 16px))}
 .cs-expo .cs-row{max-width:none}
+/* Überblick: alle Doppelseiten flach, mit Linie in der Mitte, einzeln anklickbar */
+.cs-ov{grid-column:1/13;display:grid;grid-template-columns:repeat(3,1fr);gap:28px 16px;margin-top:6px}
+.cs-ds{position:relative;display:block;padding:0;border:0;background:none;cursor:zoom-in;aspect-ratio:1.414}
+.cs-ds img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.cs-ds::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(0,0,0,.35);pointer-events:none}
+@media(hover:hover){.cs-ds:hover img{transform:scale(1.02)}}
+@media(max-width:900px){.cs-ov{grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}}
+.cs-dk .cs-box{background:#1D1D1B}.cs-dk .cs-box[data-l]::before{color:#888}
+.cs-ln .cs-box::after{content:"";position:absolute;inset:0;border:1px solid rgba(0,0,0,.18);pointer-events:none}
+.cs-rw.cs-ng{margin-top:0}
+/* Persona: Steckbrief beginnt auf Höhe des Ausweises, die Büroklammer ragt darüber */
+.cs-row:has(.cs-id)>.cs-f:not(.cs-id){margin-top:64px}
+/* Zurück-Pfeil direkt unter der Navigation */
+.cs-back{top:calc(var(--hh,90px) + 2px);left:40px}
+@media(max-width:900px){.cs-back{left:12px;top:calc(var(--hh,60px) + 6px)}}
+/* Handy: Pfeil bei Work erscheint einfach, ohne Wachsen */
+@media(hover:none){.fe-i::after,.mc .mm::after{transition:opacity .3s ease}}
+@media(max-width:900px){.cs-stov{left:-8%;width:40%}}
+.cs{overflow-x:clip}

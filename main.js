@@ -102,13 +102,14 @@ const MEDIA = {
   person2_05: { u: "person2_05.jpg", r: 0.6665 },
   IMG_1069: { u: "IMG_1069.jpg", r: 1.3333 },
   IMG_1073: { u: "IMG_1073.jpg", r: 0.75 },
-  bb_trio: { u: "bb-plakate-trio.jpg", r: 2.1871 },
+  bb_plakat: { u: "bb-plakat.jpg", r: 0.7072 },
   bb_02: { u: "bb_02.jpg", r: 1.5631 },
   ph_01: { u: "ph_01.jpg", r: 0.6665 },
   ph_02: { u: "ph_02.jpg?v=2", r: 0.6665 },
   ph_03: { u: "ph_03.jpg", r: 0.6665 },
   mm_v: { u: "muellmaxxing.mp4", r: 1.7778, v: 1, p: "muellmaxxing.jpg" },
   mag_v: { u: "magazin.mp4", r: 1.7778, v: 1, p: "magazin.jpg" },
+  mag_cov: { u: "mag-cover.jpg", r: 0.7075 },
 };
 
 /* Kategorien (hide = nur intern, nicht als Filter sichtbar) */
@@ -140,7 +141,7 @@ const PROJECTS = [
     ],
     sw: "Illustrator, InDesign, Photoshop",
     im: "bb_02",
-    st: ["bb_trio"],
+    st: ["bb_plakat"],
     bg: "#efe3c8",
     fg: "#000",
     d: [
@@ -275,6 +276,7 @@ const PROJECTS = [
   },
   {
     n: "Infektionskrankheiten",
+    cs: "mg",
     t: [1, 9],
     o: 4,
     y: 2025,
@@ -282,8 +284,7 @@ const PROJECTS = [
     ro: ["Layout, print, concept", "Layout, Print, Konzept"],
     sw: "InDesign",
     vs: "mag_v",
-    st: ["mag_v"],
-    after: "magazin-uebersicht.jpg",
+    st: ["mag_cov"],
     bg: "#f5bfd9",
     fg: "#000",
     d: [
@@ -392,7 +393,7 @@ function work() {
     return;
   }
   const list = PROJECTS.map((p, i) => [p, i + 1])
-    .filter(([p]) => p.st && MEDIA[p.st[0]] && p.t.includes(activeCategory))
+    .filter(([p]) => p.st && MEDIA[p.st[0]] && ORDER.includes(p.n) && p.t.includes(activeCategory))
     .sort((a, b) => (a[0].o || 99) - (b[0].o || 99) || a[1] - b[1]);
   const rows = [];
   for (let i = 0; i < list.length; i += 4) rows.push(list.slice(i, i + 4));
@@ -413,7 +414,7 @@ function work() {
 }
 
 /* Work · All: eine Spalte, Fisheye-Scroll – Bilder ploppen in der Mitte stark auf und schrumpfen beim Wegscrollen */
-const ORDER = ["Trenn dich", "NO.72", "Props Babylon Berlin", "Infektionskrankheiten", "Dasein", "Inyeon", "Editorial Shoot"];
+const ORDER = ["Trenn dich", "Props Babylon Berlin", "Infektionskrankheiten", "Dasein", "Inyeon", "Editorial Shoot"];
 let feRaf = 0;
 function fisheye() {
   const items = ORDER.map(n => {
@@ -553,7 +554,7 @@ function fisheye() {
 function project(k) {
   const p = PROJECTS[k - 1],
     all = PROJECTS.map((_, i) => i + 1)
-      .filter(i => PROJECTS[i - 1].st || i === k)
+      .filter(i => (PROJECTS[i - 1].st && ORDER.includes(PROJECTS[i - 1].n)) || i === k)
       .sort((a, b) => (PROJECTS[a - 1].o || 99) - (PROJECTS[b - 1].o || 99) || a - b),
     inC = lastCat != null && p.t.includes(lastCat),
     l = inC ? all.filter(i => PROJECTS[i - 1].t.includes(lastCat)) : all,
@@ -577,10 +578,11 @@ function project(k) {
                 ? photo(p, back, ix, l, pr, nx)
                 : `<div class="proj full"><div class="bar">${back}</div>${head(p, ix, l, placeholderTile(p.n))}</div>`;
   if (p.cs) document.fonts.ready.then(() => (csBalance(), csBig()));
+  document.querySelectorAll("#project .cs-ds img").forEach(im => (im.parentNode.onclick = () => lightbox(im)));
 }
 /* Fallstudie (Trenn dich): Text im linken Drittel, Medien rechtsbündig, gleiche Abstände */
 const CS_TD = {
-  ctx: "Kurzzeitprojektwoche im fünften Semester, zusammen mit Philine Krüger",
+  ctx: "<span class='cs-mw'>Kurzzeitprojektwoche im 5.\u00a0Semester,</span> zusammen mit Philine\u00a0Krüger",
   sw: "Visual Studio Code, Claude\u00a0Code",
   hero: ["bsr-unsorted", 0.7492, "", "eager"],
   pitch: ["film:bsr-aufruf", 16 / 9, "", "film", "Pitch Video"],
@@ -606,12 +608,29 @@ const CS_TD = {
       m: "one", items: [["bsr-wand", 16 / 9]] },
   ],
 };
+const CS_MG = {
+  intro: ["Für das Projekt im ersten Semester sollten wir uns einen Text aussuchen und daraus, ohne ihn zu verändern, ein Magazin oder Buch gestalten. Wir fanden einen Text zum Thema Krankheiten.", "Daraus wurde ein Band einer Magazinreihe, die speziell für Wartezimmer in Arztpraxen gedacht ist. Sie soll Menschen in einfacher Sprache und mit viel visuellem Reiz informieren. Jeder Band hat eine eigene Farbe, aber immer die gleiche gelbe Überschrift. Für diesen Band haben wir Infektionskrankheiten gewählt."],
+  ctx: "<span class='cs-mw'>Endsemesterprojekt, zusammen</span> mit Marlene\u00a0Müller, betreut von Prof.\u00a0Jürgen\u00a0Huber",
+  sw: "InDesign, Photoshop",
+  hero: ["mag-cover.jpg", 1258 / 1778, "", "ln", "Cover"],
+  s: [
+    { h: "Herangehensweise", p: ["Unser Text stammt vom Robert Koch Institut und erklärt Infektionskrankheiten von A bis Z. Am Inhalt durften wir nichts ändern, also lag alles in der Gestaltung. Mit Bildern, Farben und Schrift haben wir die Seiten so aufgebaut, dass man gern weiterliest."],
+      m: "one", items: [["magazin", 16 / 9]] },
+    { h: "Warum das Thema", p: ["Das Projekt ist fiktiv. Wir haben es für Wartezimmer entwickelt, einen ausgedachten Verband, der Magazine für Arztpraxen herausgibt. Man kann sie dort lesen und auch mitnehmen.", "Denn wo liest man heute noch gedruckte Magazine? Im Wartezimmer. Medizinische Broschüren und Informationsmaterialien sind aber oft kompliziert oder langweilig geschrieben. Deshalb erklärt jeder Band eine Krankheit so einfach und lebendig, dass man gern weiterblättert, gerade auch als Kind oder Jugendliche*r."],
+      m: "one", items: [["mag-cover-bund.jpg", 2576 / 1778, "", "ln", "Rückseite und Vorderseite"]] },
+    { h: "Warum diese Stilmittel", p: ["Pink und Schwarz sind ein starkes Paar. Pink wirkt freundlich und ein bisschen frech. Es nimmt einem ernsten Thema die Schwere und fällt zwischen grauen Broschüren sofort auf. Schwarz gibt Halt und sorgt für den stärksten Kontrast.", "Genau davon lebt die Typografie. Die schmale, fette Korolev Compressed steht schwarz auf Pink oder pink auf Schwarz und springt sofort ins Auge. Der Fließtext in Source Sans bleibt dagegen ruhig und klar, damit man auch längere Abschnitte mühelos liest."],
+      rows: [{ full: 1, wide: 1, items: [["mag-schrift.jpg", 1.4, "", "", "Headline"], [null, 1.4, "", "dk", "Source Sans Variable folgt"], ["mag-farbe.jpg", 1, "", "", "Farbe"]] }] },
+    { m: "ov",
+      items: [1, 2, 14, 10, 13, 4, 12, 16, 19, 6, 20, 7].map(n => `mag-ds-${String(n).padStart(2, "0")}.jpg`) },
+    { rows: [{ full: 1, wide: 1, items: [["mag-mockup-2.jpg", 1125 / 1398, "", "", "Magazinstapel"], ["mag-mockup-1.jpg", 2576 / 1852, "", "", "Doppelseite Frühere Infektionskrankheiten"]] }] },
+  ],
+};
 const CS_BB = {
   ctx: "<span class='cs-mw'>Semesterprojekt im 4.\u00a0Semester,</span> zusammen mit Josefin\u00a0Steiner und Schein\u00a0Kollektiv",
   sw: "Illustrator, InDesign, Photoshop",
-  hero: ["bb-kpd-plakat.jpg", 852 / 1200, "", "", "KPD Plakat"],
+  hero: ["bb-plakat.jpg", 0.7072, "", "", "Plakat Babylon Berlin"],
   s: [
-    { h: "Schein Kollektiv", p: ["Schein Kollektiv ist ein Berliner Designstudio, das grafische Requisiten für Filme und Serien gestaltet, zum Beispiel für Die Tribute von Panem und Babylon Berlin. Bei Babylon Berlin sind sie seit der ersten Staffel dabei, und für die fünfte Staffel durften wir mit ihnen zusammenarbeiten."],
+    { h: "Schein Kollektiv", ww: 8, p: ["Schein Kollektiv ist ein Berliner Designstudio, das grafische Requisiten für Filme und Serien gestaltet, zum Beispiel für Die Tribute von Panem und Babylon Berlin. Bei Babylon Berlin sind sie seit der ersten Staffel dabei, und für die fünfte Staffel durften wir mit ihnen zusammenarbeiten."],
       m: "lr", items: [["yt:ZrMnQizCoOY", 16 / 9, "", "", "Trailer"], ["bb-schein-logo.jpg", 1, "", "logo", "Logo Schein Kollektiv"]] },
     { h: "Persona", p: ["Jede Gruppe hat eine Szene aus der Serie bekommen, unsere war die Bezirkszentrale der KPD. Nach langer Recherche sind wir auf Liselotte Herrmann gestoßen. Sie studierte in Berlin, trat 1931 der KPD bei und protestierte offen gegen Hitlers Machtübernahme. Später ging sie in den Widerstand und wurde 1938 als erste Frau im NS\u2011Staat aus politischen Gründen hingerichtet. Ihr Leben ist die Vorlage für unsere Persona Lilo Storch, die in der Bezirkszentrale arbeitet. Den Namen und ein paar Daten haben wir verändert, um freier gestalten zu können. Alle Props spielen am selben Tag, dem 10.\u00a0Januar 1933."],
       m: "pair", items: [["bb-steckbrief.jpg", 521 / 900, "", "", "Steckbrief"], ["bb-ausweis.webp", 1.45, "", "id", "Ausweis Lilo Storch"]] },
@@ -628,13 +647,12 @@ const CS_BB = {
       more: [{ h: "Papierauswahl", p: ["Weißes Papier war tabu, weil es vor der Kamera viel zu hell leuchtet, und so helles Papier gab es damals auch kaum. Trotzdem durfte nichts aussehen, als wäre es fast hundert Jahre alt. In der Szene ist es ja 1933, also müssen die Props wirken wie frisch gedruckt. Für die Zeitung haben wir lange nach Papier gesucht, das dünn genug ist, für die Ausweise brauchten wir dickes Papier mit Struktur. Dabei haben wir uns immer an Originalen orientiert."] }],
       m: "one", items: [["bb-making-of.jpg", 1.3333, "", "", "Analoges Aging"]] },
     { h: "Handschrift", p: ["Ich habe stundenlang geübt, wie Menschen damals geschrieben haben, und unzählige Schriften ausprobiert, bis ich sie mit Tinte nachschreiben konnte. Inzwischen hat das sogar ein bisschen auf meine eigene Handschrift abgefärbt. Damit habe ich Briefe, Umschläge und die Mappen für die Unterschriftenlisten beschriftet. Weil nicht jedes Dokument von derselben Person stammt, brauchte ich dafür verschiedene Handschriften."],
-      m: "pair", items: [["bb-handschrift-vorlage.jpg", 980 / 852, "", "", "Handschrift Vorlage"], ["bb-brief.jpg", 1095 / 1400, "", "", "Brief"]],
-      rows: [{ items: [["bb_01.jpg", 1.5003, "", "", "Brief"]] }] },
+      m: "expo", items: [["bb-handschrift-vorlage.jpg", 980 / 852, "", "", "Handschrift Vorlage"], ["bb-brief.jpg", 1095 / 1400, "", "", "Brief"], ["bb_01.jpg", 1.5003, "", "", "Brief"]] },
     { h: "Finale Props", tw: 1, p: ["Auf Lilos Schreibtisch liegt alles, was sie am 10.\u00a0Januar 1933 braucht. Ganz links liegt die Akte mit den Mitschriften aus der Bezirkszentrale, daneben der Reisepass ihres Freundes. Rechts liegt die Rote Fahne, die direkt im Karl\u2011Liebknecht\u2011Haus gedruckt wurde, dazu zwei farbige Flugblätter, eine weitere Zeitung, ein geöffneter Brief ihres Freundes, ein ausgefülltes Anmeldeformular und ein Wahlzettel für die Reichstagswahl.", "Ganz rechts liegt die zweite Akte, die der Roten Hilfe. Darunter folgen ein Antrag auf Mitgliedschaft in der KPD, ein ausgefüllter Funktionärsausweis, ein Brief ihres Vaters und ihre Mitgliedskarte. Weiter unten liegen die Unterschriftenliste der Studierenden ihrer Universität, eine Karte mit den geheimen Treffpunkten der Roten Hilfe, ein Flugblatt, eine Verbotsverfügung der Polizei und ein Brief von Lilo an ihren Vater.", "Ganz unten liegen die Rückseite des Reisepasses, eine Sammelliste und die Innenseite ihrer Mitgliedskarte mit den Beitragsmarken. Dazu kommt ihr Notizbuch mit allem, was wichtig ist, vom Einkaufen und Babysitten bis zu den geheimen Treffen mit ihrer Gruppe und den Terminen in der Zentrale der KPD."],
-      rows: [{ full: 1, wide: 1, items: [["bb_02.jpg", 1.5631, "", "", "Finale Props"]] }, { full: 1, wide: 1, items: [["bb_03.jpg", 1.5631, "", "", "Finale Props"]] }, { full: 1, wide: 1, items: [["bb_04.jpg", 1.5631, "", "", "Finale Props"]] }, { full: 1, items: [["bb-wahlplakat-1.jpg", 0.707, "", "", "KPD Plakat"], ["bb-wahlplakat-2.jpg", 0.707, "", "", "KPD Plakat"], ["bb-wahlplakat-3.jpg", 0.707, "", "", "KPD Plakat"], ["bb-plakat-foto.jpg", 1082 / 1400, "", "", "Plakat Foto"]] }] },
+      rows: [{ full: 1, wide: 1, items: [["bb_02.jpg", 1.5631, "", "", "Finale Props"]] }, { full: 1, wide: 1, ng: 1, items: [["bb_03.jpg", 1.5631, "", "", "Finale Props"]] }, { full: 1, wide: 1, ng: 1, items: [["bb_04.jpg", 1.5631, "", "", "Finale Props"]] }, { full: 1, items: [["bb-wahlplakat-1.jpg", 0.707, "", "", "KPD Plakat"], ["bb-wahlplakat-2.jpg", 0.707, "", "", "KPD Plakat"], ["bb-wahlplakat-3.jpg", 0.707, "", "", "KPD Plakat"], ["bb-plakat-foto.jpg", 1082 / 1400, "", "", "Plakat Foto"]] }] },
     { p: ["Die drei Wahlplakate der KPD lagen nicht auf dem Tisch, sie hingen an der Wand und rufen zur Wahl auf. Dazu kommt Lilos persönlicher Kalender mit all ihren wichtigsten Terminen. Er ist nur bis Januar gefüllt, denn alles spielt am 10.\u00a0Januar 1933."], m: "one", items: [["bb-kalender.webp", 1.466, "", "", "Kalender"]] },
     { h: "Ausstellung", p: ["Ich war bei der Berliner Premiere der fünften Staffel von Babylon Berlin dabei. Im Sommer waren unsere Props außerdem Teil der Hauptausstellung an der HTW und haben dort viele Menschen begeistert."],
-      m: "expo", items: [["bb-plakat.jpg", 0.7072, "", "", "Plakat Babylon Berlin"], ["bb-expo-1.jpg", 0.6665, "", "", "Ausstellung"], ["bb-premiere.jpg", 1.3333, "", "", "Premiere"]] },
+      m: "expo", items: [["bb-expo-2.jpg", 0.6665, "", "", "Ausstellung"], ["bb-expo-1.jpg", 0.6665, "", "", "Ausstellung"], ["bb-premiere.jpg", 1.3333, "", "", "Premiere"]] },
   ],
 };
 /* [Datei, Seitenverhältnis, Bildunterschrift, Extra-Klasse, Platzhaltertext]: .jpg/.webp = Bild, yt:ID = YouTube mit Zwei-Klick, sonst Video im Loop */
@@ -655,7 +673,7 @@ const csPh = ([src, r, cap, cls, label]) => {
 /* Reihe gleich hoher Medien, rechtsbündig, nie höher als der Bildschirm */
 const csRow = (it, cls) => `<div class="${cls}" style="--rs:${it.reduce((a, x) => a + x[1], 0)};--n:${it.length}">${it.map(csPh).join("")}</div>`;
 function caseStudy(p, ix, l, pr, nx) {
-  const D = { td: CS_TD, bb: CS_BB }[p.cs],
+  const D = { td: CS_TD, bb: CS_BB, mg: CS_MG }[p.cs],
     v = x => (Array.isArray(x) ? x[langIndex()] : x),
     cats = p.t.filter(i => !CATEGORIES[i].hide).map(i => `<a href="#work/cat/${i + 1}">${categoryName(i).toUpperCase()}</a>`).join(" / "),
     meta = [[T("mYear"), p.y], [T("mCat"), cats], [T("mCtx"), D.ctx], [T("mRole"), v(p.ro)], [T("mSw"), D.sw]],
@@ -663,11 +681,12 @@ function caseStudy(p, ix, l, pr, nx) {
     media = s => {
       const it = s.items || [];
       if (s.m === "big") return `<div class="cs-m cs-big" aria-label="${s.big.join(" ")}">${s.big.map(x => `<span>${x}</span>`).join("")}</div>`;
-      if (s.m === "lr") return `${csRow(it.slice(1), "cs-vids" + (s.vl ? " cs-vl" : ""))}</div><div class="cs-web" style="--r:${it[0][1]}">${csPh(it[0])}</div>`;
-      if (s.m === "expo") return `<div class="cs-m cs-expo">${csRow(it.slice(0, 2), "cs-row")}${csPh(it[2])}</div>`;
+      if (s.m === "lr") return `${csRow(it.slice(1), "cs-vids" + (s.vl ? " cs-vl" : ""))}</div><div class="cs-web" style="--r:${it[0][1]}${s.ww ? ";--wc:" + s.ww : ""}">${csPh(it[0])}</div>`;
+      if (s.m === "ov") return `<div class="cs-ov">${it.map((f, i) => `<button type="button" class="cs-ds"><img src="${f}" alt="Doppelseite ${i + 1}" loading="lazy" draggable="false"></button>`).join("")}</div>`;
+      if (s.m === "expo") return `<div class="cs-m cs-expo" style="--rs:${it[0][1] + it[1][1]}">${csRow(it.slice(0, 2), "cs-row")}${csPh(it[2])}</div>`;
       if (s.m === "why") return `<div class="cs-m cs-why">${csPh(it[0])}<div class="cs-stack" style="--r:${1 / (1 / it[1][1] + 1 / it[2][1])}">${csPh(it[1])}${csPh(it[2])}</div></div>`;
       if (!s.m) return "";
-      if (s.m === "pair" || s.m === "one") return csRow(it, "cs-m cs-row").replace(/<\/div>$/, s.stamp ? `<img class="cs-stov" src="${s.stamp}" alt="" loading="lazy"></div>` : "</div>");
+      if (s.m === "pair" || s.m === "one") return csRow(it, "cs-m cs-row").replace("</div></figure>", s.stamp ? `</div><img class="cs-stov" src="${s.stamp}" alt="" loading="lazy"></figure>` : "</div></figure>");
       return `<div class="cs-m cs-${s.m}">${it.map(csPh).join("")}</div>`;
     },
     sec = s =>
@@ -677,9 +696,9 @@ function caseStudy(p, ix, l, pr, nx) {
           ? `<section class="cs-s cs-pitch"><div class="cs-pl">${text(s)}${media(s)}${rows(s)}</section>`
           : `<section class="cs-s">${text(s)}${media(s)}${rows(s)}</section>`,
     text = s => `<div class="cs-t${s.tw ? " cs-tw" : ""}">${s.h ? `<h2>${s.h}</h2>` : ""}${s.tw ? para(s.p.slice(0, 2)) + `<p class="bal">${s.p[2]}</p>` : para(s.p)}${s.days ? `<dl class="cs-days">${s.days.map((d, i) => `<dt>Tag ${i + 1}</dt><dd>${d}</dd>`).join("")}</dl>` : ""}${para(s.p2)}${(s.more || []).map(x => `<h2 class="cs-h2b">${x.h}</h2>${para(x.p)}`).join("")}</div>`,
-    rows = s => (s.rows || []).map(r => csRow(r.items, "cs-row cs-rw" + (r.full ? " cs-full" : "") + (r.wide ? " cs-wide" : ""))).join("");
+    rows = s => (s.rows || []).map(r => csRow(r.items, "cs-row cs-rw" + (r.full ? " cs-full" : "") + (r.wide ? " cs-wide" : "") + (r.ng ? " cs-ng" : ""))).join("");
   return `<div class="proj full cs"><a class="cs-back" href="#work" aria-label="${T("back")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
-<section class="cs-s cs-head"><div class="cs-ti"><p class="pcnt">${pad2(ix + 1)} / ${pad2(l.length)}</p><h1>${p.n}</h1></div><div class="cs-t">${D.intro ? `<p class="bal">${D.intro}</p>` : [].concat(p.d[langIndex()]).map(t => `<p class="bal">${t}</p>`).join("")}</div>
+<section class="cs-s cs-head"><div class="cs-ti"><p class="pcnt">${pad2(ix + 1)} / ${pad2(l.length)}</p><h1>${p.n}</h1></div><div class="cs-t">${D.intro ? [].concat(D.intro).map(t => `<p class="bal">${t}</p>`).join("") : [].concat(p.d[langIndex()]).map(t => `<p class="bal">${t}</p>`).join("")}</div>
 <dl class="pdl cs-meta">${meta.map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join("")}</dl>
 <div class="cs-hero">${csPh(D.hero)}</div></section>
 ${D.pitch ? `<section class="cs-s"><div class="cs-pitchv">${csPh(D.pitch)}</div></section>` : ""}
@@ -1346,10 +1365,9 @@ const HomePhotos = (() => {
 
 /* Startseite (Desktop): das Intro ist ein fertig gerendertes Video (home-intro.mp4).
    Die Kopfzeile färbt sich passend mit (schwarz am Anfang, gold am Ende), danach geht es automatisch zu Work.
-   Auf dem Handy gibt es kein Intro. */
+   Auf dem Handy wird es auf Bildschirmbreite eingepasst. */
 const Intro = (() => {
   const v = document.querySelector(".intro"),
-    desktop = matchMedia("(min-width:901px)"),
     DARK = 5.05, // bis hier ist der Hintergrund schwarz
     GOLD = 26.4; // ab hier gold
   let raf = 0;
@@ -1363,7 +1381,6 @@ const Intro = (() => {
   v.addEventListener("ended", () => Slide.go());
   return {
     start() {
-      if (!desktop.matches) return;
       v.currentTime = 0;
       v.play().catch(() => {});
       cancelAnimationFrame(raf);
@@ -1536,7 +1553,7 @@ function route() {
   document.body.classList.toggle("wk", id === "work");
   document.body.classList.toggle("wkall", id === "work" && !c);
   document.body.classList.toggle("home", id === "home");
-  for (const x of [Tiles, HomePhotos]) id === "home" && !matchMedia("(min-width:901px)").matches ? x.start() : x.stop();
+  for (const x of [Tiles, HomePhotos]) x.stop();
   // Intro nur beim Betreten der Startseite (nicht beim Sprachwechsel)
   if (id !== "home") Slide.busy || Intro.stop();
   else if (lastView !== "home") Intro.start();
