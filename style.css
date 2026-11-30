@@ -1880,41 +1880,11 @@ body.bbl .bb .vid {
   color: #000;
 }
 
-.iy .pinr>.iy-cov {
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  margin-left: auto;
-  object-fit: fill;
-  cursor: zoom-in;
-}
 
-.iy-sec {
-  margin: 110px auto 0;
-  max-width: 1200px;
-}
 
-.iy-lbl {
-  margin: 0 0 18px;
-  font-size: 15px;
-  opacity: .7;
-  text-align: center;
-}
 
-.iy-ov {
-  display: block;
-  width: 100%;
-  height: auto;
-  background: #acb6be;
-}
 
-.iy-flip {
-  max-width: min(1100px,calc((100svh - var(--hh,90px) - 150px) / .72));
-}
 
-.iy-ov {
-  cursor: zoom-in;
-}
 
 .iyb {
   outline: none;
@@ -1929,13 +1899,14 @@ body.bbl .bb .vid {
 
 .iyb-stage {
   background: #acb6be;
-  padding: 5% 7% 6%;
+  padding: 40px 24px;
   overflow: hidden;
 }
 
 .iyb-book {
   position: relative;
-  width: 100%;
+  width: min(100%,calc((var(--av) - 80px) * 1750 / 1241));
+  margin: 0 auto;
   aspect-ratio: 1750/1241;
   touch-action: pan-y;
   cursor: grab;
@@ -2066,16 +2037,6 @@ body.bbl .bb .vid {
   opacity: .55;
 }
 
-@media (max-width:800px) {
-  .iy-sec {
-    margin-top: 70px;
-  }
-
-  .iyb-stage {
-    padding: 6% 3% 7%;
-    margin: 0 -16px;
-  }
-}
 
 body.rose .fld,
 body.rose .fld input,
@@ -2690,3 +2651,52 @@ body.cx-gold,body.cx-gold header{background:#c9a76a}
 /* Dasein: Text zwischen Übersicht und Karussell */
 .ds-txt{margin:clamp(80px,10vw,140px) 0!important;padding:0!important}
 .ds-txt .cs-s{margin:0}
+
+/* Inyeon: Titel in kleinen Spalten, beschriftete Beispielseite, Übersicht und Blätterbuch über die ganze Breite */
+.iy-ti{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:44px 16px}
+.iy-ti li{display:flex;flex-direction:column;gap:8px}
+.iy-ti b{font:400 clamp(22px,2vw,30px)/1.05 var(--serif)}
+.iy-ti b[lang=ko]{font-family:"Noto Serif KR",var(--serif)}
+.iy-ti span{font:400 14px/1.35 var(--sans);opacity:.7}
+.iy-map{margin:16px 0 0}
+.iy-map svg{display:block;width:100%;height:auto;max-height:var(--av);margin:0 auto;overflow:visible}
+.iy-map line{stroke:#000;stroke-width:1.6}
+.iy-map circle{fill:#000;stroke:#fff;stroke-width:2.5}
+.iy-lb{font:400 25px var(--sans);fill:#000}
+.iy-no,.iy-leg{display:none}
+.iy-no circle{fill:#000;stroke:#fff;stroke-width:3}
+.iy-no text{font:500 30px var(--sans);fill:#fff}
+.iy-wide{margin-top:16px}
+.iy-ovb{display:block;width:100%;aspect-ratio:auto;background:#acb6be;padding:24px;cursor:zoom-in}
+.iy-ovb img{width:auto!important;height:auto!important;max-width:100%;max-height:calc(var(--av) - 48px);margin:0 auto;object-fit:contain}
+.iy-ovb::after{display:none}
+@media(max-width:900px){
+  .iy-ti{grid-template-columns:1fr 1fr;gap:28px 16px;margin-top:16px}
+  .iy-map svg{margin:0;width:100%}
+  .iy-map line,.iy-lb{display:none}
+  .iy-no{display:inline}
+  .iy-leg{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin:16px 0 0;padding-left:1.4em;font:400 14px/1.4 var(--sans)}
+  .iy-map svg{max-height:none}
+  .iy-ovb{padding:10px}
+  .iyb-stage{padding:20px 10px}
+}
+/* einzelnes Medium füllt seine Reihe immer ganz, auch im Hochformat */
+.cs-row>.cs-f:only-child{flex:1 1 0}
+.iy-ti b{text-wrap:balance}.iy-ti span{text-wrap:pretty}
+/* Inyeon: Collage genauso breit wie das Cover, Farbfelder mit Werten, Aufbau auf hellgrauer Fläche */
+.cs-row.iy-same{grid-column:9/13;width:min(100%,calc(var(--av) * .713));max-width:none}
+.sws{position:absolute;inset:0;display:flex;flex-direction:column}
+.sw{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px;color:#fff}
+.sw+.sw{color:#000}
+.sw b{font:400 17px/1.2 var(--sans)}
+.sw span{font:400 13px/1.45 var(--sans);letter-spacing:.01em}
+.iy-map{background:#ececec;padding:32px 24px}
+.iy-map svg{max-height:calc(var(--av) - 64px)}
+.iy-map svg image{filter:drop-shadow(0 6px 18px rgba(0,0,0,.12))}
+.iy-map circle{stroke:#ececec}
+@media(max-width:900px){.iy-map{padding:16px 10px}.sw{padding:10px 12px}.sw b{font-size:14px}.sw span{font-size:11px}}
+@media(max-width:900px){
+  .cs-row:has(.sws){flex-wrap:wrap}
+  .cs-row:has(.sws)>.cs-f:has(.sws){flex:0 0 100%}
+  .cs-row:has(.sws)>.cs-f:has(.sws) .cs-box{aspect-ratio:4/3}
+}

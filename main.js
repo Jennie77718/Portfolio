@@ -159,6 +159,7 @@ const PROJECTS = [
     n: "Inyeon",
     t: [1, 9],
     iy: 1,
+    cs: "iy",
     o: 6,
     y: 2026,
     fr: [
@@ -166,8 +167,8 @@ const PROJECTS = [
       "Dreistündige Übung, um eine Handvoll Layouts zu entwickeln",
     ],
     ro: [
-      "Concept, text, layout, photography (all photos are my own), print",
-      "Konzept, Text, Layout, Fotografie (alle Fotos sind von mir), Print",
+      "Concept, text, layout,<br>photography, print",
+      "Konzept, Text, Layout,<br>Fotografie, Print",
     ],
     sw: "InDesign, Photoshop, Lightroom",
     st: ["iy_cover"],
@@ -316,7 +317,7 @@ const PROJECTS = [
   },
 ];
 Object.assign(MEDIA, {
-  iy_cover: { u: "inyeon-mockup.jpg", r: 1.3333 },
+  iy_cover: { u: "inyeon-p01.jpg", r: 0.705 },
   ph_m72: { u: "", r: 0.8, ph: 1 }, // Platzhalter, bis das Foto da ist
 });
 /* Fehlt die deutsche Fassung, wird die englische angezeigt */
@@ -568,8 +569,6 @@ function project(k) {
       : `<a href="#work">${T("back")}</a>`;
   $("#project").innerHTML = p.cs
     ? caseStudy(p, ix, l, pr, nx)
-    : p.iy
-    ? inyeon(p, back, ix, l, pr, nx)
     : p.fs
       ? fashion(p, back, ix, l, pr, nx)
       : p.vs
@@ -657,6 +656,50 @@ const CS_BB = {
       m: "expo", items: [["bb-expo-2.jpg", 0.6665, "", "", "Ausstellung"], ["bb-expo-1.jpg", 0.6665, "", "", "Ausstellung"], ["bb-premiere.jpg", 1.3333, "", "", "Premiere"]] },
   ],
 };
+/* Inyeon: Übung, eine Woche aus dem Jahr in drei Stunden gelayoutet */
+const IY_TITLES = ["Gift on Paper", "Pull Up a Chair", "Service, Service", "The Third Train", "꼬마", "Once in a Blood Moon", "No Words Needed"];
+/* Farben mit Namen und Werten */
+const IY_COLORS = [
+  [["Red thread", "Roter Faden"], "#A22628", "162 38 40", "24 100 97 21"],
+  [["Sea blue", "Meeresblau"], "#C4DCE0", "196 220 224", "27 6 13 0"],
+];
+/* Bestandteile einer Doppelseite: [Beschriftung DE, EN, Punkt x, Punkt y (Anteil vom Bild), Seite l/r/o] */
+const IY_PARTS = [
+  ["Seitenzahl", "Page number", 0.016, 0.026, "l"],
+  ["Foto", "Photo", 0.28, 0.26, "l"],
+  ["Englischer Text", "English text", 0.154, 0.83, "l"],
+  ["Datum", "Date", 0.251, 0.05, "o"],
+  ["Titel", "Title", 0.59, 0.072, "o"],
+  ["Widmung", "Dedication", 0.582, 0.272, "r"],
+  ["Koreanischer Text", "Korean text", 0.854, 0.413, "r"],
+  ["Foto", "Photo", 0.86, 0.86, "r"],
+];
+const CS_IY = {
+  intro: ["Inyeon ist in einer Übung entstanden. Wir durften uns eine Woche aus dem Jahr aussuchen und hatten drei Stunden Zeit, um sie zu layouten.", "Ich habe meine erste Reise nach Korea gewählt, eine Woche in Seoul und Busan. Jede Doppelseite ist einem anderen Menschen gewidmet, als Dankeschön. Darum steht jeder Text auch eins zu eins auf Koreanisch daneben, damit ich ihn verschicken kann."],
+  ctx: "Dreistündige Übung,<br>um eine Handvoll Layouts zu entwickeln",
+  sw: "InDesign, Photoshop,<br>Lightroom",
+  hero: ["inyeon-p01.jpg", 0.705, "", "eager", "Cover"],
+  s: [
+    { h: "Recherche", p: ["Zuerst habe ich alles aus dieser Woche gesammelt, Fotos, Texte und Nachrichten. Daraus habe ich die Momente ausgesucht, die mir am meisten bedeutet haben, und die Menschen, die dazugehören."],
+      en: { h: "Research", p: ["First I gathered everything from that week, photos, notes and messages. From all of it I chose the moments that meant the most to me, and the people who belong to them."] },
+      m: "one", cls: "iy-same", items: [["iy-sammlung.jpg", 1426 / 2000, "", "", "Sammlung"]] },
+    { h: "Texte und Titel", p: ["Zu jedem Menschen habe ich einen kurzen Text geschrieben. Jeder Titel gehört zu genau einem Text und trägt schon eine Bedeutung. Pull Up a Chair steht zum Beispiel für den Abend, an dem wir zwei Studenten zum Kartenspielen an unseren Tisch geholt haben."],
+      en: { h: "Texts and titles", p: ["For each person I wrote a short text. Every title belongs to exactly one text and already carries its meaning. Pull Up a Chair, for instance, stands for the evening we invited two students to our table for a game of cards."] },
+      m: "titles" },
+    { h: "Typo und Farben", p: ["Das Rot steht für den roten Faden. In Ostasien erzählt man sich, dass ein unsichtbarer roter Faden Menschen verbindet, die sich begegnen sollen. Er zieht sich als Linie durch das ganze Buch.", "Das Blau ist das Meer in Busan und das vertraute, schöne Gefühl, das ich dort überall wiedergefunden habe. Gesetzt ist alles in der Adobe Jenson Pro, einer ruhigen Schrift mit warmem Charakter."],
+      en: { h: "Type and colour", p: ["The red stands for the red thread. In East Asia, people say an invisible red thread connects those who are destined to meet. It runs through the whole book as a single line.", "The blue is the sea in Busan and the familiar, gentle feeling I found there wherever I went. Everything is set in Adobe Jenson Pro, a calm typeface with a warm character."] },
+      rows: [{ full: 1, wide: 1, items: [["iy-schrift.jpg", 770 / 550, "", "ln", "Adobe Jenson Pro"], ["iy-text.jpg", 635 / 955, "", "ln", "Text Adobe Jenson Pro"], ["sw:iy", 1, "", "", "Farbe"]] }] },
+    { h: "Aufbau", p: ["Jede Doppelseite folgt demselben Aufbau. Oben stehen das Datum und der Titel, darunter, wem die Seite gewidmet ist. Der englische und der koreanische Text stehen gleichwertig nebeneinander, dazwischen meine Fotos."],
+      en: { h: "Structure", p: ["Every spread follows the same structure. The date and the title sit at the top, with the person it is dedicated to just below. The English and the Korean text stand side by side as equals, with my photos in between."] },
+      m: "map" },
+    { h: "Fotos", p: ["Alle Fotos im Buch sind von mir. Die Menschen, denen ich die Seiten widme, zeige ich bewusst nicht, ich beschreibe sie. Hier eine kleine Auswahl, wie ich Busan fotografiert habe."],
+      en: { h: "Photographs", p: ["All photos in the book are my own. I deliberately chose to describe the people the spreads are dedicated to rather than show them. Here is a small selection of how I photographed Busan."] },
+      rows: [{ full: 1, wide: 1, items: [["iy-busan-4.jpg", 3 / 4, "", "", "Busan"], ["iy-busan-1.jpg", 2 / 3, "", "", "Busan"], ["iy-busan-3.jpg", 2 / 3, "", "", "Busan"], ["iy-busan-2.jpg", 4 / 3, "", "", "Busan"]] }] },
+    { h: "Layout", en: { h: "Layout" }, m: "iyov" },
+    { h: "Selbst durchblättern", en: { h: "Leaf through it" }, m: "flip" },
+  ],
+  en: { ctx: "Three-hour exercise<br>to develop a handful of layouts", intro: ["Inyeon began as an exercise. We were each free to pick one week of the year and had three hours to lay it out.", "I chose my first trip to Korea, a week in Seoul and Busan. Every spread is dedicated to a different person as a thank you. That is why each text also appears word for word in Korean, so I can send it to them."] },
+};
 /* Englische Fassung der Fallstudien, Schlüssel ist die deutsche Überschrift (oder der Anfang des ersten Absatzes) */
 const CS_EN = {
   // Müll ABC
@@ -689,7 +732,7 @@ const CS_EN = {
   "Die drei Wahlplakate": { p: ["The three KPD election posters were not on the desk but hung on the wall, calling on people to vote. They are joined by Lilo’s personal calendar with all her most important appointments. It is only filled in up to January, as everything takes place on 10 January 1933."] },
   Ausstellung: { h: "Exhibition", p: ["I attended the Berlin premiere of the fifth season of Babylon Berlin. In the summer, our props were also part of the main exhibition at HTW Berlin, where they captivated many visitors."] },
 };
-const csEn = s => (lang === "en" && (CS_EN[s.h] || CS_EN[(s.p || [""])[0].slice(0, 20)])) || {};
+const csEn = s => (lang === "en" && (s.en || CS_EN[s.h] || CS_EN[(s.p || [""])[0].slice(0, 20)])) || {};
 Object.assign(CS_TD, { en: { ctx: "<span class='cs-mw'>Short project week, 5th semester,</span> with Philine Krüger" } });
 Object.assign(CS_BB, { en: { ctx: "<span class='cs-mw'>Semester project, 4th semester,</span> with Josefin Steiner and Schein Kollektiv" } });
 Object.assign(CS_MG, {
@@ -709,6 +752,8 @@ const pn = p => (p.nm ? p.nm[langIndex()] : p.n);
 const csPh = ([src, r, cap, cls, label]) => {
   const m = !src
     ? ""
+    : /^sw:/.test(src)
+      ? `<div class="sws">${IY_COLORS.map(([n, hex, rgb, cmyk]) => `<div class="sw" style="background:${hex}"><b>${n[langIndex()]}</b><span>HEX ${hex}<br>RGB ${rgb}<br>CMYK ${cmyk}</span></div>`).join("")}</div>`
     : /^yt:/.test(src)
       ? `<div class="vid" id="vid" data-yt="${src.slice(3)}"><button class="vplay" type="button"><i></i><span>${T("play")}</span></button><p class="ytnote">${T("ytNote")}</p></div>`
       : /\.(jpg|webp|png)$/.test(src)
@@ -723,7 +768,7 @@ const csPh = ([src, r, cap, cls, label]) => {
 /* Reihe gleich hoher Medien, rechtsbündig, nie höher als der Bildschirm */
 const csRow = (it, cls) => `<div class="${cls}" style="--rs:${it.reduce((a, x) => a + x[1], 0)};--n:${it.length}">${it.map(csPh).join("")}</div>`;
 function caseStudy(p, ix, l, pr, nx) {
-  const D0 = { td: CS_TD, bb: CS_BB, mg: CS_MG }[p.cs],
+  const D0 = { td: CS_TD, bb: CS_BB, mg: CS_MG, iy: CS_IY }[p.cs],
     D = lang === "en" && D0.en ? { ...D0, ...D0.en } : D0,
     v = x => (Array.isArray(x) ? x[langIndex()] : x),
     cats = p.t.filter(i => !CATEGORIES[i].hide).map(i => `<a href="#work/cat/${i + 1}">${categoryName(i).toUpperCase()}</a>`).join(" / "),
@@ -736,8 +781,12 @@ function caseStudy(p, ix, l, pr, nx) {
       if (s.m === "ov") return `<div class="cs-ov">${it.map((f, i) => `<button type="button" class="cs-ds"><img src="${f}" alt="Doppelseite ${i + 1}" loading="lazy" draggable="false"></button>`).join("")}</div>`;
       if (s.m === "expo") return `<div class="cs-m cs-expo" style="--rs:${it[0][1] + it[1][1]}">${csRow(it.slice(0, 2), "cs-row")}${csPh(it[2])}</div>`;
       if (s.m === "why") return `<div class="cs-m cs-why">${csPh(it[0])}<div class="cs-stack" style="--r:${1 / (1 / it[1][1] + 1 / it[2][1])}">${csPh(it[1])}${csPh(it[2])}</div></div>`;
+      if (s.m === "titles") return `<ol class="cs-m iy-ti">${IY_TITLES.map(a => `<li><b${/[가-힣]/.test(a) ? ' lang="ko"' : ""}>${a}</b></li>`).join("")}</ol>`;
+      if (s.m === "map") return iyMap();
+      if (s.m === "iyov") return `<div class="cs-rw cs-full iy-wide"><button type="button" class="cs-ds iy-ovb"><img src="inyeon-uebersicht.jpg" alt="${pn(p)}" loading="lazy" draggable="false"></button></div>`;
+      if (s.m === "flip") return `<div class="cs-rw cs-full iy-wide">${iyBook(p)}</div>`;
       if (!s.m) return "";
-      if (s.m === "pair" || s.m === "one") return csRow(it, "cs-m cs-row").replace("</div></figure>", s.stamp ? `</div><img class="cs-stov" src="${s.stamp}" alt="" loading="lazy"></figure>` : "</div></figure>");
+      if (s.m === "pair" || s.m === "one") return csRow(it, "cs-m cs-row" + (s.cls ? " " + s.cls : "")).replace("</div></figure>", s.stamp ? `</div><img class="cs-stov" src="${s.stamp}" alt="" loading="lazy"></figure>` : "</div></figure>");
       return `<div class="cs-m cs-${s.m}">${it.map(csPh).join("")}</div>`;
     },
     sec = s0 => {
@@ -807,7 +856,7 @@ function csBalance() {
     };
     // Linksbündiger Flattersatz mit logischen Umbrüchen: so wenige Zeilen wie möglich, keine Trennungen,
     // keine Zeile endet auf einem kleinen Wort (der, und, mit …), dazu ein ruhiger, aber natürlicher Rand
-    const weak = /^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|und|oder|mit|für|zu|zum|zur|in|im|an|am|auf|aus|von|vom|bei|bis|als|wie|so|ob|dass|the|a|an|and|or|of|to|in|on|at|for|with|by|from|as|that|is|my|our|I)$/i;
+    const weak = /^(er|es|sie|ich|wir|der|die|das|den|dem|des|ein|eine|einen|einem|einer|und|oder|mit|für|zu|zum|zur|in|im|an|am|auf|aus|von|vom|bei|bis|als|wie|so|ob|dass|the|a|an|and|or|of|to|in|on|at|for|with|by|from|as|that|is|my|our|I)$/i;
     const INF = 1e18,
       run = lines => {
         const cost = Array.from({ length: lines + 1 }, () => new Array(n + 1).fill(INF)),
@@ -933,7 +982,6 @@ function lightbox(im, after) {
 /* Inyeon: Cover im Header, Video, Übersicht, Blätterbuch (ziehen oder klicken) */
 const INYEON_TEXTS = {
   en: {
-    ov: "All spreads at a glance",
     flip: "Leaf through it yourself",
     hint: "Drag a page or click it to turn",
     cover: "Cover",
@@ -941,7 +989,6 @@ const INYEON_TEXTS = {
     next: "Next page",
   },
   de: {
-    ov: "Alle Doppelseiten auf einen Blick",
     flip: "Selbst durchblättern",
     hint: "Seite ziehen oder anklicken zum Umblättern",
     cover: "Cover",
@@ -953,7 +1000,7 @@ Object.assign(TEXTS.en, { cats: "Categories" });
 Object.assign(TEXTS.de, { cats: "Kategorien" });
 const INYEON_PAGES = 25,
   inyeonPage = n => `inyeon-p${String(n).padStart(2, "0")}.jpg`;
-function inyeon(p, back, ix, l, pr, nx) {
+function iyBook(p) {
   const t = INYEON_TEXTS[lang] || INYEON_TEXTS.en,
     leaves = [];
   for (let k = 0; 2 * k + 1 <= INYEON_PAGES; k++) {
@@ -963,21 +1010,29 @@ function inyeon(p, back, ix, l, pr, nx) {
       `<div class="iyb-leaf" data-k="${k}"><div class="iyb-f fr"><img src="${inyeonPage(f)}" alt="${f === 1 ? t.cover : f}" loading="lazy" draggable="false"><i class="sh"></i></div>${b ? `<div class="iyb-f bk"><img src="${inyeonPage(b)}" alt="${b}" loading="lazy" draggable="false"><i class="sh"></i></div>` : ""}</div>`,
     );
   }
-  return `<div class="proj full iy"><div class="bar">${back}</div>${head(p, ix, l, `<img class="iy-cov" src="inyeon-mockup.jpg" alt="${pn(p)}">`)}
- <section class="iy-sec"><p class="iy-lbl">${t.ov}</p><img class="iy-ov" src="inyeon-uebersicht.jpg" alt="${pn(p)} – ${t.ov}" loading="lazy"></section>
- <section class="iy-sec iy-flip"><div class="iyb" id="iyb" tabindex="0" role="group" aria-label="${pn(p)} – ${t.flip}">
+  return `<div class="iyb" id="iyb" tabindex="0" role="group" aria-label="${pn(p)} ${t.flip}">
   <div class="iyb-stage"><div class="iyb-book" id="iybk"><div class="iyb-base"><i class="bl"></i><i class="br"></i></div>${leaves.join("")}</div></div>
   <div class="iyb-ctl"><button type="button" class="iyb-btn" data-d="-1" aria-label="${t.prev}">←</button><span class="iyb-n" id="iybn"></span><button type="button" class="iyb-btn" data-d="1" aria-label="${t.next}">→</button></div>
-  <p class="iyb-hint">${t.hint}</p></div></section>
- ${l.length > 1 ? `<div class="pn"><a href="#work/${pr}">${T("prev")}</a><a href="#work/${nx}">${T("next")}</a></div>` : ""}</div>`;
+  <p class="iyb-hint">${t.hint}</p></div>`;
+}
+/* Beispielseite wie eine Mindmap beschriftet, auf dem Handy mit Nummern und Liste darunter */
+function iyMap() {
+  const W = 1600, H = 1080, x0 = 210, y0 = 150, w = 1180, h = 837, en = lang === "en";
+  const parts = IY_PARTS.map(([de, e, fx, fy, side], i) => {
+    const px = x0 + fx * w, py = y0 + fy * h,
+      lx = side === "l" ? x0 - 30 : side === "r" ? x0 + w + 30 : px,
+      ly = side === "o" ? y0 - 50 : py;
+    return `<g><line x1="${side === "l" ? lx + 12 : side === "r" ? lx - 12 : px}" y1="${side === "o" ? ly + 12 : ly}" x2="${px}" y2="${py}"/><circle cx="${px}" cy="${py}" r="6"/><text class="iy-lb" x="${lx}" y="${side === "o" ? ly : ly + 8}" text-anchor="${side === "l" ? "end" : side === "r" ? "start" : "middle"}">${en ? e : de}</text><g class="iy-no"><circle cx="${px}" cy="${py}" r="30"/><text x="${px}" y="${py + 11}" text-anchor="middle">${i + 1}</text></g></g>`;
+  });
+  return `<figure class="cs-rw cs-full iy-map"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${en ? "Structure of a spread" : "Aufbau einer Doppelseite"}"><image href="iy-beispiel.jpg" x="${x0}" y="${y0}" width="${w}" height="${h}"/>${parts.join("")}</svg><ol class="iy-leg">${IY_PARTS.map(x => `<li>${en ? x[1] : x[0]}</li>`).join("")}</ol></figure>`;
 }
 function iyInit() {
   const root = $("#iyb"),
     book = $("#iybk");
   if (!root || !book) return;
   document
-    .querySelectorAll("#project .iy-cov,#project .iy-ov")
-    .forEach(im => (im.onclick = () => lightbox(im)));
+    .querySelectorAll("#project .iy-ovb img")
+    .forEach(im => (im.parentNode.onclick = () => lightbox(im)));
   const t = INYEON_TEXTS[lang] || INYEON_TEXTS.en,
     leaves = [...book.querySelectorAll(".iyb-leaf")],
     last = leaves.length - 1,
