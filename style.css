@@ -2127,29 +2127,6 @@ body.rose .ok.err input {
 }
 
 /* ---------- Startseite ---------- */
-/* Folienwechsel Startseite → Work: Startseite schiebt sich nach oben weg, Work kommt von unten */
-#home.slide-out {
-  display: block !important;
-  position: fixed;
-  inset: 0;
-  z-index: 15;
-  transform: translateY(0);
-}
-
-#home.slide-go {
-  transform: translateY(-100%);
-  transition: transform 1.1s cubic-bezier(.65,0,.35,1);
-}
-
-#work.slide-in {
-  animation: slideIn 1.1s cubic-bezier(.65,0,.35,1) both;
-}
-
-@keyframes slideIn {
-  from { transform: translateY(100vh); }
-  to { transform: none; }
-}
-
 :root {
   --helv: Helvetica, "Helvetica Neue", Arial, sans-serif;
 }
@@ -2157,124 +2134,6 @@ body.rose .ok.err input {
 #home.on {
   display: block;
   min-height: calc(100svh - var(--hh, 90px));
-}
-
-/* Startseite: nie seitlich verschiebbar */
-html:has(body.home),
-body.home {
-  overflow-x: hidden;
-  overscroll-behavior-x: none;
-}
-
-.hello {
-  white-space: normal;
-}
-
-/* Hintergrund: drei gleich breite Kacheln vom Header bis zum unteren Rand */
-.tiles {
-  position: fixed;
-  top: var(--hh, 90px);
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-}
-
-.tile {
-  position: relative;
-  flex: 1 1 0;
-  min-width: 0;
-  overflow: hidden;
-}
-
-.tile svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-/* Größe und Position setzt main.js, damit jeder Buchstabe seine Kachel füllt */
-.tile text {
-  font-family: var(--helv);
-  font-weight: 400;
-  fill: #7dbb76;
-}
-
-/* Fotos oben links: Querformat = liegendes Kästchen, Hochformat = gedrehtes Kästchen, beides linksbündig.
-   Breite/Höhe setzt main.js passend zum Foto. */
-.home-photo {
-  --pw: calc(33.333vw - 40px);
-  position: fixed;
-  top: var(--hh, 90px);
-  left: 40px;
-  width: var(--pw);
-  height: calc(var(--pw) / 1.5);
-}
-
-.home-photo img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-}
-
-.home-photo img.on {
-  opacity: 1;
-}
-
-/* Video unten rechts */
-.me {
-  position: fixed;
-  right: 40px;
-  bottom: 40px;
-  width: 28vw;
-  display: block;
-}
-
-/* Text unten links, über allem */
-.hello {
-  position: fixed;
-  left: 40px;
-  bottom: 40px;
-  width: 88vw;
-  margin: 0;
-  font: 400 2.3vw/1.12 var(--helv);
-  color: #000;
-}
-
-@media (max-width: 900px) {
-  /* Handy: nur eine Kachel über den ganzen Bildschirm, Buchstabe für Buchstabe */
-  .tile + .tile {
-    display: none;
-  }
-
-  .home-photo {
-    --pw: 69vw;
-    left: 0;
-  }
-
-  .me {
-    right: 0;
-    bottom: 0;
-    width: 64vw;
-  }
-
-  /* Text unten links, direkt über dem Video */
-  .hello {
-    left: 22px;
-    width: calc(100vw - 42px);
-    bottom: calc(64vw * 9 / 16 + 14px);
-    font-size: 5.3vw;
-    line-height: 1.23;
-  }
-
-  .hello br {
-    display: none;
-  }
 }
 
 /* ---------- YouTube: Platzhalter vor dem Laden (Zwei-Klick-Lösung) ---------- */
@@ -2584,14 +2443,6 @@ body.home {
   .mc .mm::after{opacity:1;transform:scale(.8)}
 }
 
-/* Startseite Desktop: Intro als Video unter der Kopfzeile, Kopfzeile färbt sich mit */
-/* Intro-Video auf allen Geräten, auf dem Handy auf Bildschirmbreite eingepasst */
-.intro{display:block;position:fixed;left:0;top:var(--hh,90px);width:100vw;height:calc(100svh - var(--hh,90px));object-fit:contain;background:transparent}
-#home .tiles,#home .home-photo,#home .me,#home .hello{display:none}
-body.cx-dark,body.cx-dark header{background:#000;color:#fff}
-body.cx-gold,body.cx-gold header{background:#c9a76a}
-#home.cx-dark{background:#000}
-#home.cx-gold{background:#c9a76a}
 .cs-vids:has(.cs-logo){align-self:stretch;justify-content:flex-start}
 .cs-web{align-self:flex-end}
 .cs-mw{white-space:nowrap;display:inline-block}
@@ -2700,3 +2551,31 @@ body.cx-gold,body.cx-gold header{background:#c9a76a}
   .cs-row:has(.sws)>.cs-f:has(.sws){flex:0 0 100%}
   .cs-row:has(.sws)>.cs-f:has(.sws) .cs-box{aspect-ratio:4/3}
 }
+/* No. 72: Platzhalter in Markenfarben, Positionierung, vier Farbfelder */
+.no-ph{position:absolute;inset:0;display:flex;align-items:flex-end;padding:16px 18px;background:#D8C9A8;color:#24594A}
+.cs-pg .no-ph{background:#24594A;color:#D8C9A8}
+.cs-pb .no-ph{background:#6B4A33;color:#D8C9A8}
+.no-ph span{font:400 15px/1.3 var(--sans);max-width:80%}
+.sws4{flex-direction:row}
+.sws4 .sw{color:#fff}
+.sws4 .sw:nth-child(2),.sws4 .sw:nth-child(3){color:#000}
+.no-pos{position:absolute;inset:0;background:#f3efe6;font:400 14px/1.2 var(--sans);color:#000}
+.no-pos .ax{position:absolute;background:#000}
+.no-pos .ax-x{left:8%;right:8%;top:50%;height:1px}
+.no-pos .ax-y{top:9%;bottom:9%;left:50%;width:1px}
+.no-pos .al{position:absolute;font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.6}
+.no-pos .al.l{left:8%;top:calc(50% + 8px)}
+.no-pos .al.r{right:8%;top:calc(50% + 8px)}
+.no-pos .al.t{top:4%;left:50%;transform:translateX(-50%)}
+.no-pos .al.b{bottom:4%;left:50%;transform:translateX(-50%)}
+.no-pos .pt{position:absolute;transform:translate(-6px,6px);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.no-pos .pt i{width:12px;height:12px;border-radius:50%;background:#6B4A33;flex:none}
+.no-pos .pt.me{color:#24594A;font-weight:500}
+.no-pos .pt.me i{width:16px;height:16px;background:#24594A;box-shadow:0 0 0 5px rgba(36,89,74,.18)}
+.no-pos .pt.lf{transform:translate(calc(-100% + 6px),6px);flex-direction:row-reverse}.no-pos .pt.me.lf{transform:translate(calc(-100% + 8px),8px)}
+@media(max-width:900px){.no-pos{font-size:11px}.no-pos .al{font-size:9px}.sws4 .sw{padding:8px}.sws4 .sw b{font-size:11px}.sws4 .sw span{font-size:9px}.no-ph span{font-size:12px}}
+
+/* About: koreanischer Text mit kleinem Abstand unter dem Vorstellungstext, Umbrüche nur zwischen Wörtern */
+.ab-intro .ab-ko{margin-top:18px;word-break:keep-all;font-family:var(--sans),"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+.ab-intro{max-width:560px}
+.ab-intro .ab-ko{text-wrap:pretty}

@@ -14,12 +14,13 @@ const TEXTS = {
     s2: "<h3>Content Creation</h3><ul><li>Content Strategy</li><li>Social Media &amp; Campaigns</li><li>Art Direction</li><li>Photography</li></ul>",
     s3: "<h3>Film &amp; Motion</h3><ul><li>Commercials &amp; Music Videos</li><li>Concept &amp; Storyboard</li><li>Editing</li><li>Motion Design</li></ul>",
     s4: "<h3>Visual Creation</h3><ul><li>Album Artwork</li><li>Editorial Design</li><li>Typography &amp; Illustration</li><li>Poster, Print &amp; Merch</li></ul>",
-    ai: "<h3>I’m Jennie</h3><p class='bal'>I study communication design in my fifth semester at HTW Berlin. Why did my parents always spend so much money when they took me shopping? Because even as a kid I always reached for the prettier packaging. I was drawn to the whole world of a brand, the colours, the ads, the shop and even the bag you walk out with. Back then I was the perfect victim of good branding. Today I want to create that feeling myself.</p>",
+    ai: "<h3>I’m Jennie</h3><p class='bal'>I study communication design in my fifth semester at HTW Berlin. Why did my parents always spend so much money when they took me shopping? Because even as a kid I always reached for the prettier packaging. I was drawn to the whole world of a brand, the colours, the ads, the shop and even the bag you walk out with. Back then I was the perfect victim of good branding. Today I want to create that feeling myself.</p><p class='ab-ko notranslate' lang='ko' translate='no'>한국을 방문했을 때 사람들의 따뜻함과 디자인 문화, 그리고 그 다양함에 깊은 인상을 받았습니다. 음악과 영화, 브랜드까지 이렇게 많은 분야에서 디자인을 필요로 하고 아끼는 모습을 보며, 독일에서는 느껴보지 못한 완전히 새로운 문이 한국에서 열려 있다는 것을 알게 되었습니다. 그 문을 두드리고 싶습니다. 한국에서 배우고, 함께 만들어 가고 싶습니다.</p>",
     mYear: "Year",
     mCat: "Category",
     mCtx: "Context",
     mRole: "Role",
     mSw: "Software",
+    mSrv: "Services",
     cSub: "Let's connect!",
     fName: "Name",
     fMail: "Email",
@@ -57,12 +58,13 @@ const TEXTS = {
     s2: "<h3>Content Creation</h3><ul><li>Content-Strategie</li><li>Social Media &amp; Kampagnen</li><li>Art Direction</li><li>Fotografie</li></ul>",
     s3: "<h3>Film &amp; Motion</h3><ul><li>Werbefilm &amp; Musikvideos</li><li>Konzept &amp; Storyboard</li><li>Schnitt</li><li>Motion Design</li></ul>",
     s4: "<h3>Visual Creation</h3><ul><li>Albumcover</li><li>Editorial Design</li><li>Typografie &amp; Illustration</li><li>Plakat, Print &amp; Merch</li></ul>",
-    ai: "<h3>Ich bin Jennie</h3><p class='bal'>Ich studiere Kommunikationsdesign im 5. Semester an der HTW Berlin. Warum meine Eltern früher beim Einkaufen mit mir so viel Geld ausgeben mussten? Weil ich schon als Kind immer zur schöneren Verpackung gegriffen habe. Mich hat die ganze Welt einer Marke angezogen, die Farben, die Werbung, der Laden und sogar die Tüte, mit der man danach rausgeht. Damals war ich das perfekte Opfer von gutem Branding. Heute will ich dieses Gefühl selbst gestalten.</p>",
+    ai: "<h3>Ich bin Jennie</h3><p class='bal'>Ich studiere Kommunikationsdesign im 5. Semester an der HTW Berlin. Warum meine Eltern früher beim Einkaufen mit mir so viel Geld ausgeben mussten? Weil ich schon als Kind immer zur schöneren Verpackung gegriffen habe. Mich hat die ganze Welt einer Marke angezogen, die Farben, die Werbung, der Laden und sogar die Tüte, mit der man danach rausgeht. Damals war ich das perfekte Opfer von gutem Branding. Heute will ich dieses Gefühl selbst gestalten.</p><p class='ab-ko notranslate' lang='ko' translate='no'>한국을 방문했을 때 사람들의 따뜻함과 디자인 문화, 그리고 그 다양함에 깊은 인상을 받았습니다. 음악과 영화, 브랜드까지 이렇게 많은 분야에서 디자인을 필요로 하고 아끼는 모습을 보며, 독일에서는 느껴보지 못한 완전히 새로운 문이 한국에서 열려 있다는 것을 알게 되었습니다. 그 문을 두드리고 싶습니다. 한국에서 배우고, 함께 만들어 가고 싶습니다.</p>",
     mYear: "Jahr",
     mCat: "Kategorie",
     mCtx: "Kontext",
     mRole: "Rolle",
     mSw: "Software",
+    mSrv: "Leistungen",
     cSub: "Let's connect!",
     fName: "Name",
     fMail: "E-Mail",
@@ -307,13 +309,16 @@ const PROJECTS = [
   },
   {
     n: "NO.72",
+    nm: ["No. 72", "No. 72"],
     t: [0],
-    o: 2,
-    hd: "ph_m72",
+    cs: "no",
+    o: 6.5,
+    y: 2026,
+    ro: ["Brand strategy,<br>corporate design", "Markenstrategie,<br>Corporate Design"],
     st: ["ph_m72"],
     bg: "#ececec",
     fg: "#000",
-    d: ["Preview – this project will be uploaded soon.", "Vorschau – dieses Projekt wird bald hochgeladen."],
+    d: ["Brand identity for private sidecar rides in Berlin", "Markenidentität für private Gespann-Ausfahrten in Berlin"],
   },
 ];
 Object.assign(MEDIA, {
@@ -656,6 +661,60 @@ const CS_BB = {
       m: "expo", items: [["bb-expo-2.jpg", 0.6665, "", "", "Ausstellung"], ["bb-expo-1.jpg", 0.6665, "", "", "Ausstellung"], ["bb-premiere.jpg", 1.3333, "", "", "Premiere"]] },
   ],
 };
+/* No. 72: Markenidentität für private Gespann-Ausfahrten in Berlin. "ph:" = Platzhalter, bis ihre Bilder da sind */
+const NO_COLORS = [
+  [["Emerald green", "Smaragdgrün"], "#24594A", "36 89 74"],
+  [["Sandstone", "Sandstein"], "#D8C9A8", "216 201 168"],
+  [["Old gold", "Altgold"], "#CFA24E", "207 162 78"],
+  [["Leather brown", "Lederbraun"], "#6B4A33", "107 74 51"],
+];
+/* Wettbewerb: [Name DE, EN, x (0 Gruppe, 1 privat), y (0 einfach, 1 hochwertig), eigene Marke] */
+const NO_POS = [
+  ["Trabi-Safari", "Trabi Safari", 0.16, 0.3],
+  ["Gespann-Touren", "Sidecar tours", 0.56, 0.62],
+  ["Oldtimerbus Ost-Berlin", "Vintage bus East Berlin", 0.58, 0.3],
+  ["No. 72", "No. 72", 0.86, 0.86, 1],
+];
+const noPos = () => {
+  const en = lang === "en", ax = en ? ["In a group", "Private", "Simple", "Premium"] : ["In der Gruppe", "Privat", "Einfach", "Hochwertig"];
+  return `<div class="no-pos"><i class="ax ax-x"></i><i class="ax ax-y"></i><span class="al l">${ax[0]}</span><span class="al r">${ax[1]}</span><span class="al b">${ax[2]}</span><span class="al t">${ax[3]}</span>${NO_POS.map(([d, e, x, y, me]) => `<span class="pt${me ? " lf" : ""}${me ? " me" : ""}" style="left:${x * 100}%;bottom:${y * 100}%"><i></i>${en ? e : d}</span>`).join("")}</div>`;
+};
+const CS_NO = {
+  intro: ["Ein Mechaniker aus Berlin kam mit einer besonderen Sammlung zu mir. Historische Motorräder mit Beiwagen vom Typ M72, die er gemeinsam mit seinem Vater gesammelt und selbst restauriert hat. Er möchte Gäste im Beiwagen mitnehmen und ihnen Berlin zeigen, privat und für höchstens zwei Personen.", "Meine Aufgabe war, diesem Vorhaben eine Identität zu geben. Einen Namen, eine Haltung und ein Erscheinungsbild, das der Seltenheit der Maschinen gerecht wird."],
+  ctx: "Privatauftrag",
+  lst: "Recherche, Positionierung,<br>Logo, Farben, Typografie,<br>Touchpoints, Merch",
+  hero: ["ph:Logo", 0.8, "", "pg", "No. 72"],
+  s: [
+    { h: "Recherche und Wettbewerb", p: ["Zuerst habe ich mir angesehen, was es in Berlin schon gibt. Die Trabi-Safari ist bunt, laut und gesellig, ein Spaß in der Kolonne. Seit 2026 gibt es außerdem einen Anbieter, der ebenfalls Touren im Motorradgespann anbietet. Dazu kommt eine private Tour durch Ost-Berlin im sowjetischen Oldtimerbus.", "Daraus wurde klar, dass das Fahrzeug allein die Marke nicht besonders macht. Frei war eine andere Position, ganz privat und ganz hochwertig. Genau dort sollte No. 72 stehen.", "Eine zweite Herausforderung war die Geschichte der Maschine selbst. Die M72 wurde ab 1941 in der Sowjetunion nach dem Vorbild einer BMW gebaut. Ich wollte die Liebe zur Technik zeigen, ohne militärische Symbolik und ohne Kriegsromantik."],
+      en: { h: "Research and competition", p: ["I began by looking at what Berlin already offers. The Trabi Safari is colourful, loud and sociable, a fun ride in convoy. Since 2026 another provider has also been running sidecar tours. On top of that there is a private tour of East Berlin in a vintage Soviet bus.", "It became clear that the vehicle alone does not make a brand special. One position was still open, entirely private and entirely premium. That is where No. 72 belonged.", "A second challenge was the history of the machine itself. The M72 was built in the Soviet Union from 1941, modelled on a BMW. I wanted to show a love of engineering without military symbolism and without romanticising war."] },
+      m: "one", items: [["pos:no", 1.25, "", "", "Positionierung"]] },
+    { h: "Von Menschenhand", p: ["Auf der Suche nach einem Gegenpol zum Militärischen bin ich bei der Renaissance gelandet. Damals waren Kunst und Technik noch dasselbe. Leonardo da Vinci hat Gemälde gemalt und Maschinen entworfen, mit demselben Blick. Verstehen, wie etwas funktioniert, und es mit der Hand umsetzen.", "Genau das verbindet ein Ölgemälde mit einem Boxermotor. Beide sind menschengemacht, durchdacht und gebaut, um zu bleiben. Auch die Werkstatt von Vater und Sohn erinnert an die Werkstätten der alten Meister.", "Daraus wurde der Leitgedanke der Marke. Die M72 wird behandelt wie ein Meisterwerk, so wie ein Museum ein Gemälde behandelt. Die Renaissance ist dabei kein Thema der Tour, sondern der Blick, mit dem die Marke alles zeigt."],
+      en: { h: "Made by hand", p: ["Looking for a counterweight to anything military, I arrived at the Renaissance. Back then art and engineering were still one and the same. Leonardo da Vinci painted pictures and designed machines with the same eye. Understand how something works, then make it by hand.", "That is exactly what connects an oil painting with a boxer engine. Both are made by people, carefully considered and built to last. Even the father and son workshop recalls the studios of the old masters.", "This became the guiding idea of the brand. The M72 is treated as a masterpiece, the way a museum treats a painting. The Renaissance is not the subject of the tour, but the lens through which the brand shows everything."] },
+      m: "pair", items: [["ph:Leonardo Skizze", 0.8, "", "ps", "Leonardo"], ["ph:Boxermotor im Detail", 0.8, "", "pb", "Boxermotor"]] },
+    { h: "Der Name", p: ["No. 72 ist bewusst knapp. Die Zahl verweist auf den Modellnamen M72, ohne ihn auszusprechen. Das No. erinnert an nummerierte Kunstwerke, Editionen oder Typenschilder. Jedes Stück ist einzeln gezählt und hat seine eigene Geschichte.", "Gleichzeitig vermeidet der Name alles, was militärisch klingt. Er ist international lesbar und funktioniert für Gäste aus aller Welt."],
+      en: { h: "The name", p: ["No. 72 is deliberately brief. The number refers to the model name M72 without spelling it out. The No. recalls numbered artworks, editions or type plates. Every piece is counted individually and has its own story.", "At the same time the name avoids anything that sounds military. It reads well internationally and works for guests from all over the world."] },
+      m: "one", cls: "iy-same", items: [["ph:Name als Typenschild", 0.8, "", "ps", "No. 72"]] },
+    { h: "Das Logo", p: ["Das Logo ist von Hand entstanden. Ich habe No 72 als Skizze kalligrafisch in ein Oval geschrieben und anschließend in Vektorpfade übertragen. Der handschriftliche Charakter sollte dabei erhalten bleiben. Die Linien dürfen leben, nur das Oval ist geometrisch sauber gezogen.", "Für die Handschrift gab es zwei Gründe. Sie erzählt dieselbe Geschichte wie die Marke, denn alles an No. 72 ist menschengemacht. Und sie erinnert an Signaturen auf Gemälden und an die Notizen in Leonardos Skizzenbüchern.", "Das Oval greift die Form alter Typenschilder und Plaketten auf. So funktioniert das Logo auch geprägt auf Leder oder Messing."],
+      en: { h: "The logo", p: ["The logo was made by hand. I wrote No 72 in calligraphy inside an oval as a sketch and then traced it into vector paths. The handwritten character was meant to survive the process. The lines are allowed to live, only the oval is drawn with geometric precision.", "There were two reasons for the handwriting. It tells the same story as the brand, because everything about No. 72 is made by hand. And it recalls signatures on paintings and the notes in Leonardo's sketchbooks.", "The oval echoes the shape of old type plates and badges. That way the logo also works embossed in leather or brass."] },
+      m: "pair", items: [["ph:Skizze", 0.8, "", "ps", "Skizze"], ["ph:Reinzeichnung", 0.8, "", "pg", "Reinzeichnung"]] },
+    { h: "Die Farben", p: ["Die Palette besteht aus vier Farben, die bewusst an historische Malerpigmente erinnern. So verbindet sie Maschine und Malerei.", "Am Anfang stand ein Olivgrün, das jedoch zu sehr an Militär erinnerte. Ich habe es zu einem tiefen Smaragdgrün verschoben, das an Grüne Erde und Grünspan aus der Malerei erinnert, aber auch an lackierte Oldtimer. Es ist die Hauptfarbe der Marke.", "Das Sandstein kommt vom Brandenburger Tor. Es verankert die Marke in Berlin und dient als ruhige Grundfläche, ähnlich wie grundiertes Papier oder Leinwand.", "Altgold steht für Messing, Instrumente und Blattgold zugleich. Es soll leuchten, aber nicht laut sein. Lederbraun erinnert an Sattel, Lederhelm und an Umbra, ein klassisches Erdpigment, und bringt Wärme in die Palette.", "Alle Farben habe ich mit Pantone, CMYK und RAL festgelegt, damit sie im Druck, auf Textilien und auf lackierten Flächen gleich wirken."],
+      en: { h: "The colours", p: ["The palette consists of four colours that deliberately recall historical painters' pigments. In this way it connects machine and painting.", "It began with an olive green, but that felt too military. I shifted it towards a deep emerald, reminiscent of green earth and verdigris in painting as well as lacquered classic vehicles. It is the brand's primary colour.", "The sandstone comes from the Brandenburg Gate. It anchors the brand in Berlin and serves as a calm ground, much like primed paper or canvas.", "Old gold stands for brass, instruments and gold leaf all at once. It should glow without being loud. Leather brown recalls saddles, leather helmets and umber, a classic earth pigment, and brings warmth to the palette.", "I defined every colour in Pantone, CMYK and RAL so that it looks the same in print, on textiles and on painted surfaces."] },
+      m: "one", items: [["sw:no", 1.25, "", "", "Farben"]] },
+    { h: "Die Typografie", p: ["Ich habe zwei Schriften kombiniert, eine für jede Seite der Idee.", "Für Überschriften verwende ich die Cormorant Garamond. Sie geht auf die Garamond zurück, eine Schrift aus der Zeit der Renaissance, und steht damit für Geschichte, Kunst und Wertigkeit.", "Für Fließtext verwende ich die Manrope, eine klare, moderne Grotesk. Sie steht für Technik und Präzision und hält die Marke gut lesbar.", "Bewusst ausgeschlossen habe ich Fraktur und Schablonenschriften, weil beide sofort militärisch oder historisch belastet wirken."],
+      en: { h: "Typography", p: ["I combined two typefaces, one for each side of the idea.", "For headlines I use Cormorant Garamond. It goes back to Garamond, a typeface from the Renaissance, and so stands for history, art and value.", "For body text I use Manrope, a clear, modern sans serif. It stands for engineering and precision and keeps the brand easy to read.", "I deliberately ruled out blackletter and stencil type, because both immediately feel military or historically loaded."] },
+      m: "pair", items: [["ph:Cormorant Garamond", 0.8, "", "ps", "Cormorant Garamond"], ["ph:Manrope", 0.8, "", "pg", "Manrope"]] },
+    { h: "Die Bildsprache", p: ["Die Fotos orientieren sich an der Malerei der Renaissance. Dunkle Hintergründe, warmes Seitenlicht und ruhige Kompositionen. Die Maschinen werden in Szene gesetzt wie Gemälde, mit Nahaufnahmen von Chrom, Leder und Werkzeug, arrangiert wie ein Stillleben.", "Ein wiederkehrendes Motiv ist die Gegenüberstellung von Leonardos Maschinenskizzen und Detailfotos des Boxermotors. Sie zeigt ohne Worte, worum es geht. Technik von Menschenhand, damals wie heute."],
+      en: { h: "Imagery", p: ["The photographs take their cue from Renaissance painting. Dark backgrounds, warm side light and calm compositions. The machines are staged like paintings, with close ups of chrome, leather and tools arranged like a still life.", "A recurring motif pairs Leonardo's machine sketches with detail shots of the boxer engine. Without a word it shows what this is about. Engineering made by hand, then as now."] },
+      m: "pair", items: [["ph:Stillleben aus Chrom, Leder und Werkzeug", 0.8, "", "pb", "Stillleben"], ["ph:Leonardo neben Boxermotor", 0.8, "", "ps", "Gegenüberstellung"]] },
+    { h: "Die Touchpoints", p: ["Bei einer Dienstleistung ist das Erlebnis das Produkt. Deshalb habe ich die Momente gestaltet, die ein Gast in der Hand hält.", "Am Ende der Ausfahrt bekommt jeder Gast eine Karte mit der Biografie seiner Maschine, mit Baujahr, Herkunft und Restaurierung. Gestaltet ist sie wie ein Museumsschild.", "Viele Ausfahrten werden verschenkt. Deshalb ist der Gutschein als Einladung zur Ausfahrt gestaltet, mit fortlaufender Nummer wie eine limitierte Edition."],
+      en: { h: "Touchpoints", p: ["With a service, the experience is the product. So I designed the moments a guest actually holds in their hands.", "At the end of the ride every guest receives a card with the biography of their machine, its year, origin and restoration. It is designed like a museum label.", "Many rides are given as gifts. That is why the voucher is designed as an invitation to a ride, with a running number like a limited edition."] },
+      m: "pair", items: [["ph:Maschinen-Biografie", 0.8, "", "ps", "Maschinen-Biografie"], ["ph:Gutschein", 0.8, "", "pg", "Gutschein"]] },
+    { h: "Merch", p: ["Das Merch sollte sich wie ein Andenken anfühlen, nicht wie ein Souvenir. Mein Maßstab war, ob man es auch tragen oder benutzen würde, wenn kein Logo darauf wäre.", "Dazu gehören ein Lederschlüsselanhänger mit geprägtem Logo, weil Leder und Prägung das Handwerk fühlbar machen, ein Kunstdruck der M72 im Stil einer Renaissance-Studie und ein kleines Maschinenbuch mit den Biografien aller Gespanne."],
+      en: { h: "Merchandise", p: ["The merchandise should feel like a keepsake, not a souvenir. My benchmark was whether you would still wear or use it if there were no logo on it.", "It includes a leather key fob with an embossed logo, because leather and embossing make the craft tangible, an art print of the M72 in the style of a Renaissance study and a small machine book with the biographies of every sidecar."] },
+      m: "pair", items: [["ph:Lederschlüsselanhänger", 0.8, "", "pb", "Schlüsselanhänger"], ["ph:Kunstdruck", 0.8, "", "ps", "Kunstdruck"]] },
+  ],
+  en: { ctx: "Private commission", lst: "Research, positioning,<br>logo, colour, typography,<br>touchpoints, merchandise", intro: ["A mechanic from Berlin came to me with a remarkable collection. Historic M72 motorcycles with sidecars, which he collected with his father and restored himself. He wants to take guests along in the sidecar and show them Berlin, privately and for no more than two people.", "My task was to give this venture an identity. A name, an attitude and a visual appearance worthy of how rare these machines are."] },
+};
 /* Inyeon: Übung, eine Woche aus dem Jahr in drei Stunden gelayoutet */
 const IY_TITLES = ["Gift on Paper", "Pull Up a Chair", "Service, Service", "The Third Train", "꼬마", "Once in a Blood Moon", "No Words Needed"];
 /* Farben mit Namen und Werten */
@@ -753,7 +812,11 @@ const csPh = ([src, r, cap, cls, label]) => {
   const m = !src
     ? ""
     : /^sw:/.test(src)
-      ? `<div class="sws">${IY_COLORS.map(([n, hex, rgb, cmyk]) => `<div class="sw" style="background:${hex}"><b>${n[langIndex()]}</b><span>HEX ${hex}<br>RGB ${rgb}<br>CMYK ${cmyk}</span></div>`).join("")}</div>`
+      ? `<div class="sws${src === "sw:no" ? " sws4" : ""}">${(src === "sw:no" ? NO_COLORS : IY_COLORS).map(([n, hex, rgb, cmyk]) => `<div class="sw" style="background:${hex}"><b>${n[langIndex()]}</b><span>HEX ${hex}<br>RGB ${rgb}${cmyk ? `<br>CMYK ${cmyk}` : ""}</span></div>`).join("")}</div>`
+    : /^ph:/.test(src)
+      ? `<div class="no-ph"><span>${src.slice(3)}</span></div>`
+    : /^pos:/.test(src)
+      ? noPos()
     : /^yt:/.test(src)
       ? `<div class="vid" id="vid" data-yt="${src.slice(3)}"><button class="vplay" type="button"><i></i><span>${T("play")}</span></button><p class="ytnote">${T("ytNote")}</p></div>`
       : /\.(jpg|webp|png)$/.test(src)
@@ -768,11 +831,11 @@ const csPh = ([src, r, cap, cls, label]) => {
 /* Reihe gleich hoher Medien, rechtsbündig, nie höher als der Bildschirm */
 const csRow = (it, cls) => `<div class="${cls}" style="--rs:${it.reduce((a, x) => a + x[1], 0)};--n:${it.length}">${it.map(csPh).join("")}</div>`;
 function caseStudy(p, ix, l, pr, nx) {
-  const D0 = { td: CS_TD, bb: CS_BB, mg: CS_MG, iy: CS_IY }[p.cs],
+  const D0 = { td: CS_TD, bb: CS_BB, mg: CS_MG, iy: CS_IY, no: CS_NO }[p.cs],
     D = lang === "en" && D0.en ? { ...D0, ...D0.en } : D0,
     v = x => (Array.isArray(x) ? x[langIndex()] : x),
     cats = p.t.filter(i => !CATEGORIES[i].hide).map(i => `<a href="#work/cat/${i + 1}">${categoryName(i).toUpperCase()}</a>`).join(" / "),
-    meta = [[T("mYear"), p.y], [T("mCat"), cats], [T("mCtx"), D.ctx], [T("mRole"), v(p.ro)], [T("mSw"), D.sw]],
+    meta = [[T("mYear"), p.y], [T("mCat"), cats], [T("mCtx"), D.ctx], [T("mRole"), v(p.ro)], [T("mSrv"), D.lst], [T("mSw"), D.sw]].filter(x => x[1]),
     para = a => (a || []).map(t => `<p class="bal">${t}</p>`).join(""),
     media = s => {
       const it = s.items || [];
@@ -1363,226 +1426,6 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     fr.src = "about:blank";
   };
 }
-/* Startseite: Kacheln im Hintergrund. Die Buchstaben von "PORTFOLIO JENNIE GRAPHIC DESIGN" erscheinen
-   nacheinander, je eine halbe Sekunde. Desktop: drei Kacheln (links, Mitte, rechts, dann wieder links),
-   Handy: eine Kachel, Buchstabe für Buchstabe.
-   Alle Buchstaben sind gleich hoch und stehen mittig in ihrer Kachel, ohne abgeschnitten zu werden. */
-const Tiles = (() => {
-  let SEQ = "PORTFOLIO JENNIE GRAPHIC DESIGN "; // Leerzeichen = leere Kachel zwischen den Wörtern
-  while (SEQ.length % 3) SEQ += " "; // damit jede Runde wieder in der linken Kachel beginnt
-  const STEP = 500,
-    FAM = 'Helvetica, "Helvetica Neue", Arial, sans-serif',
-    mobile = matchMedia("(max-width:900px)"),
-    tiles = [...document.querySelectorAll(".tile")],
-    texts = tiles.map(t => t.querySelector("text")),
-    ctx = document.createElement("canvas").getContext("2d");
-  let i = 0,
-    timer = 0,
-    running = false,
-    size = null;
-  const count = () => (mobile.matches ? 1 : 3);
-
-  // Buchstabe mittig in die Kachel setzen; ist er breiter als die Kachel, wird er nur so weit
-  // schmaler gemacht, dass er ganz hineinpasst (Höhe bleibt immer gleich).
-  function place(k) {
-    const t = texts[k],
-      ch = t.textContent;
-    if (!size || !ch.trim()) return;
-    ctx.font = `400 ${size.f}px ${FAM}`;
-    const m = ctx.measureText(ch),
-      inkW = m.actualBoundingBoxLeft + m.actualBoundingBoxRight,
-      inkC = (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2,
-      sx = Math.min(1, (size.w * size.fill) / inkW);
-    t.setAttribute("x", 0);
-    t.setAttribute("y", size.base);
-    t.setAttribute("transform", `translate(${size.w / 2} 0) scale(${sx} 1) translate(${-inkC} 0)`);
-  }
-
-  // Größe wie in der Skizze: Desktop 87 % der Kachelhöhe, mittig; Handy 81 %, oben in der Kachel,
-  // auf dem Handy minimal breiter als der Bildschirm, damit links und rechts kein weißer Rand bleibt
-  function layout() {
-    const r = tiles[0].getBoundingClientRect();
-    if (!r.height) return;
-    ctx.font = `400 100px ${FAM}`;
-    const capR = ctx.measureText("H").actualBoundingBoxAscent / 100,
-      mob = mobile.matches,
-      f = (r.height * (mob ? 0.81 : 0.87)) / capR,
-      cap = f * capR;
-    size = { f, w: r.width, h: r.height, fill: mob ? 1.03 : 0.96, base: mob ? r.height * 0.01 + cap : (r.height - cap) / 2 + cap };
-    texts.forEach((t, k) => {
-      t.setAttribute("font-size", f);
-      place(k);
-    });
-  }
-
-  function step() {
-    const k = i % count();
-    texts[k].textContent = SEQ[i];
-    place(k);
-    i = (i + 1) % SEQ.length;
-    timer = setTimeout(step, STEP);
-  }
-
-  function start() {
-    clearTimeout(timer);
-    running = true;
-    i = 0;
-    texts.forEach(t => (t.textContent = ""));
-    layout();
-    step();
-  }
-
-  addEventListener("resize", () => running && layout());
-  mobile.addEventListener("change", () => running && start());
-
-  return {
-    start,
-    stop() {
-      running = false;
-      clearTimeout(timer);
-    },
-  };
-})();
-
-/* Startseite: Fotos oben links wechseln alle 2 Sekunden. Das Kästchen passt sich dem Foto an:
-   Querformat liegt, Hochformat ist das gleiche Kästchen hochkant gedreht, beides oben links bündig. */
-const HomePhotos = (() => {
-  const box = document.querySelector(".home-photo"),
-    imgs = [...box.querySelectorAll("img")];
-  let i = 0,
-    timer = 0;
-
-  function fit() {
-    const im = imgs[i];
-    if (!im.naturalWidth) return (im.onload = fit);
-    const r = im.naturalWidth / im.naturalHeight;
-    // Querformat darf eine eigene Breite haben (--lw), Hochformat bleibt bei --pw
-    box.style.width = r >= 1 ? "var(--lw, var(--pw))" : `calc(var(--pw) * ${r})`;
-    box.style.height = r >= 1 ? `calc(var(--lw, var(--pw)) / ${r})` : "var(--pw)";
-  }
-
-  function show(n) {
-    imgs[i].classList.remove("on");
-    i = n;
-    imgs[i].classList.add("on");
-    fit();
-  }
-
-  return {
-    start() {
-      clearInterval(timer);
-      show(0);
-      timer = setInterval(() => show((i + 1) % imgs.length), 2000);
-    },
-    stop() {
-      clearInterval(timer);
-    },
-  };
-})();
-
-/* Startseite (Desktop): das Intro ist ein fertig gerendertes Video (home-intro.mp4).
-   Die Kopfzeile färbt sich passend mit (schwarz am Anfang, gold am Ende), danach geht es automatisch zu Work.
-   Auf dem Handy wird es auf Bildschirmbreite eingepasst. */
-const Intro = (() => {
-  const v = document.querySelector(".intro"),
-    DARK = 5.05, // bis hier ist der Hintergrund schwarz
-    GOLD = 26.4; // ab hier gold
-  let raf = 0;
-  const skin = () => {
-    if (v.closest(".slide-out")) return; // beim Folienwechsel nimmt die Startseite die Farben selbst mit
-    const t = v.currentTime;
-    document.body.classList.toggle("cx-dark", t < DARK);
-    document.body.classList.toggle("cx-gold", t >= GOLD);
-    raf = requestAnimationFrame(skin);
-  };
-  v.addEventListener("ended", () => Slide.go());
-  return {
-    start() {
-      v.currentTime = 0;
-      v.play().catch(() => {});
-      cancelAnimationFrame(raf);
-      skin();
-    },
-    stop() {
-      cancelAnimationFrame(raf);
-      v.pause();
-      document.body.classList.remove("cx-dark", "cx-gold");
-    },
-  };
-})();
-
-/* Startseite → Work wie ein Folienwechsel in PowerPoint: Beim ersten Scrollen (Wischen, Pfeil nach unten)
-   schiebt sich die Startseite nach oben aus dem Bild und das erste Projekt (Trenn dich) von unten herein.
-   Das Intro läuft dabei weiter, bis die Startseite ganz weg ist. Danach bleibt Work kurz stehen,
-   damit das Nachschwingen des Trackpads nicht gleich weiterscrollt. */
-const Slide = (() => {
-  const home = document.getElementById("home"),
-    work = document.getElementById("work"),
-    MS = 1100;
-  let busy = false,
-    lock = false,
-    quiet = 0,
-    touchY = null;
-  const hold = () => {
-    lock = true;
-    clearTimeout(quiet);
-    quiet = setTimeout(() => (lock = false), 500);
-  };
-  function go() {
-    if (busy || !document.body.classList.contains("home")) return false;
-    busy = true;
-    lock = true;
-    const body = document.body,
-      bg = getComputedStyle(body).backgroundColor;
-    // Farben der Startseite mitnehmen, die Work-Seite darunter bleibt weiß
-    home.classList.add("slide-out");
-    ["cx-dark", "cx-gold"].forEach(k => body.classList.contains(k) && (body.classList.remove(k), home.classList.add(k)));
-    home.style.background = bg;
-    location.hash = "work";
-    requestAnimationFrame(() => {
-      home.classList.add("slide-go");
-      work.classList.add("slide-in");
-    });
-    setTimeout(() => {
-      home.classList.remove("slide-out", "slide-go");
-      home.removeAttribute("style");
-      work.classList.remove("slide-in");
-      busy = false;
-      Intro.stop();
-      hold();
-    }, MS + 60);
-    return true;
-  }
-  addEventListener(
-    "wheel",
-    e => {
-      if (busy || lock) {
-        e.preventDefault();
-        if (!busy) hold();
-      } else if (e.deltaY > 4 && go()) e.preventDefault();
-    },
-    { passive: false },
-  );
-  addEventListener("touchstart", e => (touchY = e.touches[0].clientY), { passive: true });
-  addEventListener(
-    "touchmove",
-    e => {
-      if (busy || (touchY != null && touchY - e.touches[0].clientY > 30 && go())) e.preventDefault();
-    },
-    { passive: false },
-  );
-  addEventListener("keydown", e => {
-    if (["ArrowDown", "PageDown", " "].includes(e.key) && document.body.classList.contains("home") && go()) e.preventDefault();
-  });
-  return {
-    go,
-    get busy() {
-      return busy;
-    },
-  };
-})();
-
-let lastView = null;
 function route() {
   const h = location.hash.slice(1),
     m0 = h.match(/^work\/(\d+)$/),
@@ -1593,11 +1436,9 @@ function route() {
       ? "project"
       : c
         ? "work"
-        : ["home", "work", "about", "contact"].includes(h)
+        : ["work", "about", "contact"].includes(h)
           ? h
-          : h === ""
-            ? "home"
-            : "work",
+          : "work", // Startseite wird neu gestaltet, bis dahin öffnet die Seite mit Work
     wk = ["work", "project"].includes(id);
   if (m) {
     project(+m[1]);
@@ -1670,11 +1511,6 @@ function route() {
   document.body.classList.toggle("wk", id === "work");
   document.body.classList.toggle("wkall", id === "work" && !c);
   document.body.classList.toggle("home", id === "home");
-  for (const x of [Tiles, HomePhotos]) x.stop();
-  // Intro nur beim Betreten der Startseite (nicht beim Sprachwechsel)
-  if (id !== "home") Slide.busy || Intro.stop();
-  else if (lastView !== "home") Intro.start();
-  lastView = id;
   if (id === "about") document.fonts.ready.then(csBalance);
   document.title =
     id === "home"
