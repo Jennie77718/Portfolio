@@ -10,8 +10,9 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=58">
-<script src="main.js?v=61" defer></script>
+<link rel="preload" href="home-welcome.svg" as="image"><link rel="preload" href="home-this-is.svg" as="image"><link rel="preload" href="home-jennifer.svg" as="image"><link rel="preload" href="home-brunner.svg" as="image">
+<link rel="stylesheet" href="style.css?v=61">
+<script src="main.js?v=65" defer></script>
 </head>
 <body>
 <header>
@@ -45,8 +46,14 @@
 
 
 
-<!-- Startseite: wird neu gestaltet -->
-<section id="home" class="view"></section>
+<section id="home" class="view" aria-label="Jennifer Brunner">
+  <div class="hm-pin">
+    <i class="hm-w" data-s="L" aria-hidden="true"></i>
+    <div class="hm-v"><video src="home-station.mp4" poster="home-station.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video></div>
+    <i class="hm-w" data-s="R" aria-hidden="true"></i>
+    <h1 class="sr">Welcome, this is Jennifer Brunner. Portfolio</h1>
+  </div>
+</section>
 
 <section id="work" class="view">
   <div class="slides" id="stream"></div>

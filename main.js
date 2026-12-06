@@ -36,7 +36,6 @@ const TEXTS = {
     back: "Back to overview",
     all: "All",
     soon: "Projects in this category are coming soon.",
-    backTo: c => "Back to " + c,
     prev: "Previous project",
     next: "Next project",
     expo: "Exhibition view",
@@ -80,7 +79,6 @@ const TEXTS = {
     back: "Zurück zur Übersicht",
     all: "Alle",
     soon: "Projekte in dieser Kategorie folgen bald.",
-    backTo: c => "Zurück zu " + c,
     prev: "Letztes Projekt",
     next: "Nächstes Projekt",
     expo: "Ausstellungsansicht",
@@ -569,20 +567,18 @@ function project(k) {
     ix = l.indexOf(k),
     pr = l[(ix - 1 + l.length) % l.length],
     nx = l[(ix + 1) % l.length],
-    back = inC
-      ? `<a href="#work/cat/${lastCat + 1}">${T("backTo")(categoryName(lastCat))}</a>`
-      : `<a href="#work">${T("back")}</a>`;
+    back = backBtn(inC ? `#work/cat/${lastCat + 1}` : "#work");
   $("#project").innerHTML = p.cs
     ? caseStudy(p, ix, l, pr, nx)
     : p.fs
       ? fashion(p, back, ix, l, pr, nx)
       : p.vs
-        ? `<div class="proj full"><div class="bar">${back}</div>${head(p, ix, l, `<video src="${MEDIA[p.vs].u}" poster="${MEDIA[p.vs].p}" autoplay muted loop playsinline></video>`)}${p.after ? `<div class="aftw"><img class="zoom" src="${p.after}" alt="${pn(p)}" loading="lazy"></div>` : ""}${l.length > 1 ? `<div class="pn"><a href="#work/${pr}">${T("prev")}</a><a href="#work/${nx}">${T("next")}</a></div>` : ""}</div>`
+        ? `<div class="proj full">${back}${head(p, ix, l, `<video src="${MEDIA[p.vs].u}" poster="${MEDIA[p.vs].p}" autoplay muted loop playsinline></video>`)}${p.after ? `<div class="aftw"><img class="zoom" src="${p.after}" alt="${pn(p)}" loading="lazy"></div>` : ""}${l.length > 1 ? `<div class="pn"><a href="#work/${pr}">${T("prev")}</a><a href="#work/${nx}">${T("next")}</a></div>` : ""}</div>`
         : p.hd
-            ? `<div class="proj full"><div class="bar">${back}</div>${head(p, ix, l, MEDIA[p.hd].ph ? placeholderTile(pn(p)) : `<img class="zoom" src="${MEDIA[p.hd].u}" alt="${pn(p)}">`)}${l.length > 1 ? `<div class="pn"><a href="#work/${pr}">${T("prev")}</a><a href="#work/${nx}">${T("next")}</a></div>` : ""}</div>`
+            ? `<div class="proj full">${back}${head(p, ix, l, MEDIA[p.hd].ph ? placeholderTile(pn(p)) : `<img class="zoom" src="${MEDIA[p.hd].u}" alt="${pn(p)}">`)}${l.length > 1 ? `<div class="pn"><a href="#work/${pr}">${T("prev")}</a><a href="#work/${nx}">${T("next")}</a></div>` : ""}</div>`
             : p.ph
                 ? photo(p, back, ix, l, pr, nx)
-                : `<div class="proj full"><div class="bar">${back}</div>${head(p, ix, l, placeholderTile(pn(p)))}</div>`;
+                : `<div class="proj full">${back}${head(p, ix, l, placeholderTile(pn(p)))}</div>`;
   document.fonts.ready.then(() => (csBalance(), csBig()));
   document.querySelectorAll("#project .cs-ds img").forEach(im => (im.parentNode.onclick = () => lightbox(im)));
 }
@@ -830,6 +826,8 @@ const csPh = ([src, r, cap, cls, label]) => {
 };
 /* Reihe gleich hoher Medien, rechtsbündig, nie höher als der Bildschirm */
 const csRow = (it, cls) => `<div class="${cls}" style="--rs:${it.reduce((a, x) => a + x[1], 0)};--n:${it.length}">${it.map(csPh).join("")}</div>`;
+/* Zurück-Pfeil, auf allen Projektseiten gleich */
+const backBtn = href => `<a class="cs-back" href="${href}" aria-label="${T("back")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>`;
 function caseStudy(p, ix, l, pr, nx) {
   const D0 = { td: CS_TD, bb: CS_BB, mg: CS_MG, iy: CS_IY, no: CS_NO }[p.cs],
     D = lang === "en" && D0.en ? { ...D0, ...D0.en } : D0,
@@ -864,7 +862,7 @@ function caseStudy(p, ix, l, pr, nx) {
           : `<section class="cs-s">${text(s)}${media(s)}${rows(s)}</section>`,
     text = s => `<div class="cs-t${s.tw ? " cs-tw" : ""}">${s.h ? `<h2>${s.h}</h2>` : ""}${s.tw ? para(s.p.slice(0, 2)) + `<p class="bal">${s.p[2]}</p>` : para(s.p)}${s.days ? `<dl class="cs-days">${s.days.map((d, i) => `<dt>${lang === "en" ? "Day" : "Tag"} ${i + 1}</dt><dd>${d}</dd>`).join("")}</dl>` : ""}${para(s.p2)}${(s.more || []).map(x => `<h2 class="cs-h2b">${x.h}</h2>${para(x.p)}`).join("")}</div>`,
     rows = s => (s.rows || []).map(r => csRow(r.items, "cs-row cs-rw" + (r.full ? " cs-full" : "") + (r.wide ? " cs-wide" : "") + (r.ng ? " cs-ng" : ""))).join("");
-  return `<div class="proj full cs"><a class="cs-back" href="#work" aria-label="${T("back")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+  return `<div class="proj full cs">${backBtn("#work")}
 <section class="cs-s cs-head"><div class="cs-ti"><p class="pcnt">${pad2(ix + 1)} / ${pad2(l.length)}</p><h1>${pn(p)}</h1></div><div class="cs-t">${D.intro ? [].concat(D.intro).map(t => `<p class="bal">${t}</p>`).join("") : [].concat(p.d[langIndex()]).map(t => `<p class="bal">${t}</p>`).join("")}</div>
 <dl class="pdl cs-meta">${meta.map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join("")}</dl>
 <div class="cs-hero">${csPh(D.hero)}</div></section>
@@ -999,7 +997,7 @@ function fashion(p, back, ix, l, pr, nx) {
     u = n => `fs${String(n).padStart(2, "0")}.jpg?v=2`;
   const look = (no, label, body) =>
     `<section class="look"><div class="lookh"><span class="lookn">${no}</span><span class="lookl">${label}</span></div><div class="fsg">${body}</div></section>`;
-  return `<div class="proj full fsp"><div class="bar">${back}</div>
+  return `<div class="proj full fsp">${back}
  ${head(p, ix, l, `<img class="zoom" src="${MEDIA.ph_02.u}" alt="${pn(p)}">`)}
  ${look(
    "01",
@@ -1280,7 +1278,7 @@ function propsInit() {
 function photo(p, back, ix, l, pr, nx) {
   const paras = p.d[langIndex()].map(t => `<p>${t.replace(/\\n|\n/g, " ")}</p>`).join(""),
     img = (k, i) => `<img src="${MEDIA[k].u}" alt="${pn(p)} ${i + 1}" draggable="false">`;
-  return `<div class="proj full"><div class="bar">${back}</div>
+  return `<div class="proj full">${back}
  ${head(p, ix, l, `<div class="hbox" id="hbox"><img class="phero" src="${MEDIA[p.hero || p.im].u}" alt="${pn(p)}"><img class="hpop" src="${MEDIA.IMG_1073.u}" alt="${T("expo")}"></div>`)}
  <div class="expo"><div class="ex2"><div class="ov" id="ov">${DASEIN_SERIES.map((k, i) => `<div class="rv ${i < 5 ? "r1" : "r2"}" style="--d:${(i % 5) * 0.07 + Math.floor(i / 5) * 0.12}s;--i:${i % 5}">${img(k, i)}</div>`).join("")}</div></div></div>
  <div class="cs ds-txt"><section class="cs-s"><div class="cs-t">${(lang === "en" ? DASEIN_TEXT_EN : DASEIN_TEXT).map(([h, ps], i) => `<h2${i ? ' class="cs-h2b"' : ""}>${h}</h2>${ps.map(t => `<p class="bal">${t}</p>`).join("")}`).join("")}</div></section></div>
@@ -1426,6 +1424,121 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     fr.src = "about:blank";
   };
 }
+/* Startseite: Wörter werden neben dem Video getippt, erst weiß auf Schwarz, dann schwarz auf Weiß.
+   Beim Scrollen wächst das Video und die Namen gleiten dahinter, darunter folgt Work. */
+const HOME_WORDS = {
+  welcome: { f: "home-welcome.svg", w: 530, h: 194, b: 174, s: 1, t: 0.2, e: [101, 159.5, 198.5, 257.5, 321.5, 426, 522], s0: 4 },
+  "this is": { f: "home-this-is.svg", w: 396, h: 194, b: 175, s: 1, t: 0.16, e: [68, 132.5, 169.5, 245.5, 302, 393], s0: 21 },
+  jennifer: { f: "home-jennifer.svg", w: 469, h: 207, b: 155, s: 1.1304, t: 0.15, e: [78.5, 132.5, 192.5, 256.5, 291.5, 320, 380, 467], s0: 28 },
+  brunner: { f: "home-brunner.svg", w: 460, h: 176, b: 156, s: 1.1304, t: 0.14, e: [82, 131.5, 190, 252, 314.5, 371, 458], s0: 21 },
+};
+const Home = (() => {
+  const sec = $("#home"),
+    pin = sec.querySelector(".hm-pin"),
+    vbox = sec.querySelector(".hm-v"),
+    vid = vbox.querySelector("video"),
+    [wl, wr] = sec.querySelectorAll(".hm-w");
+  const st = { L: null, R: null }; // [Wort, Anzahl sichtbarer Buchstaben]
+  let timers = [], raf = 0, auto = 0, on = false, lastY = -1, lastW = 0;
+  const shown = { L: "", R: "" };
+  const clear = () => (timers.forEach(clearTimeout), (timers = []));
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const mob = () => innerWidth <= 900;
+  function layout() {
+    const W = pin.clientWidth, H = pin.clientHeight, vh = innerHeight,
+      p = Math.min(1, Math.max(0, scrollY / (vh * 0.7))), e = p * p * (3 - 2 * p);
+    // Video: Startgröße und Zielgröße
+    let w0, h0, w1, h1;
+    if (mob()) {
+      w0 = W * 0.84; h0 = w0 / 1.5; w1 = W - 20; h1 = Math.min(H * 0.82, w1 * 1.45);
+    } else {
+      w0 = W * 0.3; h0 = w0 / 1.5; w1 = Math.min(W * 0.9, H * 0.9 * 16 / 9); h1 = w1 * 9 / 16;
+    }
+    const vw = w0 + (w1 - w0) * e, vhh = h0 + (h1 - h0) * e;
+    vbox.style.width = vw + "px";
+    vbox.style.height = vhh + "px";
+    const A = mob() ? W * 0.105 : W * 0.07; // Höhe von Oberlänge bis Grundlinie
+    for (const [el, side] of [[wl, "L"], [wr, "R"]]) {
+      const s = st[side];
+      if (!s) { el.style.visibility = "hidden"; continue; }
+      const d = HOME_WORDS[s[0]], k = (A / 156) * d.s, ew = d.w * k, eh = d.h * k;
+      let cx, cy;
+      if (mob()) {
+        cx = W / 2;
+        const gap = (H - h0) / 2, c0 = side === "L" ? gap / 2 : H - gap / 2;
+        cy = c0 + (H / 2 - c0) * e;
+      } else {
+        const z = (W - w0) / 2, c0 = side === "L" ? z / 2 : W - z / 2;
+        cx = c0 + (W / 2 - c0) * e;
+        cy = H / 2;
+      }
+      const base = cy + A / 2; // Oberlänge bis Grundlinie mittig zur Mitte
+      if (shown[side] !== s[0]) {
+        shown[side] = s[0];
+        el.style.webkitMaskImage = el.style.maskImage = `url(${d.f})`;
+      }
+      el.style.visibility = "visible";
+      el.style.width = ew + "px";
+      el.style.height = eh + "px";
+      el.style.transform = `translate3d(${cx - ew / 2}px,${base - d.b * k}px,0)`;
+      const c = (s[1] ? d.e[s[1] - 1] : d.s0) * k, b = d.b * k, t = d.t;
+      el.style.clipPath = `polygon(-40px 0,${c + t * b}px 0,${c - t * (eh - b)}px ${eh}px,-40px ${eh}px)`;
+    }
+  }
+  // nur rechnen, solange die Bühne zu sehen ist
+  const loop = () => {
+    if (scrollY < innerHeight * 1.6) layout();
+    raf = requestAnimationFrame(loop);
+  };
+  function type(side, word, t0) {
+    let t = t0;
+    const n = HOME_WORDS[word].e.length;
+    for (let i = 1; i <= n; i++) {
+      t += 50 + Math.random() * 60;
+      const ii = i;
+      at(t, () => (st[side] = [word, ii]));
+    }
+    return t;
+  }
+  function scrollToWork() {
+    const y0 = scrollY, y1 = $("#work").getBoundingClientRect().top + scrollY - $("header").offsetHeight, T0 = performance.now(), D = 2200;
+    let stop = false;
+    const cancel = () => (stop = true);
+    addEventListener("wheel", cancel, { once: true, passive: true });
+    addEventListener("touchstart", cancel, { once: true, passive: true });
+    const step = now => {
+      if (stop || !document.body.classList.contains("home")) return;
+      const x = Math.min(1, (now - T0) / D), e = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      scrollTo(0, y0 + (y1 - y0) * e);
+      if (x < 1) auto = requestAnimationFrame(step);
+    };
+    auto = requestAnimationFrame(step);
+  }
+  function start() {
+    if (on) return; // Sprachwechsel startet das Intro nicht neu
+    stop();
+    on = true;
+    vid.play().catch(() => {});
+    raf = requestAnimationFrame(loop);
+    st.L = st.R = null;
+    document.body.classList.add("hdark");
+    let t = type("L", "welcome", 600);
+    t = type("R", "this is", t + 200) + 1200;
+    at(t, () => ((st.L = st.R = null), document.body.classList.remove("hdark")));
+    t = type("L", "jennifer", t + 1100);
+    t = type("R", "brunner", t + 200) + 1600;
+    at(t, scrollToWork);
+  }
+  function stop() {
+    on = false;
+    clear();
+    cancelAnimationFrame(raf);
+    cancelAnimationFrame(auto);
+    document.body.classList.remove("hdark");
+  }
+  return { start, stop };
+})();
+
 function route() {
   const h = location.hash.slice(1),
     m0 = h.match(/^work\/(\d+)$/),
@@ -1436,9 +1549,11 @@ function route() {
       ? "project"
       : c
         ? "work"
-        : ["work", "about", "contact"].includes(h)
+        : ["home", "work", "about", "contact"].includes(h)
           ? h
-          : "work", // Startseite wird neu gestaltet, bis dahin öffnet die Seite mit Work
+          : h === ""
+            ? "home"
+            : "work",
     wk = ["work", "project"].includes(id);
   if (m) {
     project(+m[1]);
@@ -1495,7 +1610,7 @@ function route() {
         };
     }
   }
-  if (id === "work") {
+  if (id === "work" || id === "home") {
     activeCategory = c ? +c[1] - 1 : null;
     lastCat = activeCategory;
     work();
@@ -1503,7 +1618,8 @@ function route() {
   document.body.classList.toggle("rose", id === "contact");
   document.body.classList.toggle("bbl", !!(m && PROJECTS[m[1] - 1].pr));
   document.documentElement.style.setProperty("--hh", document.querySelector("header").offsetHeight + "px");
-  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === id));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === id || (id === "home" && v.id === "work")));
+  id === "home" ? Home.start() : Home.stop();
   document.querySelectorAll("#nav a,.mm-nav a").forEach(a => {
     const on = a.getAttribute("href") === "#" + (wk ? "work" : id);
     on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
@@ -1514,7 +1630,7 @@ function route() {
   if (id === "about") document.fonts.ready.then(csBalance);
   document.title =
     id === "home"
-      ? "Jennifer Brunner"
+      ? "Jennifer Brunner, Portfolio"
       : (m ? PROJECTS[m[1] - 1].n : c ? categoryName(c[1] - 1) : id[0].toUpperCase() + id.slice(1)) + " — Jennifer Brunner";
   scrollTo(0, 0);
 }
