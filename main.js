@@ -1424,136 +1424,122 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     fr.src = "about:blank";
   };
 }
-/* Startseite: Wörter werden neben dem Video getippt, erst weiß auf Schwarz, dann schwarz auf Weiß.
-   Beim Scrollen wächst das Video und die Namen gleiten dahinter, darunter folgt Work. */
-const HOME_WORDS = {
-  welcome: { f: "home-welcome.svg", w: 530, h: 194, b: 174, s: 1, t: 0.2, e: [101, 159.5, 198.5, 257.5, 321.5, 426, 522], s0: 4 },
-  "this is": { f: "home-this-is.svg", w: 396, h: 194, b: 175, s: 1, t: 0.16, e: [68, 132.5, 169.5, 245.5, 302, 393], s0: 21 },
-  jennifer: { f: "home-jennifer.svg", w: 469, h: 207, b: 155, s: 1.1304, t: 0.15, e: [78.5, 132.5, 192.5, 256.5, 291.5, 320, 380, 467], s0: 28 },
-  brunner: { f: "home-brunner.svg", w: 460, h: 176, b: 156, s: 1.1304, t: 0.14, e: [82, 131.5, 190, 252, 314.5, 371, 458], s0: 21 },
-};
-const Home = (() => {
-  const sec = $("#home"),
-    pin = sec.querySelector(".hm-pin"),
-    vbox = sec.querySelector(".hm-v"),
-    vid = vbox.querySelector("video"),
-    [wl, wr] = sec.querySelectorAll(".hm-w");
-  const st = { L: null, R: null }; // [Wort, Anzahl sichtbarer Buchstaben]
-  let timers = [], raf = 0, auto = 0, on = false, lastY = -1, lastW = 0;
-  const shown = { L: "", R: "" };
-  const clear = () => (timers.forEach(clearTimeout), (timers = []));
+/* Startseite: welcome wird weiß auf Schwarz getippt, die Buchstaben lösen sich und laufen aufrecht als Ladebogen.
+   Nach dem ersten Bogen wird alles weiß, danach springen die Buchstaben weg und das Milchglas wird klar. */
+const Splash = (() => {
+  const el = $("#splash");
+  // welcome: Breite, Höhe, Grundlinie, Oberkante, Neigung, Buchstabengrenzen (in SVG-Einheiten)
+  const WD = { w: 530, h: 194, b: 174, top: 18, t: 0.2, e: [101, 159.5, 198.5, 257.5, 321.5, 426, 522], s0: 4 };
+  const N = WD.e.length, MID = (WD.top + WD.b) / 2;
+  const CEN = [[72.5, 116.5], [142, 116.5], [194, 96.5], [241.5, 116.5], [302, 116.5], [383.5, 116.5], [469.5, 116.5]]; // Mitte jedes Buchstabens
+  const L = [];
+  for (let i = 0; i < N; i++) {
+    const c0 = i ? WD.e[i - 1] : WD.s0, c1 = WD.e[i];
+    const x = document.createElement("i");
+    x.className = "sp-l";
+    el.appendChild(x);
+    L.push({ x, c0, c1, cx: CEN[i][0], cy: CEN[i][1] });
+  }
+  const ph = Math.random() * 10;
+  let timers = [], raf = 0, T0 = 0, shown = 0, fly = null;
   const at = (ms, fn) => timers.push(setTimeout(fn, ms));
-  const mob = () => innerWidth <= 900;
-  function layout() {
-    const W = pin.clientWidth, H = pin.clientHeight, vh = innerHeight,
-      p = Math.min(1, Math.max(0, scrollY / (vh * 0.7))), e = p * p * (3 - 2 * p);
-    // Video: Startgröße und Zielgröße
-    let w0, h0, w1, h1;
-    if (mob()) {
-      w0 = W * 0.84; h0 = w0 / 1.5; w1 = W - 20; h1 = Math.min(H * 0.82, w1 * 1.45);
-    } else {
-      w0 = W * 0.3; h0 = w0 / 1.5; w1 = Math.min(W * 0.9, H * 0.9 * 16 / 9); h1 = w1 * 9 / 16;
-    }
-    const vw = w0 + (w1 - w0) * e, vhh = h0 + (h1 - h0) * e;
-    vbox.style.width = vw + "px";
-    vbox.style.height = vhh + "px";
-    const A = mob() ? W * 0.105 : W * 0.07; // Höhe von Oberlänge bis Grundlinie
-    for (const [el, side] of [[wl, "L"], [wr, "R"]]) {
-      const s = st[side];
-      if (!s) { el.style.visibility = "hidden"; continue; }
-      const d = HOME_WORDS[s[0]], k = (A / 156) * d.s, ew = d.w * k, eh = d.h * k;
-      let cx, cy;
-      if (mob()) {
-        cx = W / 2;
-        const gap = (H - h0) / 2, c0 = side === "L" ? gap / 2 : H - gap / 2;
-        cy = c0 + (H / 2 - c0) * e;
-      } else {
-        const z = (W - w0) / 2, c0 = side === "L" ? z / 2 : W - z / 2;
-        cx = c0 + (W / 2 - c0) * e;
-        cy = H / 2;
+  // Zeiten in ms
+  const TYPE = 400, GATHER = 1350, LOOP = 2450, CYC = 2600, ROT = 1750, CL = 2150, CLD = 260;
+  const LIGHT = LOOP + CYC, GO = LOOP + 2 * CYC, END = GO + 1500;
+  const smooth = u => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
+  const io = u => (u <= 0 ? 0 : u >= 1 ? 1 : u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+  const sine = u => (u <= 0 ? 0 : u >= 1 ? 1 : (1 - Math.cos(Math.PI * u)) / 2);
+  const deg = Math.PI / 180, ARC = 270 * deg, MINA = 110 * deg, TURN = 200 * deg;
+  // Ladekreis im Rhythmus des Beispiels: 2 s drehen (ein Viertel frei), 0,5 s Pause,
+  // dann in 0,5 s zieht das Ende nach vorne, der Bogen schließt sich und öffnet sich gleich wieder mit neuer Lücke.
+  function arcAt(lt) {
+    let tail = Math.PI, head = Math.PI + ARC;
+    if (lt <= 0) return [tail, head];
+    const c = Math.floor(lt / CYC), u = lt - c * CYC, per = TURN + (ARC - MINA);
+    const off = c * per + TURN * sine(u / ROT);
+    const at = (ARC - MINA) * io((u - CL) / CLD), ah = (ARC - MINA) * io((u - CL - 180) / CLD);
+    return [tail + off + at, head + off + ah];
+  }
+  function frame(now) {
+    const ms = now - T0, W = innerWidth, H = innerHeight;
+    const A = W > 900 ? W * 0.07 : W * 0.14; // Höhe Oberlänge bis Grundlinie
+    const k = A / (WD.b - WD.top), ww = WD.w * k, wh = WD.h * k;
+    const X0 = W / 2 - ww / 2, Y0 = H / 2 - MID * k;
+    const R = Math.min(W, H) * (W > 900 ? 0.11 : 0.2), S = 0.62;
+    L.forEach((l, i) => {
+      const g = sine((ms - GATHER - i * 30) / 900);
+      const hx = X0 + l.cx * k, hy = Y0 + l.cy * k; // Platz im Wort
+      const [ta, he] = arcAt(ms - LOOP), th = ta + ((he - ta) * i) / (N - 1);
+      const tx = W / 2 + R * Math.cos(th), ty = H / 2 + R * Math.sin(th);
+      const wob = g * A * 0.018, tt = ms / 1000;
+      let dx = (tx - hx) * g + Math.sin(tt * 7.1 + i * 1.7 + ph) * wob;
+      let dy = (ty - hy) * g + Math.cos(tt * 6.3 + i * 2.3 + ph) * wob;
+      // Abflug: jeder Buchstabe springt hoch und fliegt in eine andere Richtung weg
+      if (ms >= GO) {
+        if (!fly) fly = L.map(() => [(Math.random() - 0.5) * W * 1.1, -(0.9 + Math.random() * 0.7) * H]);
+        const s = (ms - GO) / 1000, [vx, vy] = fly[i];
+        dx += vx * s;
+        dy += vy * s + 0.5 * (2.6 * H) * s * s;
       }
-      const base = cy + A / 2; // Oberlänge bis Grundlinie mittig zur Mitte
-      if (shown[side] !== s[0]) {
-        shown[side] = s[0];
-        el.style.webkitMaskImage = el.style.maskImage = `url(${d.f})`;
+      const sc = 1 + (S - 1) * g;
+      const st = l.x.style;
+      if (l.key !== W + "x" + H) {
+        l.key = W + "x" + H;
+        st.width = ww + "px";
+        st.height = wh + "px";
+        st.left = X0 + "px";
+        st.top = Y0 + "px";
+        st.transformOrigin = `${l.cx * k}px ${l.cy * k}px`;
+        const b = WD.b * k, t = WD.t, c0 = l.c0 * k, c1 = (i === N - 1 ? l.c1 + 30 : l.c1) * k;
+        st.clipPath = `polygon(${c0 + t * b}px 0,${c1 + t * b}px 0,${c1 - t * (wh - b)}px ${wh}px,${c0 - t * (wh - b)}px ${wh}px)`;
       }
-      el.style.visibility = "visible";
-      el.style.width = ew + "px";
-      el.style.height = eh + "px";
-      el.style.transform = `translate3d(${cx - ew / 2}px,${base - d.b * k}px,0)`;
-      const c = (s[1] ? d.e[s[1] - 1] : d.s0) * k, b = d.b * k, t = d.t;
-      el.style.clipPath = `polygon(-40px 0,${c + t * b}px 0,${c - t * (eh - b)}px ${eh}px,-40px ${eh}px)`;
-    }
+      st.transform = `translate3d(${dx}px,${dy}px,0) scale(${sc})`;
+      const vis = i < shown ? "visible" : "hidden";
+      if (st.visibility !== vis) st.visibility = vis;
+    });
+    raf = requestAnimationFrame(frame);
   }
-  // nur rechnen, solange die Bühne zu sehen ist
-  const loop = () => {
-    if (scrollY < innerHeight * 1.6) layout();
-    raf = requestAnimationFrame(loop);
-  };
-  function type(side, word, t0) {
-    let t = t0;
-    const n = HOME_WORDS[word].e.length;
-    for (let i = 1; i <= n; i++) {
-      t += 50 + Math.random() * 60;
-      const ii = i;
-      at(t, () => (st[side] = [word, ii]));
-    }
-    return t;
-  }
-  function scrollToWork() {
-    const y0 = scrollY, y1 = $("#work").getBoundingClientRect().top + scrollY - $("header").offsetHeight, T0 = performance.now(), D = 2200;
-    let stop = false;
-    const cancel = () => (stop = true);
-    addEventListener("wheel", cancel, { once: true, passive: true });
-    addEventListener("touchstart", cancel, { once: true, passive: true });
-    const step = now => {
-      if (stop || !document.body.classList.contains("home")) return;
-      const x = Math.min(1, (now - T0) / D), e = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-      scrollTo(0, y0 + (y1 - y0) * e);
-      if (x < 1) auto = requestAnimationFrame(step);
-    };
-    auto = requestAnimationFrame(step);
-  }
-  function start() {
-    if (on) return; // Sprachwechsel startet das Intro nicht neu
+  function play() {
     stop();
-    on = true;
-    vid.play().catch(() => {});
-    raf = requestAnimationFrame(loop);
-    st.L = st.R = null;
-    document.body.classList.add("hdark");
-    let t = type("L", "welcome", 600);
-    t = type("R", "this is", t + 200) + 1200;
-    at(t, () => ((st.L = st.R = null), document.body.classList.remove("hdark")));
-    t = type("L", "jennifer", t + 1100);
-    t = type("R", "brunner", t + 200) + 1600;
-    at(t, scrollToWork);
+    el.className = "on";
+    shown = 0;
+    fly = null;
+    L.forEach(l => (l.key = ""));
+    T0 = performance.now();
+    raf = requestAnimationFrame(frame);
+    let t = TYPE;
+    for (let i = 1; i <= N; i++) {
+      t += 50 + Math.random() * 60;
+      const n = i;
+      at(t, () => (shown = n));
+    }
+    at(LIGHT, () => el.classList.add("lt")); // nach dem ersten Ladekreis von Schwarz zu Weiß
+    at(GO, () => el.classList.add("go"));
+    at(END, stop);
   }
   function stop() {
-    on = false;
-    clear();
+    timers.forEach(clearTimeout);
+    timers = [];
     cancelAnimationFrame(raf);
-    cancelAnimationFrame(auto);
-    document.body.classList.remove("hdark");
+    el.className = "";
   }
-  return { start, stop };
+  return { play, stop };
 })();
 
-function route() {
+function route(fromLang) {
   const h = location.hash.slice(1),
     m0 = h.match(/^work\/(\d+)$/),
     c0 = h.match(/^work\/cat\/(\d+)$/),
     m = m0 && PROJECTS[m0[1] - 1] ? m0 : null,
     c = c0 && CATEGORIES[c0[1] - 1] ? c0 : null;
+  const isHome = h === "" || h === "home";
   const id = m
       ? "project"
       : c
         ? "work"
-        : ["home", "work", "about", "contact"].includes(h)
+        : ["work", "about", "contact"].includes(h)
           ? h
-          : h === ""
-            ? "home"
-            : "work",
+          : "work",
     wk = ["work", "project"].includes(id);
   if (m) {
     project(+m[1]);
@@ -1610,7 +1596,7 @@ function route() {
         };
     }
   }
-  if (id === "work" || id === "home") {
+  if (id === "work") {
     activeCategory = c ? +c[1] - 1 : null;
     lastCat = activeCategory;
     work();
@@ -1618,18 +1604,19 @@ function route() {
   document.body.classList.toggle("rose", id === "contact");
   document.body.classList.toggle("bbl", !!(m && PROJECTS[m[1] - 1].pr));
   document.documentElement.style.setProperty("--hh", document.querySelector("header").offsetHeight + "px");
-  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === id || (id === "home" && v.id === "work")));
-  id === "home" ? Home.start() : Home.stop();
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === id));
+  if (!isHome) Splash.stop();
+  else if (fromLang !== true) Splash.play(); // Sprachwechsel spielt es nicht erneut
   document.querySelectorAll("#nav a,.mm-nav a").forEach(a => {
     const on = a.getAttribute("href") === "#" + (wk ? "work" : id);
     on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   });
   document.body.classList.toggle("wk", id === "work");
   document.body.classList.toggle("wkall", id === "work" && !c);
-  document.body.classList.toggle("home", id === "home");
+
   if (id === "about") document.fonts.ready.then(csBalance);
   document.title =
-    id === "home"
+    isHome
       ? "Jennifer Brunner, Portfolio"
       : (m ? PROJECTS[m[1] - 1].n : c ? categoryName(c[1] - 1) : id[0].toUpperCase() + id.slice(1)) + " — Jennifer Brunner";
   scrollTo(0, 0);
@@ -1639,7 +1626,7 @@ function setLang(l) {
   document.documentElement.lang = l;
   document.querySelectorAll("[data-t]").forEach(e => (e.innerHTML = T(e.dataset.t)));
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
-  route();
+  route(true);
 }
 document.querySelectorAll(".lang").forEach(
   x =>
@@ -1663,6 +1650,7 @@ document.addEventListener("click", e => {
   else location.hash = h.slice(1);
 });
 setLang(lang);
+if (!location.hash || location.hash === "#home") Splash.play(); // beim ersten Öffnen
 
 /* Kontaktformular: Versand über FormSubmit, bei Fehler öffnet sich das E-Mail-Programm */
 const MAIL = "j.brunner7@web.de";
