@@ -104,7 +104,6 @@ const MEDIA = {
   IMG_1073: { u: "IMG_1073.jpg", r: 0.75 },
   bb_plakat: { u: "bb-plakat.jpg", r: 0.7072 },
   bb_02: { u: "bb_02.jpg", r: 1.5631 },
-  ph_01: { u: "ph_01.jpg", r: 0.6665 },
   ph_02: { u: "ph_02.jpg?v=2", r: 0.6665 },
   ph_03: { u: "ph_03.jpg", r: 0.6665 },
   mm_v: { u: "muellmaxxing.mp4", r: 1.7778, v: 1, p: "muellmaxxing.jpg" },
@@ -313,7 +312,7 @@ const PROJECTS = [
 ];
 Object.assign(MEDIA, {
   iy_cover: { u: "inyeon-p01.jpg", r: 0.705 },
-  no72: { u: "no72-poster.jpg", r: 1083 / 1453 },
+  no72: { u: "no72-plakat.jpg", r: 1083 / 1453 },
 });
 /* Fehlt die deutsche Fassung, wird die englische angezeigt */
 PROJECTS.forEach(p =>
@@ -654,7 +653,7 @@ const CS_NO = {
   intro: ["Ein Mechaniker aus Berlin kam mit einer besonderen Sammlung zu mir. Historische Motorräder mit Beiwagen vom Typ M72, die er gemeinsam mit seinem Vater gesammelt und selbst restauriert hat. Er möchte Gäste im Beiwagen mitnehmen und ihnen Berlin zeigen, privat und für höchstens zwei Personen.", "Meine Aufgabe war, diesem Vorhaben eine Identität zu geben. Einen Namen, eine Haltung und ein Erscheinungsbild, das der Seltenheit der Maschinen gerecht wird."],
   ctx: "Privatauftrag",
   lst: "Recherche, Positionierung,<br>Logo, Farben, Typografie,<br>Print, Merch",
-  hero: ["no72-poster.jpg", 1083 / 1453, "", "", "No. 72"],
+  hero: ["no72-plakat.jpg", 1083 / 1453, "", "", "No. 72"],
   s: [
     { h: "Recherche und Wettbewerb", p: ["Zuerst habe ich mir angesehen, was es in Berlin schon gibt. Die Trabi-Safari ist bunt, laut und gesellig, ein Spaß in der Kolonne. Seit 2026 gibt es außerdem einen Anbieter, der ebenfalls Touren im Motorradgespann anbietet. Dazu kommt eine private Tour durch Ost-Berlin im sowjetischen Oldtimerbus.", "Daraus wurde klar, dass das Fahrzeug allein die Marke nicht besonders macht. Frei war eine andere Position, ganz privat und ganz hochwertig. Genau dort sollte No. 72 stehen.", "Eine zweite Herausforderung war die Geschichte der Maschine selbst. Die M72 wurde ab 1941 in der Sowjetunion nach dem Vorbild einer BMW gebaut. Ich wollte die Liebe zur Technik zeigen, ohne militärische Symbolik und ohne Kriegsromantik."],
       en: { h: "Research and competition", p: ["I began by looking at what Berlin already offers. The Trabi Safari is colourful, loud and sociable, a fun ride in convoy. Since 2026 another provider has also been running sidecar tours. On top of that there is a private tour of East Berlin in a vintage Soviet bus.", "It became clear that the vehicle alone does not make a brand special. One position was still open, entirely private and entirely premium. That is where No. 72 belonged.", "A second challenge was the history of the machine itself. The M72 was built in the Soviet Union from 1941, modelled on a BMW. I wanted to show a love of engineering without military symbolism and without romanticising war."] },
@@ -691,7 +690,7 @@ const CS_NO = {
       ] },
     { h: "Poster", p: ["Die Poster sind eine Reihe von Fotografien aus der Sammlung. Jedes Motiv bekommt einen eigenen Spruch, hier zum Beispiel „Manche Wege fährt man nur einmal.“"],
       en: { h: "Poster", p: ["The posters are a series of photographs from the collection. Each motif gets its own line, here for example “Some roads you only ride once.”"] },
-      m: "one", items: [["no72-poster.jpg", 1083 / 1453, "", "", "Poster"]] },
+      m: "one", items: [["no72-plakat.jpg", 1083 / 1453, "", "", "Poster"]] },
     { h: "Merch", p: ["Das Merch sollte sich wie ein Andenken anfühlen, nicht wie ein Souvenir. Mein Maßstab war, ob man es auch tragen oder benutzen würde, wenn kein Logo darauf wäre.", "Dazu gehören ein T-Shirt mit dem Gespann, ein Schlüsselanhänger aus Leder mit geprägtem Logo und ein Kunstdruck, auf dem die M72 aus dem Dunkel vor dem großen Logo auftaucht."],
       en: { h: "Merchandise", p: ["The merchandise should feel like a keepsake, not a souvenir. My benchmark was whether you would still wear or use it if there were no logo on it.", "It includes a T-shirt showing the motorcycle and sidecar, a leather key fob with an embossed logo and an art print where the M72 emerges from the dark in front of the large logo."] },
       rows: [{ full: 1, wide: 1, items: [["no72-shirt.jpg", 1119 / 1405, "", "", "T-Shirt"], ["no72-anhaenger.jpg", 1123 / 1401, "", "", "Schlüsselanhänger"], ["no72-kunstdruck.jpg", 694 / 872, "", "", "Kunstdruck"]] }] },
