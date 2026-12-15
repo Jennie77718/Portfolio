@@ -133,7 +133,6 @@ const PROJECTS = [
     cs: "bb",
     t: [6, 9],
     pr: 1,
-    o: 3,
     y: 2026,
     ro: [
       "Type design, concept, layout, print, photography",
@@ -160,7 +159,6 @@ const PROJECTS = [
     t: [1, 9],
     iy: 1,
     cs: "iy",
-    o: 6,
     y: 2026,
     fr: [
       "Three-hour exercise to develop a handful of layouts",
@@ -187,7 +185,6 @@ const PROJECTS = [
     n: "Dasein",
     t: [2],
     ph: 1,
-    o: 5,
     y: 2025,
     fr: [
       "End-of-semester submission, photography course, 2 weeks",
@@ -214,7 +211,6 @@ const PROJECTS = [
   {
     n: "Editorial Shoot",
     t: [2],
-    o: 7,
     fs: 1,
     y: 2025,
     fr: ["Semester project, photography", "Semesterprojekt Fotografie"],
@@ -237,7 +233,6 @@ const PROJECTS = [
   {
     n: "Heim",
     t: [2],
-    o: 8,
     hd: "ph_03",
     bg: "#ddd",
     fg: "#000",
@@ -248,7 +243,6 @@ const PROJECTS = [
     nm: ["Trash ABC", "Müll ABC"],
     cs: "td",
     t: [3, 4, 0],
-    o: 1,
     y: 2026,
     ro: [
       "Concept, strategy, programming, presentation",
@@ -281,7 +275,6 @@ const PROJECTS = [
     nm: ["Infectious Diseases", "Infektionskrankheiten"],
     cs: "mg",
     t: [1, 9],
-    o: 4,
     y: 2025,
     fm: ["Magazine", "Magazin"],
     ro: ["Layout, print, concept", "Layout, Print, Konzept"],
@@ -310,7 +303,6 @@ const PROJECTS = [
     nm: ["No. 72", "No. 72"],
     t: [0],
     cs: "no",
-    o: 6.5,
     y: 2026,
     ro: ["Brand strategy,<br>corporate design", "Markenstrategie,<br>Corporate Design"],
     st: ["no72"],
@@ -321,7 +313,7 @@ const PROJECTS = [
 ];
 Object.assign(MEDIA, {
   iy_cover: { u: "inyeon-p01.jpg", r: 0.705 },
-  no72: { u: "no72-sammlung-fenster.jpg", r: 1717 / 2576 },
+  no72: { u: "no72-poster.jpg", r: 1083 / 1453 },
 });
 /* Fehlt die deutsche Fassung, wird die englische angezeigt */
 PROJECTS.forEach(p =>
@@ -400,7 +392,7 @@ function work() {
   }
   const list = PROJECTS.map((p, i) => [p, i + 1])
     .filter(([p]) => p.st && MEDIA[p.st[0]] && ORDER.includes(p.n) && p.t.includes(activeCategory))
-    .sort((a, b) => (a[0].o || 99) - (b[0].o || 99) || a[1] - b[1]);
+    .sort((a, b) => ORDER.indexOf(a[0].n) - ORDER.indexOf(b[0].n) || a[1] - b[1]);
   const rows = [];
   for (let i = 0; i < list.length; i += 4) rows.push(list.slice(i, i + 4));
   let n = 0;
@@ -420,7 +412,7 @@ function work() {
 }
 
 /* Work · All: eine Spalte, Fisheye-Scroll – Bilder ploppen in der Mitte stark auf und schrumpfen beim Wegscrollen */
-const ORDER = ["NO.72", "Trenn dich", "Props Babylon Berlin", "Infektionskrankheiten", "Dasein", "Inyeon", "Editorial Shoot"];
+const ORDER = ["Trenn dich", "NO.72", "Props Babylon Berlin", "Infektionskrankheiten", "Dasein", "Editorial Shoot", "Inyeon"];
 let feRaf = 0;
 function fisheye() {
   const items = ORDER.map(n => {
@@ -561,7 +553,7 @@ function project(k) {
   const p = PROJECTS[k - 1],
     all = PROJECTS.map((_, i) => i + 1)
       .filter(i => (PROJECTS[i - 1].st && ORDER.includes(PROJECTS[i - 1].n)) || i === k)
-      .sort((a, b) => (PROJECTS[a - 1].o || 99) - (PROJECTS[b - 1].o || 99) || a - b),
+      .sort((a, b) => (ORDER.indexOf(PROJECTS[a - 1].n) + 1 || 99) - (ORDER.indexOf(PROJECTS[b - 1].n) + 1 || 99) || a - b),
     inC = lastCat != null && p.t.includes(lastCat),
     l = inC ? all.filter(i => PROJECTS[i - 1].t.includes(lastCat)) : all,
     ix = l.indexOf(k),
@@ -662,7 +654,7 @@ const CS_NO = {
   intro: ["Ein Mechaniker aus Berlin kam mit einer besonderen Sammlung zu mir. Historische Motorräder mit Beiwagen vom Typ M72, die er gemeinsam mit seinem Vater gesammelt und selbst restauriert hat. Er möchte Gäste im Beiwagen mitnehmen und ihnen Berlin zeigen, privat und für höchstens zwei Personen.", "Meine Aufgabe war, diesem Vorhaben eine Identität zu geben. Einen Namen, eine Haltung und ein Erscheinungsbild, das der Seltenheit der Maschinen gerecht wird."],
   ctx: "Privatauftrag",
   lst: "Recherche, Positionierung,<br>Logo, Farben, Typografie,<br>Print, Merch",
-  hero: ["no72-sammlung-fenster.jpg", 1717 / 2576, "", "", "No. 72"],
+  hero: ["no72-poster.jpg", 1083 / 1453, "", "", "No. 72"],
   s: [
     { h: "Recherche und Wettbewerb", p: ["Zuerst habe ich mir angesehen, was es in Berlin schon gibt. Die Trabi-Safari ist bunt, laut und gesellig, ein Spaß in der Kolonne. Seit 2026 gibt es außerdem einen Anbieter, der ebenfalls Touren im Motorradgespann anbietet. Dazu kommt eine private Tour durch Ost-Berlin im sowjetischen Oldtimerbus.", "Daraus wurde klar, dass das Fahrzeug allein die Marke nicht besonders macht. Frei war eine andere Position, ganz privat und ganz hochwertig. Genau dort sollte No. 72 stehen.", "Eine zweite Herausforderung war die Geschichte der Maschine selbst. Die M72 wurde ab 1941 in der Sowjetunion nach dem Vorbild einer BMW gebaut. Ich wollte die Liebe zur Technik zeigen, ohne militärische Symbolik und ohne Kriegsromantik."],
       en: { h: "Research and competition", p: ["I began by looking at what Berlin already offers. The Trabi Safari is colourful, loud and sociable, a fun ride in convoy. Since 2026 another provider has also been running sidecar tours. On top of that there is a private tour of East Berlin in a vintage Soviet bus.", "It became clear that the vehicle alone does not make a brand special. One position was still open, entirely private and entirely premium. That is where No. 72 belonged.", "A second challenge was the history of the machine itself. The M72 was built in the Soviet Union from 1941, modelled on a BMW. I wanted to show a love of engineering without military symbolism and without romanticising war."] },
