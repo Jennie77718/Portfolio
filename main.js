@@ -313,7 +313,7 @@ const PROJECTS = [
     o: 6.5,
     y: 2026,
     ro: ["Brand strategy,<br>corporate design", "Markenstrategie,<br>Corporate Design"],
-    st: ["ph_m72"],
+    st: ["no72"],
     bg: "#ececec",
     fg: "#000",
     d: ["Brand identity for private sidecar rides in Berlin", "Markenidentität für private Gespann-Ausfahrten in Berlin"],
@@ -321,7 +321,7 @@ const PROJECTS = [
 ];
 Object.assign(MEDIA, {
   iy_cover: { u: "inyeon-p01.jpg", r: 0.705 },
-  ph_m72: { u: "", r: 0.8, ph: 1 }, // Platzhalter, bis das Foto da ist
+  no72: { u: "no72-sammlung-fenster.jpg", r: 1717 / 2576 },
 });
 /* Fehlt die deutsche Fassung, wird die englische angezeigt */
 PROJECTS.forEach(p =>
@@ -420,7 +420,7 @@ function work() {
 }
 
 /* Work · All: eine Spalte, Fisheye-Scroll – Bilder ploppen in der Mitte stark auf und schrumpfen beim Wegscrollen */
-const ORDER = ["Trenn dich", "Props Babylon Berlin", "Infektionskrankheiten", "Dasein", "Inyeon", "Editorial Shoot"];
+const ORDER = ["NO.72", "Trenn dich", "Props Babylon Berlin", "Infektionskrankheiten", "Dasein", "Inyeon", "Editorial Shoot"];
 let feRaf = 0;
 function fisheye() {
   const items = ORDER.map(n => {
@@ -657,59 +657,54 @@ const CS_BB = {
       m: "expo", items: [["bb-expo-2.jpg", 0.6665, "", "", "Ausstellung"], ["bb-expo-1.jpg", 0.6665, "", "", "Ausstellung"], ["bb-premiere.jpg", 1.3333, "", "", "Premiere"]] },
   ],
 };
-/* No. 72: Markenidentität für private Gespann-Ausfahrten in Berlin. "ph:" = Platzhalter, bis ihre Bilder da sind */
-const NO_COLORS = [
-  [["Emerald green", "Smaragdgrün"], "#24594A", "36 89 74"],
-  [["Sandstone", "Sandstein"], "#D8C9A8", "216 201 168"],
-  [["Old gold", "Altgold"], "#CFA24E", "207 162 78"],
-  [["Leather brown", "Lederbraun"], "#6B4A33", "107 74 51"],
-];
-/* Wettbewerb: [Name DE, EN, x (0 Gruppe, 1 privat), y (0 einfach, 1 hochwertig), eigene Marke] */
-const NO_POS = [
-  ["Trabi-Safari", "Trabi Safari", 0.16, 0.3],
-  ["Gespann-Touren", "Sidecar tours", 0.56, 0.62],
-  ["Oldtimerbus Ost-Berlin", "Vintage bus East Berlin", 0.58, 0.3],
-  ["No. 72", "No. 72", 0.86, 0.86, 1],
-];
-const noPos = () => {
-  const en = lang === "en", ax = en ? ["In a group", "Private", "Simple", "Premium"] : ["In der Gruppe", "Privat", "Einfach", "Hochwertig"];
-  return `<div class="no-pos"><i class="ax ax-x"></i><i class="ax ax-y"></i><span class="al l">${ax[0]}</span><span class="al r">${ax[1]}</span><span class="al b">${ax[2]}</span><span class="al t">${ax[3]}</span>${NO_POS.map(([d, e, x, y, me]) => `<span class="pt${me ? " lf" : ""}${me ? " me" : ""}" style="left:${x * 100}%;bottom:${y * 100}%"><i></i>${en ? e : d}</span>`).join("")}</div>`;
-};
+/* No. 72: Markenidentität für private Gespann-Ausfahrten in Berlin */
 const CS_NO = {
   intro: ["Ein Mechaniker aus Berlin kam mit einer besonderen Sammlung zu mir. Historische Motorräder mit Beiwagen vom Typ M72, die er gemeinsam mit seinem Vater gesammelt und selbst restauriert hat. Er möchte Gäste im Beiwagen mitnehmen und ihnen Berlin zeigen, privat und für höchstens zwei Personen.", "Meine Aufgabe war, diesem Vorhaben eine Identität zu geben. Einen Namen, eine Haltung und ein Erscheinungsbild, das der Seltenheit der Maschinen gerecht wird."],
   ctx: "Privatauftrag",
-  lst: "Recherche, Positionierung,<br>Logo, Farben, Typografie,<br>Touchpoints, Merch",
-  hero: ["ph:Logo", 0.8, "", "pg", "No. 72"],
+  lst: "Recherche, Positionierung,<br>Logo, Farben, Typografie,<br>Print, Merch",
+  hero: ["no72-sammlung-fenster.jpg", 1717 / 2576, "", "", "No. 72"],
   s: [
     { h: "Recherche und Wettbewerb", p: ["Zuerst habe ich mir angesehen, was es in Berlin schon gibt. Die Trabi-Safari ist bunt, laut und gesellig, ein Spaß in der Kolonne. Seit 2026 gibt es außerdem einen Anbieter, der ebenfalls Touren im Motorradgespann anbietet. Dazu kommt eine private Tour durch Ost-Berlin im sowjetischen Oldtimerbus.", "Daraus wurde klar, dass das Fahrzeug allein die Marke nicht besonders macht. Frei war eine andere Position, ganz privat und ganz hochwertig. Genau dort sollte No. 72 stehen.", "Eine zweite Herausforderung war die Geschichte der Maschine selbst. Die M72 wurde ab 1941 in der Sowjetunion nach dem Vorbild einer BMW gebaut. Ich wollte die Liebe zur Technik zeigen, ohne militärische Symbolik und ohne Kriegsromantik."],
       en: { h: "Research and competition", p: ["I began by looking at what Berlin already offers. The Trabi Safari is colourful, loud and sociable, a fun ride in convoy. Since 2026 another provider has also been running sidecar tours. On top of that there is a private tour of East Berlin in a vintage Soviet bus.", "It became clear that the vehicle alone does not make a brand special. One position was still open, entirely private and entirely premium. That is where No. 72 belonged.", "A second challenge was the history of the machine itself. The M72 was built in the Soviet Union from 1941, modelled on a BMW. I wanted to show a love of engineering without military symbolism and without romanticising war."] },
-      m: "one", items: [["pos:no", 1.25, "", "", "Positionierung"]] },
-    { h: "Von Menschenhand", p: ["Auf der Suche nach einem Gegenpol zum Militärischen bin ich bei der Renaissance gelandet. Damals waren Kunst und Technik noch dasselbe. Leonardo da Vinci hat Gemälde gemalt und Maschinen entworfen, mit demselben Blick. Verstehen, wie etwas funktioniert, und es mit der Hand umsetzen.", "Genau das verbindet ein Ölgemälde mit einem Boxermotor. Beide sind menschengemacht, durchdacht und gebaut, um zu bleiben. Auch die Werkstatt von Vater und Sohn erinnert an die Werkstätten der alten Meister.", "Daraus wurde der Leitgedanke der Marke. Die M72 wird behandelt wie ein Meisterwerk, so wie ein Museum ein Gemälde behandelt. Die Renaissance ist dabei kein Thema der Tour, sondern der Blick, mit dem die Marke alles zeigt."],
-      en: { h: "Made by hand", p: ["Looking for a counterweight to anything military, I arrived at the Renaissance. Back then art and engineering were still one and the same. Leonardo da Vinci painted pictures and designed machines with the same eye. Understand how something works, then make it by hand.", "That is exactly what connects an oil painting with a boxer engine. Both are made by people, carefully considered and built to last. Even the father and son workshop recalls the studios of the old masters.", "This became the guiding idea of the brand. The M72 is treated as a masterpiece, the way a museum treats a painting. The Renaissance is not the subject of the tour, but the lens through which the brand shows everything."] },
-      m: "pair", items: [["ph:Leonardo Skizze", 0.8, "", "ps", "Leonardo"], ["ph:Boxermotor im Detail", 0.8, "", "pb", "Boxermotor"]] },
+      m: "stk", items: [["no72-skizzenbuch-1.jpg", 2000 / 1407, "", "", "Skizzenbuch"], ["no72-skizzenbuch-2.jpg", 1240 / 1780, "", "", "Skizzenbuch"]] },
+    { h: "Von Menschenhand", p: ["Auf der Suche nach einem Gegenpol zum Militärischen bin ich bei der Renaissance gelandet. Damals waren Kunst und Technik noch dasselbe. Leonardo da Vinci hat Gemälde gemalt und Maschinen entworfen, mit demselben Blick. Verstehen, wie etwas funktioniert, und es mit der Hand umsetzen.", "Genau das verbindet ein Ölgemälde mit einem Boxermotor. Beide sind menschengemacht, durchdacht und gebaut, um zu bleiben. Auch die Werkstatt von Vater und Sohn erinnert an die Werkstätten der alten Meister.", "Daraus wurde der Leitgedanke der Marke. Die M72 wird behandelt wie ein Meisterwerk, so wie ein Museum ein Gemälde behandelt. Die Renaissance ist dabei kein Thema der Tour, sondern der Blick, mit dem die Marke alles zeigt. Auch die Bildsprache folgt diesem Blick. Dunkle Hintergründe, warmes Seitenlicht und ruhige Kompositionen setzen die Maschinen in Szene wie Gemälde."],
+      en: { h: "Made by hand", p: ["Looking for a counterweight to anything military, I arrived at the Renaissance. Back then art and engineering were still one and the same. Leonardo da Vinci painted pictures and designed machines with the same eye. Understand how something works, then make it by hand.", "That is exactly what connects an oil painting with a boxer engine. Both are made by people, carefully considered and built to last. Even the father and son workshop recalls the studios of the old masters.", "This became the guiding idea of the brand. The M72 is treated as a masterpiece, the way a museum treats a painting. The Renaissance is not the subject of the tour, but the lens through which the brand shows everything. The imagery follows the same view. Dark backgrounds, warm side light and calm compositions stage the machines like paintings."] },
+      m: "col", items: [["no72-leonardo-1.jpg", 960 / 1362, "", "", "Leonardo da Vinci"], ["no72-leonardo-3.jpg", 584 / 525, "", "", "Leonardo da Vinci"], ["no72-leonardo-2.jpg", 994 / 558, "", "", "Leonardo da Vinci"], ["no72-gemaelde.jpg", 2000 / 1521, "", "", "Gemälde"]] },
     { h: "Der Name", p: ["No. 72 ist bewusst knapp. Die Zahl verweist auf den Modellnamen M72, ohne ihn auszusprechen. Das No. erinnert an nummerierte Kunstwerke, Editionen oder Typenschilder. Jedes Stück ist einzeln gezählt und hat seine eigene Geschichte.", "Gleichzeitig vermeidet der Name alles, was militärisch klingt. Er ist international lesbar und funktioniert für Gäste aus aller Welt."],
       en: { h: "The name", p: ["No. 72 is deliberately brief. The number refers to the model name M72 without spelling it out. The No. recalls numbered artworks, editions or type plates. Every piece is counted individually and has its own story.", "At the same time the name avoids anything that sounds military. It reads well internationally and works for guests from all over the world."] },
-      m: "one", cls: "iy-same", items: [["ph:Name als Typenschild", 0.8, "", "ps", "No. 72"]] },
+      m: "one", cls: "no-half", items: [["no72-motorrad.jpg", 1011 / 660, "", "", "Motorrad mit Beiwagen"]] },
+    { h: "Die Sammlung", p: ["Ich habe ihn zu der Sammlung begleitet, die er gemeinsam mit seinem Vater aufgebaut hat, um dort Fotos einzufangen.", "Zwischen Gardinen, Pflanzen und Sonnenlicht stehen die Maschinen, als hätten sie nur kurz Pause gemacht. Genau diese Stimmung sollte die Marke mitnehmen."],
+      en: { h: "The collection", p: ["I accompanied him to the collection he built together with his father, to capture it in photographs.", "Among curtains, plants and sunlight the machines stand as if they were only taking a short break. This is exactly the mood the brand should carry."] },
+      m: "pair", items: [["no72-sammlung-museum.jpg", 1717 / 2576, "", "", "Sammlung"], ["no72-sammlung-fenster.jpg", 1717 / 2576, "", "", "Sammlung"], ["no72-sammlung-reihen.jpg", 1717 / 2576, "", "", "Sammlung"]] },
     { h: "Das Logo", p: ["Das Logo ist von Hand entstanden. Ich habe No 72 als Skizze kalligrafisch in ein Oval geschrieben und anschließend in Vektorpfade übertragen. Der handschriftliche Charakter sollte dabei erhalten bleiben. Die Linien dürfen leben, nur das Oval ist geometrisch sauber gezogen.", "Für die Handschrift gab es zwei Gründe. Sie erzählt dieselbe Geschichte wie die Marke, denn alles an No. 72 ist menschengemacht. Und sie erinnert an Signaturen auf Gemälden und an die Notizen in Leonardos Skizzenbüchern.", "Das Oval greift die Form alter Typenschilder und Plaketten auf. So funktioniert das Logo auch geprägt auf Leder oder Messing."],
       en: { h: "The logo", p: ["The logo was made by hand. I wrote No 72 in calligraphy inside an oval as a sketch and then traced it into vector paths. The handwritten character was meant to survive the process. The lines are allowed to live, only the oval is drawn with geometric precision.", "There were two reasons for the handwriting. It tells the same story as the brand, because everything about No. 72 is made by hand. And it recalls signatures on paintings and the notes in Leonardo's sketchbooks.", "The oval echoes the shape of old type plates and badges. That way the logo also works embossed in leather or brass."] },
-      m: "pair", items: [["ph:Skizze", 0.8, "", "ps", "Skizze"], ["ph:Reinzeichnung", 0.8, "", "pg", "Reinzeichnung"]] },
-    { h: "Die Farben", p: ["Die Palette besteht aus vier Farben, die bewusst an historische Malerpigmente erinnern. So verbindet sie Maschine und Malerei.", "Am Anfang stand ein Olivgrün, das jedoch zu sehr an Militär erinnerte. Ich habe es zu einem tiefen Smaragdgrün verschoben, das an Grüne Erde und Grünspan aus der Malerei erinnert, aber auch an lackierte Oldtimer. Es ist die Hauptfarbe der Marke.", "Das Sandstein kommt vom Brandenburger Tor. Es verankert die Marke in Berlin und dient als ruhige Grundfläche, ähnlich wie grundiertes Papier oder Leinwand.", "Altgold steht für Messing, Instrumente und Blattgold zugleich. Es soll leuchten, aber nicht laut sein. Lederbraun erinnert an Sattel, Lederhelm und an Umbra, ein klassisches Erdpigment, und bringt Wärme in die Palette.", "Alle Farben habe ich mit Pantone, CMYK und RAL festgelegt, damit sie im Druck, auf Textilien und auf lackierten Flächen gleich wirken."],
-      en: { h: "The colours", p: ["The palette consists of four colours that deliberately recall historical painters' pigments. In this way it connects machine and painting.", "It began with an olive green, but that felt too military. I shifted it towards a deep emerald, reminiscent of green earth and verdigris in painting as well as lacquered classic vehicles. It is the brand's primary colour.", "The sandstone comes from the Brandenburg Gate. It anchors the brand in Berlin and serves as a calm ground, much like primed paper or canvas.", "Old gold stands for brass, instruments and gold leaf all at once. It should glow without being loud. Leather brown recalls saddles, leather helmets and umber, a classic earth pigment, and brings warmth to the palette.", "I defined every colour in Pantone, CMYK and RAL so that it looks the same in print, on textiles and on painted surfaces."] },
-      m: "one", items: [["sw:no", 1.25, "", "", "Farben"]] },
-    { h: "Die Typografie", p: ["Ich habe zwei Schriften kombiniert, eine für jede Seite der Idee.", "Für Überschriften verwende ich die Cormorant Garamond. Sie geht auf die Garamond zurück, eine Schrift aus der Zeit der Renaissance, und steht damit für Geschichte, Kunst und Wertigkeit.", "Für Fließtext verwende ich die Manrope, eine klare, moderne Grotesk. Sie steht für Technik und Präzision und hält die Marke gut lesbar.", "Bewusst ausgeschlossen habe ich Fraktur und Schablonenschriften, weil beide sofort militärisch oder historisch belastet wirken."],
-      en: { h: "Typography", p: ["I combined two typefaces, one for each side of the idea.", "For headlines I use Cormorant Garamond. It goes back to Garamond, a typeface from the Renaissance, and so stands for history, art and value.", "For body text I use Manrope, a clear, modern sans serif. It stands for engineering and precision and keeps the brand easy to read.", "I deliberately ruled out blackletter and stencil type, because both immediately feel military or historically loaded."] },
-      m: "pair", items: [["ph:Cormorant Garamond", 0.8, "", "ps", "Cormorant Garamond"], ["ph:Manrope", 0.8, "", "pg", "Manrope"]] },
-    { h: "Die Bildsprache", p: ["Die Fotos orientieren sich an der Malerei der Renaissance. Dunkle Hintergründe, warmes Seitenlicht und ruhige Kompositionen. Die Maschinen werden in Szene gesetzt wie Gemälde, mit Nahaufnahmen von Chrom, Leder und Werkzeug, arrangiert wie ein Stillleben.", "Ein wiederkehrendes Motiv ist die Gegenüberstellung von Leonardos Maschinenskizzen und Detailfotos des Boxermotors. Sie zeigt ohne Worte, worum es geht. Technik von Menschenhand, damals wie heute."],
-      en: { h: "Imagery", p: ["The photographs take their cue from Renaissance painting. Dark backgrounds, warm side light and calm compositions. The machines are staged like paintings, with close ups of chrome, leather and tools arranged like a still life.", "A recurring motif pairs Leonardo's machine sketches with detail shots of the boxer engine. Without a word it shows what this is about. Engineering made by hand, then as now."] },
-      m: "pair", items: [["ph:Stillleben aus Chrom, Leder und Werkzeug", 0.8, "", "pb", "Stillleben"], ["ph:Leonardo neben Boxermotor", 0.8, "", "ps", "Gegenüberstellung"]] },
-    { h: "Die Touchpoints", p: ["Bei einer Dienstleistung ist das Erlebnis das Produkt. Deshalb habe ich die Momente gestaltet, die ein Gast in der Hand hält.", "Am Ende der Ausfahrt bekommt jeder Gast eine Karte mit der Biografie seiner Maschine, mit Baujahr, Herkunft und Restaurierung. Gestaltet ist sie wie ein Museumsschild.", "Viele Ausfahrten werden verschenkt. Deshalb ist der Gutschein als Einladung zur Ausfahrt gestaltet, mit fortlaufender Nummer wie eine limitierte Edition."],
-      en: { h: "Touchpoints", p: ["With a service, the experience is the product. So I designed the moments a guest actually holds in their hands.", "At the end of the ride every guest receives a card with the biography of their machine, its year, origin and restoration. It is designed like a museum label.", "Many rides are given as gifts. That is why the voucher is designed as an invitation to a ride, with a running number like a limited edition."] },
-      m: "pair", items: [["ph:Maschinen-Biografie", 0.8, "", "ps", "Maschinen-Biografie"], ["ph:Gutschein", 0.8, "", "pg", "Gutschein"]] },
-    { h: "Merch", p: ["Das Merch sollte sich wie ein Andenken anfühlen, nicht wie ein Souvenir. Mein Maßstab war, ob man es auch tragen oder benutzen würde, wenn kein Logo darauf wäre.", "Dazu gehören ein Lederschlüsselanhänger mit geprägtem Logo, weil Leder und Prägung das Handwerk fühlbar machen, ein Kunstdruck der M72 im Stil einer Renaissance-Studie und ein kleines Maschinenbuch mit den Biografien aller Gespanne."],
-      en: { h: "Merchandise", p: ["The merchandise should feel like a keepsake, not a souvenir. My benchmark was whether you would still wear or use it if there were no logo on it.", "It includes a leather key fob with an embossed logo, because leather and embossing make the craft tangible, an art print of the M72 in the style of a Renaissance study and a small machine book with the biographies of every sidecar."] },
-      m: "pair", items: [["ph:Lederschlüsselanhänger", 0.8, "", "pb", "Schlüsselanhänger"], ["ph:Kunstdruck", 0.8, "", "ps", "Kunstdruck"]] },
+      rows: [
+        { full: 1, wide: 1, items: [["no72-skizze-2.jpg", 1400 / 665, "", "", "Skizze"], ["no72-skizze-3.jpg", 1400 / 634, "", "", "Skizze"], ["no72-skizze-4.jpg", 1400 / 912, "", "", "Skizze"]] },
+        { full: 1, items: [["no72-skizze-1.jpg", 0.75, "", "", "Bleistiftskizze"], ["no72-logo-schwarz.jpg", 2091 / 2576, "", "", "Logo"]] },
+      ] },
+    { h: "Die Farben", p: ["Die Palette besteht aus vier Farben. Sie verbindet die Maschine mit der Malerei und hält trotzdem Abstand zu allem Militärischen.", "Am Anfang stand ein Olivgrün, das jedoch zu sehr an Militär erinnerte. Ich habe es zu einem tiefen Smaragdgrün verschoben, das an Grüne Erde und Grünspan aus der Malerei erinnert, aber auch an lackierte Oldtimer. Es ist die Hauptfarbe der Marke.", "Silber steht für Chrom und blankes Metall, Glamour Gold für Messing, Instrumente und Blattgold. Beide gibt es als Metallicfarbe, damit sie im Druck wirklich glänzen.", "Cambridge Brown erinnert an Sattel, Lederhelm und Umbra, ein klassisches Erdpigment, und bringt Wärme in die Palette.", "Alle Farben habe ich mit Pantone und CMYK festgelegt, damit sie im Druck, auf Textilien und auf Leder gleich wirken."],
+      en: { h: "The colours", p: ["The palette consists of four colours. It connects the machine with painting while keeping its distance from anything military.", "It began with an olive green, but that felt too military. I shifted it towards a deep emerald, reminiscent of green earth and verdigris in painting as well as lacquered classic vehicles. It is the brand's primary colour.", "Silver stands for chrome and bare metal, Glamour Gold for brass, instruments and gold leaf. Both exist as metallic inks, so they truly shine in print.", "Cambridge Brown recalls saddles, leather helmets and umber, a classic earth pigment, and brings warmth to the palette.", "I defined every colour in Pantone and CMYK so that it looks the same in print, on textiles and on leather."] },
+      m: "one", items: [["no72-farben.jpg", 2000 / 1126, "", "", "Farbpalette"]] },
+    { h: "Die Typografie", p: ["Ich habe zwei Schriften kombiniert, eine für jede Seite der Idee.", "Für Überschriften verwende ich die IvyOra. Sie ist elegant und feierlich und steht für Kunst, Geschichte und Wertigkeit.", "Für Fließtext verwende ich die Poppins. Ihre klaren, geometrischen Formen habe ich von den Kennzeichen der Motorräder abgeleitet. Sie steht für Technik und Präzision und hält die Marke gut lesbar.", "Bewusst ausgeschlossen habe ich Fraktur und Schablonenschriften, weil beide sofort militärisch oder historisch belastet wirken."],
+      en: { h: "Typography", p: ["I combined two typefaces, one for each side of the idea.", "For headlines I use IvyOra. It is elegant and festive and stands for art, history and value.", "For body text I use Poppins. I derived its clear, geometric shapes from the number plates of the motorcycles. It stands for engineering and precision and keeps the brand easy to read.", "I deliberately ruled out blackletter and stencil type, because both immediately feel military or historically loaded."] },
+      m: "pair", items: [["no72-ivyora.jpg", 2531 / 1806, "", "", "IvyOra"], ["no72-poppins.jpg", 2514 / 1795, "", "", "Poppins"]] },
+    { h: "Die Touchpoints", p: ["Bei einer Dienstleistung ist das Erlebnis das Produkt. Deshalb habe ich die Momente gestaltet, die ein Gast in der Hand hält.", "Viele Ausfahrten werden verschenkt. Deshalb gibt es eine Gift Card als Einladung zur Ausfahrt. Vorne liegt eine Landschaft im Stil der alten Meister, hinten Leonardos Zahnräder auf Smaragdgrün."],
+      en: { h: "Touchpoints", p: ["With a service, the experience is the product. So I designed the moments a guest actually holds in their hands.", "Many rides are given as gifts. That is why there is a gift card, an invitation to a ride. The front shows a landscape in the style of the old masters, the back Leonardo's gears on emerald green."] },
+      rows: [{ full: 1, wide: 1, items: [["no72-giftcard-vorne.jpg", 1780 / 1257, "", "", "Gift Card Vorderseite"], ["no72-giftcard-hinten.jpg", 1780 / 1233, "", "", "Gift Card Rückseite"]] }] },
+    { h: "Die Visitenkarte", p: ["Für die Visitenkarte habe ich den Boxermotor der M72 auf seine Umrisse reduziert und daraus eine Form gemacht. Sie ist ohne Farbe ins Papier gepresst, nur Schrift und Logo glänzen in Silber."],
+      en: { h: "The business card", p: ["For the business card I reduced the boxer engine of the M72 to its outlines and turned it into a shape. It is pressed into the paper without ink, only the type and the logo shine in silver."] },
+      rows: [
+        { full: 1, wide: 1, items: [["no72-motor.jpg", 1.5, "", "", "Boxermotor"], ["no72-visitenkarte.jpg", 1006 / 654, "", "", "Visitenkarte Rohdatei"]] },
+        { full: 1, wide: 1, items: [["no72-visitenkarte-mockup.jpg", 1647 / 955, "", "", "Mockup"]] },
+      ] },
+    { h: "Poster", p: ["Die Poster sind eine Reihe von Fotografien aus der Sammlung. Jedes Motiv bekommt einen eigenen Spruch, hier zum Beispiel „Manche Wege fährt man nur einmal.“"],
+      en: { h: "Poster", p: ["The posters are a series of photographs from the collection. Each motif gets its own line, here for example “Some roads you only ride once.”"] },
+      m: "one", items: [["no72-poster.jpg", 1083 / 1453, "", "", "Poster"]] },
+    { h: "Merch", p: ["Das Merch sollte sich wie ein Andenken anfühlen, nicht wie ein Souvenir. Mein Maßstab war, ob man es auch tragen oder benutzen würde, wenn kein Logo darauf wäre.", "Dazu gehören ein T-Shirt mit dem Gespann, ein Schlüsselanhänger aus Leder mit geprägtem Logo und ein Kunstdruck, auf dem die M72 aus dem Dunkel vor dem großen Logo auftaucht."],
+      en: { h: "Merchandise", p: ["The merchandise should feel like a keepsake, not a souvenir. My benchmark was whether you would still wear or use it if there were no logo on it.", "It includes a T-shirt showing the motorcycle and sidecar, a leather key fob with an embossed logo and an art print where the M72 emerges from the dark in front of the large logo."] },
+      rows: [{ full: 1, wide: 1, items: [["no72-shirt.jpg", 1119 / 1405, "", "", "T-Shirt"], ["no72-anhaenger.jpg", 1123 / 1401, "", "", "Schlüsselanhänger"], ["no72-kunstdruck.jpg", 694 / 872, "", "", "Kunstdruck"]] }] },
   ],
-  en: { ctx: "Private commission", lst: "Research, positioning,<br>logo, colour, typography,<br>touchpoints, merchandise", intro: ["A mechanic from Berlin came to me with a remarkable collection. Historic M72 motorcycles with sidecars, which he collected with his father and restored himself. He wants to take guests along in the sidecar and show them Berlin, privately and for no more than two people.", "My task was to give this venture an identity. A name, an attitude and a visual appearance worthy of how rare these machines are."] },
+  en: { ctx: "Private commission", lst: "Research, positioning,<br>logo, colour, typography,<br>print, merchandise", intro: ["A mechanic from Berlin came to me with a remarkable collection. Historic M72 motorcycles with sidecars, which he collected with his father and restored himself. He wants to take guests along in the sidecar and show them Berlin, privately and for no more than two people.", "My task was to give this venture an identity. A name, an attitude and a visual appearance worthy of how rare these machines are."] },
 };
 /* Inyeon: Übung, eine Woche aus dem Jahr in drei Stunden gelayoutet */
 const IY_TITLES = ["Gift on Paper", "Pull Up a Chair", "Service, Service", "The Third Train", "꼬마", "Once in a Blood Moon", "No Words Needed"];
@@ -808,11 +803,7 @@ const csPh = ([src, r, cap, cls, label]) => {
   const m = !src
     ? ""
     : /^sw:/.test(src)
-      ? `<div class="sws${src === "sw:no" ? " sws4" : ""}">${(src === "sw:no" ? NO_COLORS : IY_COLORS).map(([n, hex, rgb, cmyk]) => `<div class="sw" style="background:${hex}"><b>${n[langIndex()]}</b><span>HEX ${hex}<br>RGB ${rgb}${cmyk ? `<br>CMYK ${cmyk}` : ""}</span></div>`).join("")}</div>`
-    : /^ph:/.test(src)
-      ? `<div class="no-ph"><span>${src.slice(3)}</span></div>`
-    : /^pos:/.test(src)
-      ? noPos()
+      ? `<div class="sws">${IY_COLORS.map(([n, hex, rgb, cmyk]) => `<div class="sw" style="background:${hex}"><b>${n[langIndex()]}</b><span>HEX ${hex}<br>RGB ${rgb}${cmyk ? `<br>CMYK ${cmyk}` : ""}</span></div>`).join("")}</div>`
     : /^yt:/.test(src)
       ? `<div class="vid" id="vid" data-yt="${src.slice(3)}"><button class="vplay" type="button"><i></i><span>${T("play")}</span></button><p class="ytnote">${T("ytNote")}</p></div>`
       : /\.(jpg|webp|png)$/.test(src)
@@ -846,6 +837,12 @@ function caseStudy(p, ix, l, pr, nx) {
       if (s.m === "map") return iyMap();
       if (s.m === "iyov") return `<div class="cs-rw cs-full iy-wide"><button type="button" class="cs-ds iy-ovb"><img src="inyeon-uebersicht.jpg" alt="${pn(p)}" loading="lazy" draggable="false"></button></div>`;
       if (s.m === "flip") return `<div class="cs-rw cs-full iy-wide">${iyBook(p)}</div>`;
+      if (s.m === "stk") return `<div class="cs-m">${it.map(x => csRow([x], "cs-row")).join("")}</div>`;
+      if (s.m === "col") {
+        const st = a => `<div class="cs-stack" style="--r:${1 / (1 / a[0][1] + 1 / a[1][1])}">${a.map(csPh).join("")}</div>`,
+          r = 1 / (1 / it[0][1] + 1 / it[1][1]) + 1 / (1 / it[2][1] + 1 / it[3][1]);
+        return `<div class="cs-m cs-col" style="--rs:${r}">${st(it.slice(0, 2))}${st(it.slice(2, 4))}</div>`;
+      }
       if (!s.m) return "";
       if (s.m === "pair" || s.m === "one") return csRow(it, "cs-m cs-row" + (s.cls ? " " + s.cls : "")).replace("</div></figure>", s.stamp ? `</div><img class="cs-stov" src="${s.stamp}" alt="" loading="lazy"></figure>` : "</div></figure>");
       return `<div class="cs-m cs-${s.m}">${it.map(csPh).join("")}</div>`;

@@ -2588,33 +2588,15 @@ body.rose .ok.err input {
   .cs-row:has(.sws)>.cs-f:has(.sws){flex:0 0 100%}
   .cs-row:has(.sws)>.cs-f:has(.sws) .cs-box{aspect-ratio:4/3}
 }
-/* No. 72: Platzhalter in Markenfarben, Positionierung, vier Farbfelder */
-.no-ph{position:absolute;inset:0;display:flex;align-items:flex-end;padding:16px 18px;background:#D8C9A8;color:#24594A}
-.cs-pg .no-ph{background:#24594A;color:#D8C9A8}
-.cs-pb .no-ph{background:#6B4A33;color:#D8C9A8}
-.no-ph span{font:400 15px/1.3 var(--sans);max-width:80%}
-.sws4{flex-direction:row}
-.sws4 .sw{color:#fff}
-.sws4 .sw:nth-child(2),.sws4 .sw:nth-child(3){color:#000}
-.no-pos{position:absolute;inset:0;background:#f3efe6;font:400 14px/1.2 var(--sans);color:#000}
-.no-pos .ax{position:absolute;background:#000}
-.no-pos .ax-x{left:8%;right:8%;top:50%;height:1px}
-.no-pos .ax-y{top:9%;bottom:9%;left:50%;width:1px}
-.no-pos .al{position:absolute;font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.6}
-.no-pos .al.l{left:8%;top:calc(50% + 8px)}
-.no-pos .al.r{right:8%;top:calc(50% + 8px)}
-.no-pos .al.t{top:4%;left:50%;transform:translateX(-50%)}
-.no-pos .al.b{bottom:4%;left:50%;transform:translateX(-50%)}
-.no-pos .pt{position:absolute;transform:translate(-6px,6px);display:flex;align-items:center;gap:8px;white-space:nowrap}
-.no-pos .pt i{width:12px;height:12px;border-radius:50%;background:#6B4A33;flex:none}
-.no-pos .pt.me{color:#24594A;font-weight:500}
-.no-pos .pt.me i{width:16px;height:16px;background:#24594A;box-shadow:0 0 0 5px rgba(36,89,74,.18)}
-.no-pos .pt.lf{transform:translate(calc(-100% + 6px),6px);flex-direction:row-reverse}.no-pos .pt.me.lf{transform:translate(calc(-100% + 8px),8px)}
-@media(max-width:900px){.no-pos{font-size:11px}.no-pos .al{font-size:9px}.sws4 .sw{padding:8px}.sws4 .sw b{font-size:11px}.sws4 .sw span{font-size:9px}.no-ph span{font-size:12px}}
-
 /* About: koreanischer Text mit kleinem Abstand unter dem Vorstellungstext, Umbrüche nur zwischen Wörtern */
 .ab-intro .ab-ko{margin-top:18px;word-break:keep-all;font-family:var(--sans),"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
 .ab-intro{max-width:560px}
 .ab-intro .ab-ko{text-wrap:pretty}
 /* Projekte ohne Fallstudie: Platz für den Zurück-Pfeil wie bei den anderen */
 .proj.full:not(.cs){padding-top:42px}
+
+/* No. 72: Collage aus zwei Spalten, halb breites Bild */
+.cs-col{display:flex;align-items:flex-start;justify-content:flex-end;gap:16px;max-width:calc((var(--av) - 16px) * var(--rs) + 16px)}
+.cs-col>.cs-stack{flex:var(--r) 1 0}
+.cs-row.no-half{max-width:min(50%,calc(var(--av) * var(--rs)))}
+@media(max-width:900px){.cs-col{flex-direction:row;max-width:none}.cs-row.no-half{max-width:none}}
